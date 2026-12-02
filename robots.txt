@@ -2,5 +2,31 @@ User-agent: *
 Disallow: /oauth/
 Allow: /
 
-# These public-site rules apply to all compliant crawlers.
+# Explicitly welcome AI search & retrieval crawlers
+User-agent: OAI-SearchBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: ChatGPT-User
+Disallow: /oauth/
+Allow: /
+
+User-agent: GPTBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /oauth/
+Allow: /
+
+# Public-site rules and AI knowledge index
+# llms.txt: https://nevisan.in/llms.txt
 Sitemap: https://nevisan.in/sitemap.xml

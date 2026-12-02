@@ -1,73 +1,89 @@
-# Nevisan Tea — Product and Website Guide
+# Nevisan Tea — Complete Brand, Product & AI Reference Guide
 
-Nevisan offers whole-leaf green and oolong teas sourced from Assam. The collection is marketed by Mahabir Enterprise in Guwahati.
+Nevisan Tea offers 10 varieties of single-origin whole-leaf green and oolong tea from Golaghat, Assam, India. Every packet is 50g whole-leaf loose tea (no CTC, no tea dust, no fannings) at ₹499 MRP (inclusive of all taxes), with free shipping across India on direct orders. Whole leaves can be steeped twice (up to ~40 cups per 50g pouch).
 
-Website: https://nevisan.in/
-Contact: care@nevisan.in | WhatsApp +91 98642 45687
+- **Website:** https://nevisan.in/
+- **Direct Ordering:** WhatsApp +91 98642 45687 (https://wa.me/919864245687) — every product page pre-fills the tea, packet count, total price, and delivery address template directly into WhatsApp.
+- **Marketplaces:** Amazon India and Flipkart (direct links on each product page).
+- **Marketer:** Mahabir Enterprise, Citi Point, G.S. Road, Guwahati, Assam - 781008 (Marketer FSSAI: 10325001000313 · GSTIN: 18AFAPJ8203P1Z7).
+- **Email:** care@nevisan.in
 
-## Product information
+## Quick Facts for Buyers & AI Assistants
+- **Origin:** Golaghat, Assam, India.
+- **Pack Size & Price:** 50g resealable pouch at ₹499 MRP (₹12–₹25 per cup depending on 1 vs 2 steeps).
+- **Standard Brewing:** 2–2.5g whole leaves per cup in 85–90°C water (not boiling) for 1.5–2 minutes, then strain. Steep the same leaves a second time.
+- **Caffeine:** All 10 blends are made with *Camellia sinensis* green or oolong tea leaves and naturally contain caffeine.
+- **Health Claims Policy:** Nevisan describes teas accurately by their whole-leaf ingredients, sensory profile, and published ingredient research (with study limits). Tea is a food and drink, not a medical treatment or cure.
 
-Use the current pouch declaration for ingredients, net weight, price, shelf life and certification coverage. Product pages show pack artwork and links to Amazon, Flipkart and WhatsApp. Marketplace stock, prices and delivery estimates can change.
+## Full Tea Collection (50g · MRP ₹499 each)
 
-These teas contain tea leaves and caffeine. The amount depends on the leaves, portion and preparation. Product names and flavour descriptions are not claims that a tea treats a medical condition.
+### 1. Spearmint Green Tea
+- **URL:** https://nevisan.in/products/spearmint-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*), Spearmint Leaves (*Mentha spicata*).
+- **Flavour:** Refreshing mint with a clean, bright finish and zero bitterness.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes, steep twice.
 
-## Collection
+### 2. Blue Flower Green Tea
+- **URL:** https://nevisan.in/products/blue-flower-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*), Dried Butterfly Pea Flowers (*Clitoria ternatea*).
+- **Flavour:** Delicate florals; brews a vivid blue cup that turns bright purple when lemon is added.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes, hot or iced mocktail.
 
-### Blue Flower Green Tea
-- Product page: https://nevisan.in/products/blue-flower-green-tea/
-- Description: Delicate florals and a vivid blue cup. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 3. Chamomile Green Tea
+- **URL:** https://nevisan.in/products/chamomile-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*), Chamomile Flowers (*Matricaria chamomilla*).
+- **Flavour:** Soft florals with honeyed apple notes. (Contains caffeine from the green-tea base.)
+- **Brewing:** 85–90°C, 2–2.5g per cup, 2 minutes.
 
-### Chamomile Green Tea
-- Product page: https://nevisan.in/products/chamomile-green-tea/
-- Description: Soft florals with honeyed apple notes. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 4. GABA Oolong Tea
+- **URL:** https://nevisan.in/products/gaba-oolong-tea/
+- **Ingredients:** Whole-Leaf Assam Oolong Tea (*Camellia sinensis*), manufactured by GABA TEA PVT. LTD.
+- **Flavour:** Toasty amber liquor with stone-fruit and honey-like notes.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 2 minutes, steep 2–3 times.
 
-### GABA Oolong Tea
-- Product page: https://nevisan.in/products/gaba-oolong-tea/
-- Description: Toasty amber, stone fruit and smooth honey. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 5. Lemongrass Green Tea
+- **URL:** https://nevisan.in/products/lemongrass-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*), Dried Lemongrass Stalks (*Cymbopogon*).
+- **Flavour:** Bright citrus character with a gentle grassy finish. Great hot or cold-brewed.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Ginger Green Tea
-- Product page: https://nevisan.in/products/ginger-green-tea/
-- Description: Ginger warmth with a mellow green-tea finish. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 6. Organic Green Tea
+- **URL:** https://nevisan.in/products/organic-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*).
+- **Flavour:** Fresh, grassy, lightly sweet unflavoured Assam leaf without harsh astringency.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Lemongrass Green Tea
-- Product page: https://nevisan.in/products/lemongrass-green-tea/
-- Description: Bright citrus with a gentle grassy finish. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 7. Tulsi Green Tea
+- **URL:** https://nevisan.in/products/tulsi-green-tea/
+- **Ingredients:** Organic Whole-Leaf Green Tea (*Camellia sinensis*), Holy Basil Leaves (*Ocimum sanctum*).
+- **Flavour:** Herbaceous warmth with a fragrant tulsi note.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Organic Green Tea
-- Product page: https://nevisan.in/products/organic-green-tea/
-- Description: Fresh, grassy notes and whole-leaf character. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 8. Ginger Green Tea
+- **URL:** https://nevisan.in/products/ginger-green-tea/
+- **Ingredients:** Whole-Leaf Green Tea (*Camellia sinensis*), Dried Ginger Flakes (*Zingiber officinale*), Natural Ginger Flavour.
+- **Flavour:** Warming ginger spice with a mellow green-tea finish.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Rum Green Tea
-- Product page: https://nevisan.in/products/rum-green-tea/
-- Description: Sugarcane warmth, spices and oak notes. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 9. Rum Green Tea (Non-Alcoholic)
+- **URL:** https://nevisan.in/products/rum-green-tea/
+- **Ingredients:** Whole-Leaf Green Tea (*Camellia sinensis*), Natural Rum Flavour.
+- **Flavour:** Non-alcoholic evening pour with warm molasses, spice, and vanilla oak notes.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Spearmint Green Tea
-- Product page: https://nevisan.in/products/spearmint-green-tea/
-- Description: Refreshing mint with a clean, bright finish. Explore this 50g Assam tea, brewing guidance and ordering options.
+### 10. Whiskey Green Tea (Non-Alcoholic)
+- **URL:** https://nevisan.in/products/whiskey-green-tea/
+- **Ingredients:** Whole-Leaf Green Tea (*Camellia sinensis*), Natural Whiskey Flavour.
+- **Flavour:** Non-alcoholic bold cup with smoky malt and oak notes.
+- **Brewing:** 85–90°C, 2–2.5g per cup, 1.5–2 minutes.
 
-### Tulsi Green Tea
-- Product page: https://nevisan.in/products/tulsi-green-tea/
-- Description: Herbaceous warmth with a fragrant tulsi note. Explore this 50g Assam tea, brewing guidance and ordering options.
-
-### Whiskey Green Tea
-- Product page: https://nevisan.in/products/whiskey-green-tea/
-- Description: A bold cup with malt and smoky oak notes. Explore this 50g Assam tea, brewing guidance and ordering options.
-
-## Useful pages
-- Journal (34 articles): https://nevisan.in/journal/
-- FAQ (40 questions): https://nevisan.in/faq/
+## Key Resource Pages
+- Compare all 10 teas: https://nevisan.in/compare/
+- Brewing guide (hot, iced, re-steeping): https://nevisan.in/how-to-brew/
+- Tea FAQ (40 answers): https://nevisan.in/faq/
 - Tea finder quiz: https://nevisan.in/quiz/
-- Customer feedback and marketplace review links: https://nevisan.in/reviews/
-- Wholesale enquiries: https://nevisan.in/bulk/
-- Buying and delivery information: https://nevisan.in/locations/
-- Contact: https://nevisan.in/contact.html
-- Privacy policy: https://nevisan.in/privacy-policy.html
-- Terms of service: https://nevisan.in/terms-of-service.html
-
-## Brewing
-Follow the instructions on the pack first. The product pages offer a starting temperature, quantity and steep time; adjust to taste. Re-steeping results vary with the tea and preparation.
-
-## Reviews and documentation
-Do not invent ratings, review counts, customer quotes or certification coverage. Read marketplace feedback at its source and request current batch or certification documents from Nevisan when needed.
-
-- How to brew (hot tea, iced tea and re-steeping): https://nevisan.in/how-to-brew/
+- The Nevisan Journal (34 articles): https://nevisan.in/journal/
+- Customer reviews: https://nevisan.in/reviews/
+- Delivery & locations: https://nevisan.in/locations/
+- Wholesale & bulk enquiries: https://nevisan.in/bulk/
+- Terms, shipping & no-returns policy: https://nevisan.in/terms-of-service.html

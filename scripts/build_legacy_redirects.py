@@ -13,13 +13,19 @@ REDIRECTS = {
     'journal/blue-butterfly-pea-flower-tea.html': '/journal/blue-butterfly-pea-flower-tea/',
     'journal/assam-whole-leaf-tea-guide.html': '/journal/assam-whole-leaf-tea-guide/',
     'journal/science-behind-gaba-tea.html': '/journal/science-behind-gaba-tea/',
+    'locations/tea-delivery-hyderabad/index.html': '/locations/',
+    'locations/tea-delivery-jaipur/index.html': '/locations/',
+    'about/index.html': '/',
+    'preview/index.html': '/',
 }
 
 def build():
     for source, destination in REDIRECTS.items():
         assert (ROOT / destination.lstrip('/') / 'index.html').is_file(), destination
         url = 'https://nevisan.in' + destination
-        (ROOT / source).write_text(f'''<!DOCTYPE html>
+        dest_file = ROOT / source
+        dest_file.parent.mkdir(parents=True, exist_ok=True)
+        dest_file.write_text(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">

@@ -1,8 +1,8 @@
 {
   "app.js": {
     "output": "assets/app.min.js",
-    "source_sha256": "63abbf7dd7d556d6f7b49b0fe0a1f13a29c40984ed39ac273f1385d897b2e12d",
-    "output_sha256": "0bd9193eff8e3cdb38d69694716386c7e1bdc98cab4396efe0a97412ca8015ae"
+    "source_sha256": "8bdf0a08575cf25f43b78bf688f080e7bcf8fc792435e6fdd0ab4369e43e2579",
+    "output_sha256": "046661212abbed66f417a1cb9b1fd7d065b9aed635574ce0694d6a710cda2515"
   },
   "premium-experience.js": {
     "output": "assets/premium-experience.min.js",

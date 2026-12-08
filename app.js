@@ -6038,8 +6038,8 @@ const POSTS = [
   },
   {
     "slug": "spearmint-tea-hormonal-balance",
-    "title": "Getting to Know Spearmint Green Tea",
-    "excerpt": "What spearmint brings to a green-tea blend, how the cup tastes and how to find a brew you enjoy."
+    "title": "Spearmint Green Tea in India: Whole Leaf, Taste & Brewing Guide",
+    "excerpt": "Whole-leaf Assam green tea with real spearmint leaves (Mentha spicata). Zero bitterness, steeps twice (₹499 / 50g · Free India shipping), and honest ingredient facts."
   },
   {
     "slug": "best-spearmint-tea-for-pcos-in-india",
@@ -6053,8 +6053,8 @@ const POSTS = [
   },
   {
     "slug": "best-chamomile-tea-for-sleep-in-india",
-    "title": "Chamomile Green Tea: Choosing a Floral Cup",
-    "excerpt": "Understand the difference between chamomile green tea and a pure chamomile infusion before buying."
+    "title": "Chamomile Green Tea in India: Whole Flowers, Caffeine & Brewing",
+    "excerpt": "Whole-leaf Assam green tea with real chamomile flowers: honeyed apple notes, caffeine facts vs pure herbal chamomile, and 2-minute brewing (₹499 / 50g)."
   },
   {
     "slug": "chamomile-green-tea-evening-blend",
@@ -6078,8 +6078,8 @@ const POSTS = [
   },
   {
     "slug": "best-green-tea-for-weight-loss-in-india",
-    "title": "Whole-Leaf Green Tea: A Practical Buying Guide",
-    "excerpt": "Choose whole-leaf green tea by flavour, ingredients, pack size and brewing needs rather than a weight-loss promise."
+    "title": "Whole-Leaf Green Tea in India: Taste, Brewing & 2x Steep Guide",
+    "excerpt": "Compare whole-leaf Assam green tea vs tea bags in India: zero bitterness, 85°C brewing, 2x re-steep value (₹499 / 50g), and honest weight-loss expectations."
   },
   {
     "slug": "best-green-tea-for-weight-loss-energy-sleep",

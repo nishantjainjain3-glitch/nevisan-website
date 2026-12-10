@@ -3206,19 +3206,25 @@ function BuyCard({ c: e, inView: t, index: a }) {
   );
 }
 function RitualBundleCard({ isMobile: n }) {
+  const [packCount, setPackCount] = useState(2);
   const [pack1, setPack1] = useState("Spearmint Green Tea");
   const [pack2, setPack2] = useState("Blue Flower Green Tea");
   const [pack3, setPack3] = useState("Chamomile Green Tea");
   const teaNames = TEAS.map((item) => item.name);
+  const isTwo = packCount === 2;
+  const price = isTwo ? 949 : 1349;
+  const save = isTwo ? 49 : 148;
+  const cups = isTwo ? 80 : 120;
   const orderBundle = () => {
+    const lines = isTwo
+      ? [`• 1. ${pack1} (50g)`, `• 2. ${pack2} (50g)`]
+      : [`• 1. ${pack1} (50g)`, `• 2. ${pack2} (50g)`, `• 3. ${pack3} (50g)`];
     const message = [
-      "Hi Nevisan! I would like to order the 3-Pack Ritual Bundle (₹1,349 · Save ₹148 · Free shipping):",
+      `Hi Nevisan! I would like to order the ${packCount}-Pack Assam Ritual Bundle (₹${price} · Save ₹${save} · Free shipping):`,
       "",
-      `• 1. ${pack1} (50g)`,
-      `• 2. ${pack2} (50g)`,
-      `• 3. ${pack3} (50g)`,
+      ...lines,
       "",
-      "Total: ₹1,349 (3 × 50g packets · Free India shipping)",
+      `Total: ₹${price} (${packCount} × 50g packets · Free India shipping)`,
       "",
       "Delivery Details:",
       "• Name: ",
@@ -3285,7 +3291,7 @@ function RitualBundleCard({ isMobile: n }) {
               marginBottom: 8,
             },
           },
-          "BEST VALUE · SAVE ₹148",
+          `BEST VALUE · SAVE ₹${save}`,
         ),
         React.createElement(
           "h3",
@@ -3298,7 +3304,7 @@ function RitualBundleCard({ isMobile: n }) {
               color: T.white,
             },
           },
-          "Build Your 3-Pack Assam Ritual (₹1,349)",
+          `Build Your ${packCount}-Pack Assam Ritual (₹${price})`,
         ),
         React.createElement(
           "p",
@@ -3310,7 +3316,36 @@ function RitualBundleCard({ isMobile: n }) {
               margin: "6px 0 0 0",
             },
           },
-          "Whole-leaf Assam tea steeps twice (~120 cups across 3 pouches, ~₹11/cup) vs single-steep tea bags. Free India shipping.",
+          `Whole-leaf Assam tea steeps twice (~${cups} cups across ${packCount} pouches) vs single-steep tea bags. Free India shipping.`,
+        ),
+      ),
+      React.createElement(
+        "div",
+        { style: { display: "flex", gap: 8 } },
+        [
+          [2, "2-Pack · ₹949"],
+          [3, "3-Pack · ₹1,349"],
+        ].map(([cnt, lbl]) =>
+          React.createElement(
+            "button",
+            {
+              key: cnt,
+              type: "button",
+              onClick: () => setPackCount(cnt),
+              style: {
+                padding: "8px 14px",
+                borderRadius: 9999,
+                border: `1.5px solid ${packCount === cnt ? T.gold : "rgba(255,255,255,0.28)"}`,
+                background: packCount === cnt ? T.gold : "transparent",
+                color: packCount === cnt ? T.tealDark : "#FFFFFF",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: 13,
+                fontWeight: 700,
+                cursor: "pointer",
+              },
+            },
+            lbl,
+          ),
         ),
       ),
     ),
@@ -3319,16 +3354,22 @@ function RitualBundleCard({ isMobile: n }) {
       {
         style: {
           display: "grid",
-          gridTemplateColumns: n ? "1fr" : "repeat(3, 1fr)",
+          gridTemplateColumns: n ? "1fr" : `repeat(${packCount}, 1fr)`,
           gap: 12,
           marginBottom: 16,
         },
       },
-      [
-        ["Pack 1", pack1, setPack1],
-        ["Pack 2", pack2, setPack2],
-        ["Pack 3", pack3, setPack3],
-      ].map(([label, val, setter]) =>
+      (isTwo
+        ? [
+            ["Pack 1", pack1, setPack1],
+            ["Pack 2", pack2, setPack2],
+          ]
+        : [
+            ["Pack 1", pack1, setPack1],
+            ["Pack 2", pack2, setPack2],
+            ["Pack 3", pack3, setPack3],
+          ]
+      ).map(([label, val, setter]) =>
         React.createElement(
           "label",
           { key: label, style: { display: "block", fontSize: 12, color: "rgba(255,255,255,0.75)" } },
@@ -3359,7 +3400,7 @@ function RitualBundleCard({ isMobile: n }) {
           cursor: "pointer",
         },
       },
-      "💬 Order 3-Pack Bundle on WhatsApp · ₹1,349 (Save ₹148)",
+      `💬 Order ${packCount}-Pack Bundle on WhatsApp · ₹${price} (Save ₹${save})`,
     ),
   );
 }

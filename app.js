@@ -3205,6 +3205,164 @@ function BuyCard({ c: e, inView: t, index: a }) {
     ),
   );
 }
+function RitualBundleCard({ isMobile: n }) {
+  const [pack1, setPack1] = useState("Spearmint Green Tea");
+  const [pack2, setPack2] = useState("Blue Flower Green Tea");
+  const [pack3, setPack3] = useState("Chamomile Green Tea");
+  const teaNames = TEAS.map((item) => item.name);
+  const orderBundle = () => {
+    const message = [
+      "Hi Nevisan! I would like to order the 3-Pack Ritual Bundle (₹1,349 · Save ₹148 · Free shipping):",
+      "",
+      `• 1. ${pack1} (50g)`,
+      `• 2. ${pack2} (50g)`,
+      `• 3. ${pack3} (50g)`,
+      "",
+      "Total: ₹1,349 (3 × 50g packets · Free India shipping)",
+      "",
+      "Delivery Details:",
+      "• Name: ",
+      "• Phone: ",
+      "• Address: ",
+      "• City & State: ",
+      "• PIN Code: ",
+      "",
+      "Please share UPI payment details to confirm my order."
+    ].join("\n");
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  };
+  const selectStyle = {
+    width: "100%",
+    padding: "10px 12px",
+    borderRadius: 10,
+    border: "1px solid rgba(255,255,255,0.22)",
+    background: "#1E3626",
+    color: "#FFFFFF",
+    fontFamily: "'Plus Jakarta Sans', sans-serif",
+    fontSize: 14,
+    cursor: "pointer",
+  };
+  return React.createElement(
+    "div",
+    {
+      style: {
+        background: T.teal,
+        color: T.white,
+        borderRadius: 20,
+        padding: n ? "24px 18px" : "28px 32px",
+        marginBottom: 28,
+        border: `1.5px solid ${T.gold}`,
+        textAlign: "left",
+      },
+    },
+    React.createElement(
+      "div",
+      {
+        style: {
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 12,
+          marginBottom: 16,
+        },
+      },
+      React.createElement(
+        "div",
+        null,
+        React.createElement(
+          "span",
+          {
+            style: {
+              display: "inline-block",
+              background: T.gold,
+              color: T.tealDark,
+              fontSize: 11,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              padding: "4px 10px",
+              borderRadius: 9999,
+              marginBottom: 8,
+            },
+          },
+          "BEST VALUE · SAVE ₹148",
+        ),
+        React.createElement(
+          "h3",
+          {
+            style: {
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: n ? 22 : 26,
+              fontWeight: 500,
+              margin: 0,
+              color: T.white,
+            },
+          },
+          "Build Your 3-Pack Assam Ritual (₹1,349)",
+        ),
+        React.createElement(
+          "p",
+          {
+            style: {
+              fontFamily: "'Plus Jakarta Sans'",
+              fontSize: 14,
+              color: "rgba(255,255,255,0.82)",
+              margin: "6px 0 0 0",
+            },
+          },
+          "Whole-leaf Assam tea steeps twice (~120 cups across 3 pouches, ~₹11/cup) vs single-steep tea bags. Free India shipping.",
+        ),
+      ),
+    ),
+    React.createElement(
+      "div",
+      {
+        style: {
+          display: "grid",
+          gridTemplateColumns: n ? "1fr" : "repeat(3, 1fr)",
+          gap: 12,
+          marginBottom: 16,
+        },
+      },
+      [
+        ["Pack 1", pack1, setPack1],
+        ["Pack 2", pack2, setPack2],
+        ["Pack 3", pack3, setPack3],
+      ].map(([label, val, setter]) =>
+        React.createElement(
+          "label",
+          { key: label, style: { display: "block", fontSize: 12, color: "rgba(255,255,255,0.75)" } },
+          React.createElement("span", { style: { display: "block", marginBottom: 4 } }, label),
+          React.createElement(
+            "select",
+            { value: val, onChange: (ev) => setter(ev.target.value), style: selectStyle, "aria-label": label },
+            teaNames.map((name) => React.createElement("option", { key: name, value: name }, name)),
+          ),
+        ),
+      ),
+    ),
+    React.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: orderBundle,
+        style: {
+          width: "100%",
+          background: "#25D366",
+          color: "#FFFFFF",
+          border: "none",
+          borderRadius: 9999,
+          padding: "14px 20px",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontSize: 15.5,
+          fontWeight: 700,
+          cursor: "pointer",
+        },
+      },
+      "💬 Order 3-Pack Bundle on WhatsApp · ₹1,349 (Save ₹148)",
+    ),
+  );
+}
 function WhereToBuy() {
   const [e, t] = useInView(0.1),
     a = [
@@ -3303,6 +3461,7 @@ function WhereToBuy() {
         },
         "Order directly via WhatsApp or find us on Amazon and Flipkart",
       ),
+      React.createElement(RitualBundleCard, { isMobile: n }),
       React.createElement(
         "div",
         {

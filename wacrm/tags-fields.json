@@ -13,7 +13,9 @@
     "customer": "ed118802-b4ca-4b97-bde6-c1cc427d0719",
     "needs-human": "a2d97701-4016-439a-8ea3-d7a861fbdaae",
     "reorder-outreach-sent": "f26caac3-678d-4b0f-96f3-b7cd0c8120cb",
-    "winback-outreach-sent": "17a5d8e6-9b89-40a6-b465-0232b805fa35"
+    "winback-outreach-sent": "17a5d8e6-9b89-40a6-b465-0232b805fa35",
+    "order-placed": "ff543095-a4ac-4fb3-b8ff-59d124d0d9fc",
+    "brew-guide-sent": "d3029bc6-88cc-42ee-aa2e-49c8a33f98bd"
   },
   "custom_fields": {
     "tea_preference": "05afb7ed-a693-4629-9f37-fc185461dbfa",

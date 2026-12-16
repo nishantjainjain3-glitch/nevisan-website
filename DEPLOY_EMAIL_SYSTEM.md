@@ -146,18 +146,20 @@ Templates are submitted directly to Meta Graph API (`POST /{waba_id}/message_tem
 POST /api/whatsapp/templates/sync
 ```
 
-Current state (8 Nevisan templates):
+Current state (8 Nevisan templates — all APPROVED):
 
-| Template | Status |
-|----------|--------|
-| `welcome_credit_applied` | APPROVED |
-| `reorder_nudge` | APPROVED |
-| `cross_sell` | APPROVED |
-| `winback_30` | APPROVED |
-| `referral_invite` | APPROVED |
-| `festival_offer` | APPROVED |
-| `subscription_renewal` | APPROVED |
-| `brew_guide` | PENDING |
+| Template | Category | Status | Meta ID |
+|----------|----------|--------|---------|
+| `welcome_credit_applied` | MARKETING | APPROVED | `1875814490231766` |
+| `reorder_nudge` | MARKETING | APPROVED | `1189420403433292` |
+| `cross_sell` | MARKETING | APPROVED | `1152119767525237` |
+| `winback_30` | MARKETING | APPROVED | `2272402667009606` |
+| `referral_invite` | MARKETING | APPROVED | `4686915138263045` |
+| `festival_offer` | MARKETING | APPROVED | `1844245603497680` |
+| `subscription_renewal` | UTILITY | APPROVED | `1631031171632417` |
+| `brew_guide` | UTILITY | APPROVED | `2393023738189287` |
+
+`brew_guide` was the last one to clear review. It carries a static `Download Guide` URL button pointing at `https://nevisan.in/brew-guide.pdf`, so the PDF button reaches the recipient even though the automation engine only fills body variables.
 
 Meta constraints discovered while submitting: text headers cannot contain emojis/formatting; quick-reply buttons cannot contain emojis or variables; body variables cannot be leading/trailing or too dense for the body length; URL buttons must be static.
 
@@ -169,7 +171,7 @@ Tags and custom fields were seeded directly in Supabase (wacrm has no API routes
 
 Automations are created with `POST /api/automations` using the wacrm `BuilderStepInput` schema and activation validation; see the live snapshot in `wacrm/automations.json` (and the valid single-automation payload `wacrm/automation-welcome-coupon.json`).
 
-Live automations (11):
+Live automations (13):
 
 1. **Welcome Menu** — `keyword_match` greeting words (`hi`, `hello`, `hey`, `namaste`, `menu`, `start`, `good morning`, `good evening`, whole-word) → tags `whatsapp-lead` → sends interactive 3-button menu (Blue Flower / GABA Oolong / Build 3-Pack).
 2. **New Lead Tagger** — `first_inbound_message` → silently tags `whatsapp-lead` (no reply). Keeps first-time product/coupon messages from getting a second, redundant menu reply.
@@ -182,6 +184,10 @@ Live automations (11):
 9. **Reorder Due Outreach** — `tag_added: reorder-due` → sends approved `cross_sell` template, tags `reorder-outreach-sent`.
 10. **Winback Outreach** — `tag_added: winback` → sends approved `cross_sell` template, tags `winback-outreach-sent`.
 11. **Talk to a Human** — keywords `human`, `agent`, `customer care`, `support` (whole-word) → tags `needs-human`, assigns the conversation to the owner, acknowledges.
+12. **Brew Help** — keywords `brew`, `brewing`, `steep`, `steeping`, `brew guide`, `cold brew`, `iced tea` (whole-word) → replies with the quick brew method (85–90°C, 2–2.5g, 1.5–2 min, re-steep), cold-brew/iced-tea notes, and the `brew-guide.pdf` link.
+13. **Brew Guide (Post-Order)** — `tag_added: order-placed` → sends the approved `brew_guide` template (PDF button included) and tags `brew-guide-sent` so the guide is never sent twice per contact.
+
+Two supporting tags were added for the brew flow: `order-placed` (team applies it when an order is confirmed) and `brew-guide-sent` (written by the automation itself). The brew flow is deliberately split: the keyword path answers pre-purchase questions in-session, while the template path handles the post-purchase send outside the 24-hour window.
 
 > Engine notes: `send_template` fills body variables from `step_config.variables` (`"1"`, `"2"`, …). Templates with variable **headers** (`reorder_nudge`, `winback_30`) should not be used from a `send_template` step until header-text parameters are supported in the automation sender. Button taps on quick replies arrive as `keyword_match` too, so avoid defining both `keyword_match` and `interactive_reply` triggers for the same phrase. Trigger design: `first_inbound_message` now only runs the silent lead tagger, while all customer-facing replies use disjoint `keyword_match` triggers (greetings vs product/coupon words), so a first message gets one relevant reply.
 
@@ -213,11 +219,13 @@ The popup is injected on site pages and posts to the `capture-email` function UR
 | 3. wacrm health | `GET https://nevisan-crm.netlify.app/api/health` → `status: ok`, `database: ok` |
 | 4. WhatsApp config | `GET /api/whatsapp/config` with owner cookie → `connected: true`, `waba_subscription.subscribed: true` |
 | 5. Webhook verify | `GET /api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=...&hub.challenge=123` → echoes `123` |
-| 6. Templates | `GET /api/whatsapp/templates/sync` or wacrm → Templates shows 13 rows (8 Nevisan + 5 legacy) |
-| 7. Automations | `GET /api/automations` → 11 active Nevisan automations |
+| 6. Templates | `GET /api/whatsapp/templates/sync` or wacrm → Templates shows 13 rows (8 Nevisan + 5 legacy), all APPROVED |
+| 7. Automations | `GET /api/automations` → 13 active Nevisan automations |
 | 8. Cron | `GET /api/automations/cron` with `x-cron-secret` → `{"processed":0,"expired":0,"requeued":0}` |
 | 9. Coupon flow | Send `WELCOME100-A1B2C3` from WhatsApp → contact tagged `welcome-credit`, `welcome_code` stored, `welcome_credit_applied` sent, `automation_logs` row recorded |
-| 10. Frontend popup | Incognito → exit intent / scroll 50% / wait 30s → popup appears → email submitted → welcome email arrives |
+| 10. Brew help | Send `how to brew` → one reply with the brew method + PDF link (no duplicate menu reply) |
+| 11. Brew guide send | Apply tag `order-placed` to a contact → `brew_guide` template send logged, contact tagged `brew-guide-sent` |
+| 12. Frontend popup | Incognito → exit intent / scroll 50% / wait 30s → popup appears → email submitted → welcome email arrives |
 
 ---
 

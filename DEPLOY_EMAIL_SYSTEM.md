@@ -1,178 +1,185 @@
 # Nevisan Email Capture + WhatsApp Credit System — Deployment Guide
 
-## 🎯 **What This Deploys**
+## 🎯 **What Runs Where**
 
-| Component | Purpose |
-|-----------|---------|
-| **Frontend Popup** | Exit-intent + scroll-50% + 30s delay → email capture |
-| **API `/api/capture-email`** | Generates unique `WELCOME100-XXXXXX` coupon, sends Resend email, returns WhatsApp link |
-| **API `/api/resend-webhook`** | Tracks delivery/opens/clicks, forwards to wacrm |
-| **wacrm Automation** | Detects coupon in WhatsApp → applies ₹100 wallet credit |
-| **wacrm Templates** | 8 Meta-approved templates for full lifecycle |
+| Component | Host | Purpose |
+|-----------|------|---------|
+| **Website** | GitHub Pages (`nevisan.in`) | Static site + email capture popup |
+| **Email functions** | Netlify `nevisantea` (`https://nevisantea.netlify.app/.netlify/functions/...`) | `capture-email` generates `WELCOME100-XXXXXX` and sends via Resend; `resend-webhook` verifies Svix signatures and tracks delivery |
+| **wacrm CRM** | Netlify `nevisan-crm` (`https://nevisan-crm.netlify.app`) | WhatsApp inbox, templates, automations, broadcasts |
+| **wacrm database** | Supabase project `kwadnexmmcrojykxgmpu` | Auth, contacts, conversations, automations, templates |
+| **Automation cron** | Netlify scheduled function in `nevisan-crm` (`netlify/functions/automation-cron.mjs`) | Calls `GET /api/automations/cron` every 5 minutes with `x-cron-secret` |
 
 ---
 
 ## 📋 **Prerequisites**
 
-| Service | Account Needed | Free Tier |
-|---------|----------------|-----------|
-| **Resend** | resend.com | 3,000 emails/mo |
-| **wacrm** | Self-hosted (Hostinger) | $5/mo hosting |
-| **Netlify/Vercel** | For API functions | Free tier |
-| **Meta Business** | WhatsApp Cloud API | Free |
+| Service | Account Needed |
+|---------|----------------|
+| **Resend** | Verified `nevisan.in` domain, send-only API key, webhook signing secret |
+| **Netlify** | Two sites: `nevisantea` (email functions) and `nevisan-crm` (wacrm, Git-linked to `nishantjainjain3-glitch/nevisan-crm`) |
+| **Supabase** | Project `kwadnexmmcrojykxgmpu`, all 68 wacrm migrations applied |
+| **Meta Business** | WhatsApp Cloud API app `Nevisan AI` (app ID `2017406685551099`), WABA `1679817039780261`, phone number ID configured in wacrm |
 
 ---
 
 ## 🚀 **Deployment Steps**
 
-### **1. Deploy API Functions (Netlify Functions)**
+### **1. Email Capture Functions (`nevisantea`)**
 
-```bash
-# In your nevisan-website-src repo:
-mkdir -p netlify/functions
-cp api/capture-email.js netlify/functions/capture-email.js
-cp api/resend-webhook.js netlify/functions/resend-webhook.js
+Functions live in the website repo under `netlify/functions/`:
+
+- `capture-email.js` — validates email, creates `WELCOME100-XXXXXX` coupon, sends Resend email, returns the `wa.me` WhatsApp link pre-filled with the code.
+- `resend-webhook.js` — verifies Resend/Svix signatures (HMAC-SHA256, 5-minute tolerance).
+
+The popup posts to:
+
+```
+https://nevisantea.netlify.app/.netlify/functions/capture-email
 ```
 
-**netlify.toml** (add to repo root):
-```toml
-[build]
-  command = "python scripts/build_production_js.py"
-  publish = "."
-  functions = "netlify/functions"
+Resend webhook endpoint:
 
-[functions]
-  node_bundler = "esbuild"
-  external_node_modules = ["crypto"]
-
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+```
+https://nevisantea.netlify.app/.netlify/functions/resend-webhook
 ```
 
-### **2. Configure Environment Variables (Netlify Dashboard → Site Settings → Environment Variables)**
+Events: `email.delivered`, `email.opened`, `email.clicked`, `email.bounced`, `email.complained`.
 
-| Variable | Value | Required |
-|----------|-------|----------|
-| `RESEND_API_KEY` | `re_...` from Resend dashboard | ✅ |
-| `FROM_EMAIL` | `brewguide@nevisan.in` (verified domain) | ✅ |
-| `BASE_URL` | `https://nevisan.in` | ✅ |
-| `RESEND_WEBHOOK_SECRET` | Random string (for signature verification) | Optional |
+**Environment variables (Netlify `nevisantea`):**
 
-### **3. Set Up Resend**
+| Variable | Notes |
+|----------|-------|
+| `RESEND_API_KEY` | Send-only Resend key (`re_...`) |
+| `FROM_EMAIL` | `brewguide@nevisan.in` |
+| `BASE_URL` | `https://nevisan.in` |
+| `RESEND_WEBHOOK_SECRET` | Svix signing secret (`whsec_...`) |
 
-1. **Verify domain** `nevisan.in` in Resend → Domains
-2. **Create email template** "Welcome Brew Guide" with merge tags:
-   - `{{coupon_code}}` → unique code
-   - `{{whatsapp_link}}` → pre-filled WhatsApp URL
-   - `{{brew_guide_url}}` → PDF URL
-3. **Configure webhook** in Resend → Webhooks:
-   - URL: `https://nevisan.in/api/resend-webhook`
-   - Events: `email.delivered`, `email.opened`, `email.clicked`, `email.bounced`, `email.complained`
-   - Secret: Same as `RESEND_WEBHOOK_SECRET`
+> ⚠️ Coupon and email stores are currently in-memory Maps inside the Lambda. They do not persist across cold starts — a durable store (Supabase table or Netlify Blobs) is a planned enhancement.
 
-### **4. Deploy wacrm (Hostinger)**
+### **2. Resend Setup**
+
+1. Verify domain `nevisan.in` in Resend → Domains.
+2. Create the "Welcome Brew Guide" email with merge fields for coupon code, pre-filled WhatsApp link, and `https://nevisan.in/brew-guide.pdf`.
+3. Add the webhook endpoint above with the signing secret.
+
+### **3. Deploy wacrm (`nevisan-crm`)**
+
+The production source is the public repo `nishantjainjain3-glitch/nevisan-crm` (branch `main`), which is a deploy snapshot of wacrm 0.8.0.
 
 ```bash
-# 1. Fork wacrm
-# https://github.com/ArnasDon/wacrm → Fork
-
-# 2. Clone your fork locally
-git clone https://github.com/<your-username>/wacrm.git
-cd wacrm
-
-# 3. Copy automation + templates
-cp ../nevisan-website-src/wacrm/automation-welcome-coupon.json ./automations/
-cp ../nevisan-website-src/wacrm/templates.json ./templates/
-
-# 4. Install & configure
+git clone https://github.com/nishantjainjain3-glitch/nevisan-crm.git
+cd nevisan-crm
 npm install
-cp .env.example .env.local
-# Edit .env.local with your credentials (see below)
-
-# 5. Run migrations
-npx supabase link --project-ref YOUR_SUPABASE_REF
-npx supabase db push
-
-# 5. Deploy to Hostinger
-# hPanel → Websites → Create site → Web App → Import fork
-# Add env vars → Deploy
+npm run build
 ```
 
-**wacrm `.env.local` required variables:**
+The repo includes `netlify.toml` (`@netlify/plugin-nextjs`, functions directory `netlify/functions`) and the scheduled function `netlify/functions/automation-cron.mjs`.
+
+**Environment variables (Netlify `nevisan-crm`, production):**
+
+| Variable | Notes |
+|----------|-------|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://kwadnexmmcrojykxgmpu.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase publishable/anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase secret key (server-only) |
+| `ENCRYPTION_KEY` | 64-char hex key used to AES-256-GCM encrypt the WhatsApp config |
+| `AUTOMATION_CRON_SECRET` | Shared secret checked by `/api/automations/cron` |
+| `META_APP_ID` / `META_APP_SECRET` | Meta app credentials |
+| `META_API_VERSION` | `v25.0` |
+| `NEXT_PUBLIC_SITE_URL` | `https://nevisan-crm.netlify.app` |
+| `NEXT_PUBLIC_APP_LOCALE` | `en` |
+| `NODE_VERSION` | `22` |
+
+**WhatsApp connection is NOT configured with env vars.** Store it through the wacrm API (owner session required):
+
+```http
+POST /api/whatsapp/config
+{
+  "phone_number_id": "...",
+  "waba_id": "1679817039780261",
+  "access_token": "EAAG...",
+  "verify_token": "nevisan-webhook-verify-2026",
+  "register": false
+}
+```
+
+The route validates credentials against Meta, attempts `subscribed_apps`, and stores the config encrypted in `whatsapp_config`. Check with `GET /api/whatsapp/config` — expect `connected: true` and `waba_subscription.subscribed: true`.
+
+Meta webhook callback URL:
+
+```
+https://nevisan-crm.netlify.app/api/whatsapp/webhook
+```
+
+Verify token: `nevisan-webhook-verify-2026`. Subscribe the app to the WABA with fields `messages`, `message_template_status_update`, `message_template_quality_update`, `message_template_components_update`.
+
+**Deploy:**
+
 ```bash
-# Supabase
-NEXT_PUBLIC_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_ROLE_KEY=eyJ...
-
-# Meta Cloud API
-META_APP_ID=2017406685551099
-META_APP_SECRET=dbd1c27324a3b7c53096563fd143b8f1
-META_VERIFY_TOKEN=nevisan-webhook-verify-2026
-WHATSAPP_PHONE_NUMBER_ID=123456789012345  # FROM META DASHBOARD
-WHATSAPP_BUSINESS_ACCOUNT_ID=987654321098765  # FROM META DASHBOARD
-META_PAGE_ACCESS_TOKEN=EAAcq0hjcGfsBSiJ3CXf4KfRliks8ZBNz5DTlyQN5kuH0toL4G1wpGMAgFFw8Cv7yrJY8iwk9soTDRYXB4WAa23LFGo6EC6DQnZBGpack3jVor4wrpLIeLukZAxddXTswwkC4WcNQrDYOzV8aGGO7vPFmHUYsXLpMDRwl9jVqwc4kbYbw3D92CsQyUSTPWwmgMZCoiOSkhTGHcXMtKuKX
-META_USER_ACCESS_TOKEN=EAAcq0hjcGfsBStbIDbrdzwz9DJEq2zN6pvMjHEydFwg1ZAyfXVThTdDXLIaJJBxBss5MajJhiUstfWAeAcAvXjmhlP2CcDkQ4mZAW5jnARsOM2KPibXZCDiit0HW27tZCE5N6ZAZC2jMKlEBNWWLWBc3elMjocMZCC2TNVZBME1VOjxjCP9bPsZBTb4qpQfbh2QJo7EwFdocdqsaahT1H
-META_PAGE_ID=1156239704231807
-META_INSTAGRAM_BUSINESS_ACCOUNT_ID=17841476834424758
-
-# Security
-ENCRYPTION_KEY=$(openssl rand -base64 32)
-
-# App
-NEXT_PUBLIC_APP_URL=https://your-crm-domain.hostinger.app
-NEXT_PUBLIC_APP_LOCALE=en
-NEXT_PUBLIC_APP_NAME=Nevisan CRM
+npx netlify-cli@latest deploy --prod
 ```
 
-### **5. Import wacrm Automation + Templates**
+### **4. Templates**
 
-In wacrm dashboard:
-1. **Settings → Automations → Import** → Select `automation-welcome-coupon.json`
-2. **Settings → Templates → Import** → Select `templates.json` (8 templates)
-3. **Submit each template** to Meta for approval (takes 1-5 min each)
+Templates are submitted directly to Meta Graph API (`POST /{waba_id}/message_templates`, language `en_IN`) using the payloads in `wacrm/templates.json`, then synced into wacrm:
 
-### **6. Add Email Capture to Website**
-
-**Option A: Include in all pages (recommended)**
-```html
-<!-- Before </body> in index.html, product pages, journal pages -->
-<script>
-  // Inject email capture component
-  fetch('/components/email-capture.html')
-    .then(r => r.text())
-    .then(html => {
-      document.body.insertAdjacentHTML('beforeend', html);
-    });
-</script>
+```http
+POST /api/whatsapp/templates/sync
 ```
 
-**Option B: Direct include (if not using build step)**
-```html
-<!-- In <head> -->
-<link rel="preload" href="/components/email-capture.html" as="fetch" crossorigin>
+Current state (8 Nevisan templates):
 
-<!-- Before </body> -->
-<div id="email-capture-container"></div>
-<script>
-  fetch('/components/email-capture.html')
-    .then(r => r.text())
-    .then(html => document.getElementById('email-capture-container').innerHTML = html);
-</script>
+| Template | Status |
+|----------|--------|
+| `welcome_credit_applied` | APPROVED |
+| `reorder_nudge` | APPROVED |
+| `cross_sell` | APPROVED |
+| `winback_30` | APPROVED |
+| `referral_invite` | APPROVED |
+| `festival_offer` | APPROVED |
+| `subscription_renewal` | APPROVED |
+| `brew_guide` | PENDING |
+
+Meta constraints discovered while submitting: text headers cannot contain emojis/formatting; quick-reply buttons cannot contain emojis or variables; body variables cannot be leading/trailing or too dense for the body length; URL buttons must be static.
+
+`wacrm/templates.json` is the exact submitted payload plus live status and Meta template IDs. Do not use the old emoji-heavy drafts.
+
+### **5. Tags, Custom Fields & Automations**
+
+Tags and custom fields were seeded directly in Supabase (wacrm has no API routes for them); see `wacrm/tags-fields.json`.
+
+Automations are created with `POST /api/automations` using the wacrm `BuilderStepInput` schema and activation validation; see the live snapshot in `wacrm/automations.json` (and the valid single-automation payload `wacrm/automation-welcome-coupon.json`).
+
+Live automations:
+
+1. **Welcome Menu** — `first_inbound_message` → tags `whatsapp-lead` → sends interactive 3-button menu (Blue Flower / GABA Oolong / Build 3-Pack).
+2. **Blue Flower Inquiry** — keyword `blue flower` → tags `interest-blue-flower`, saves `tea_preference`, replies with product link.
+3. **GABA Oolong Inquiry** — keyword `gaba oolong` / `gaba` → tags `interest-gaba-oolong`, saves preference, replies with product link.
+4. **3-Pack Builder** — keywords `3-pack`, `3 pack`, `build a 3-pack`… → tags `interest-3pack`, explains ₹1,399 3-pack.
+5. **Surprise Me** — keyword `surprise` → tags `interest-surprise`, curated recommendation.
+6. **Welcome Credit Code** — keyword `WELCOME100-` → tags `welcome-credit`, stores the message containing the code in `welcome_code`, sends approved `welcome_credit_applied` template.
+7. **Shop the Collection** — keyword `shop now` / `shop the collection` → sends collection link.
+8. **Reorder Due Outreach** — `tag_added: reorder-due` → sends approved `cross_sell` template, tags `reorder-outreach-sent`.
+9. **Winback Outreach** — `tag_added: winback` → sends approved `cross_sell` template, tags `winback-outreach-sent`.
+10. **Talk to a Human** — keywords `human`, `agent`, `customer care`, `support` (whole-word) → tags `needs-human`, assigns the conversation to the owner, acknowledges.
+
+> Engine notes: `send_template` fills body variables from `step_config.variables` (`"1"`, `"2"`, …). Templates with variable **headers** (`reorder_nudge`, `winback_30`) should not be used from a `send_template` step until header-text parameters are supported in the automation sender. Button taps on quick replies arrive as `keyword_match` too, so avoid defining both `keyword_match` and `interactive_reply` triggers for the same phrase.
+
+### **6. Automation Cron**
+
+`netlify/functions/automation-cron.mjs` runs every 5 minutes and calls:
+
+```
+GET https://nevisan-crm.netlify.app/api/automations/cron
+x-cron-secret: $AUTOMATION_CRON_SECRET
 ```
 
-### **7. Create Brew Guide PDF**
+This drains `automation_pending_executions` for `wait` / `wait_for_reply` steps. It does not schedule `time_based` automations — those still need an external dispatcher if ever created.
 
-Ensure `/brew-guide.pdf` exists at your domain root (or update `BREW_GUIDE_URL` in API).
+### **7. Add Email Capture to Website**
+
+The popup is injected on site pages and posts to the `capture-email` function URL above.
 
 ---
 
@@ -180,13 +187,16 @@ Ensure `/brew-guide.pdf` exists at your domain root (or update `BREW_GUIDE_URL` 
 
 | Step | Test |
 |------|------|
-| 1. API deploy | `curl -X POST https://nevisan.in/api/capture-email -d '{"email":"test@example.com"}'` → returns coupon + WhatsApp link |
-| 2. Resend webhook | Send test email → check Netlify function logs for `email.delivered` |
-| 3. wacrm automation | Send `WELCOME100-A1B2C3` to CRM WhatsApp number → wallet credit applied |
-| 4. Templates | All 8 templates show "Approved" in wacrm → Templates tab |
-| 5. Frontend popup | Visit site in incognito → exit intent / scroll 50% / wait 30s → popup appears |
-| 5. Email flow | Enter email in popup → receive welcome email with coupon + WhatsApp link |
-| 6. WhatsApp flow | Click WhatsApp link → code pre-filled → send → receive credit confirmation |
+| 1. Email API | `curl -X POST https://nevisantea.netlify.app/.netlify/functions/capture-email -H "Content-Type: application/json" -d '{"email":"test@example.com"}'` → returns coupon + WhatsApp link |
+| 2. Resend webhook | Send test email → check Netlify `nevisantea` function logs for `email.delivered` |
+| 3. wacrm health | `GET https://nevisan-crm.netlify.app/api/health` → `status: ok`, `database: ok` |
+| 4. WhatsApp config | `GET /api/whatsapp/config` with owner cookie → `connected: true`, `waba_subscription.subscribed: true` |
+| 5. Webhook verify | `GET /api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=...&hub.challenge=123` → echoes `123` |
+| 6. Templates | `GET /api/whatsapp/templates/sync` or wacrm → Templates shows 13 rows (8 Nevisan + 5 legacy) |
+| 7. Automations | `GET /api/automations` → 10 active Nevisan automations |
+| 8. Cron | `GET /api/automations/cron` with `x-cron-secret` → `{"processed":0,"expired":0,"requeued":0}` |
+| 9. Coupon flow | Send `WELCOME100-A1B2C3` from WhatsApp → contact tagged `welcome-credit`, `welcome_code` stored, `welcome_credit_applied` sent, `automation_logs` row recorded |
+| 10. Frontend popup | Incognito → exit intent / scroll 50% / wait 30s → popup appears → email submitted → welcome email arrives |
 
 ---
 
@@ -194,11 +204,11 @@ Ensure `/brew-guide.pdf` exists at your domain root (or update `BREW_GUIDE_URL` 
 
 | Service | Monthly Cost |
 |---------|--------------|
-| Netlify Functions | Free (125K invocations) |
-| Resend | Free (3K emails) |
-| Hostinger (wacrm) | ~$5/mo (Premium plan) |
+| GitHub Pages | Free |
+| Netlify (two sites) | Free tier |
+| Resend | Free (3K emails/mo) |
 | Supabase | Free (500MB) |
-| **Total** | **~$5/mo** |
+| **Total** | **₹0** (until traffic outgrows free tiers) |
 
 ---
 
@@ -207,20 +217,13 @@ Ensure `/brew-guide.pdf` exists at your domain root (or update `BREW_GUIDE_URL` 
 | Issue | Fix |
 |-------|-----|
 | Popup not showing | Check `nev_capture_dismissed` cookie; clear cookies; check console for JS errors |
-| Email not sending | Verify `RESEND_API_KEY`; check Resend dashboard for API errors; verify domain |
-| Coupon not detected | Check wacrm automation logs; ensure template name matches `welcome_credit_applied` |
-| WhatsApp link not opening | Ensure `wa.me` link format correct; test on mobile |
-| Credit not applied | Check wacrm contact wallet_balance; verify automation trigger condition |
-
----
-
-## 📈 **Next Enhancements**
-
-1. **A/B test popup copy** (different headlines, incentives)
-2. **Segment welcome emails** by traffic source (UTM-based content)
-3. **Add SMS fallback** for non-email capture (phone number field)
-4. **Referral automation** (wacrm: detect referral code → credit both parties)
-5. **Abandoned cart email** (30 min after cart created, no checkout)
+| Email not sending | Verify `RESEND_API_KEY`, Resend domain verification, and Netlify `nevisantea` logs |
+| Resend webhook 401 | Check `RESEND_WEBHOOK_SECRET` matches the Svix secret; signatures expire after 5 minutes |
+| Webhook verify fails | Confirm Meta callback verify token equals `whatsapp_config.webhook_verify_token` (`nevisan-webhook-verify-2026`) |
+| Template send fails | Ensure template is `APPROVED` in wacrm and variables match the approved body; avoid variable-header templates from automations |
+| Automation doesn't fire | Check `is_active`, trigger type/config, contact ownership, and `automation_logs` |
+| Cron returns 401 | Confirm `AUTOMATION_CRON_SECRET` matches between Netlify env and the scheduled function caller |
+| Duplicate replies | A message can match multiple automations (e.g. `first_inbound_message` + `keyword_match`); keep keyword sets disjoint or pause the overlap |
 
 ---
 

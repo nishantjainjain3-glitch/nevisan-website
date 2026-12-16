@@ -1,0 +1,22 @@
+{
+  "_note": "Tags and custom fields seeded for the Nevisan account (no wacrm API route; inserted directly in Supabase).",
+  "account_id": "86d87962-9f26-4b2d-bac3-26fb8dd2dc86",
+  "tags": {
+    "whatsapp-lead": "8553967d-c742-491b-934e-0d3e71d2a8f7",
+    "welcome-credit": "c45aca75-f114-4020-ae9a-40f06ec8a028",
+    "interest-blue-flower": "e4843aa0-b2e7-499d-a516-8ef7f82bc90e",
+    "interest-gaba-oolong": "169181e2-acd3-4d3c-8cee-df7f74df2ba7",
+    "interest-3pack": "fd644a5b-08a2-4713-8dbb-f0e17ccdda34",
+    "interest-surprise": "16eb3bd6-8f87-44d1-a627-4d90540df638",
+    "reorder-due": "e884dc48-ef4f-41c3-b2d5-72923e0243d4",
+    "winback": "d9d78914-b252-437b-abaf-c6a7c0e2bd7e",
+    "customer": "ed118802-b4ca-4b97-bde6-c1cc427d0719",
+    "needs-human": "a2d97701-4016-439a-8ea3-d7a861fbdaae",
+    "reorder-outreach-sent": "f26caac3-678d-4b0f-96f3-b7cd0c8120cb",
+    "winback-outreach-sent": "17a5d8e6-9b89-40a6-b465-0232b805fa35"
+  },
+  "custom_fields": {
+    "tea_preference": "05afb7ed-a693-4629-9f37-fc185461dbfa",
+    "welcome_code": "143ba48f-37f1-4c85-86db-85ab73e85b57"
+  }
+}

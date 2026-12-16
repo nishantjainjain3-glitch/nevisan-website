@@ -1,98 +1,40 @@
 {
-  "name": "Welcome Coupon Detection & Credit",
-  "description": "Detects WELCOME100- coupon codes in inbound WhatsApp messages, applies ₹100 credit to contact wallet, sends confirmation",
-  "version": "1.0",
-  "trigger": {
-    "type": "inbound_message",
-    "conditions": [
-      {
-        "field": "message.body",
-        "operator": "contains",
-        "value": "WELCOME100-"
-      }
-    ]
+  "_note": "Valid wacrm create payload (snapshot of the live Welcome Credit Code automation). Tag/custom-field UUIDs are the Nevisan account IDs.",
+  "name": "Nevisan · Welcome Credit Code",
+  "description": "Detects WELCOME100-XXXXXX codes, tags the contact, stores the code and sends the approved welcome_credit_applied template.",
+  "trigger_type": "keyword_match",
+  "trigger_config": {
+    "keywords": [
+      "WELCOME100-"
+    ],
+    "match_type": "contains",
+    "case_sensitive": false
   },
-  "actions": [
+  "is_active": true,
+  "steps": [
     {
-      "type": "extract_coupon_code",
-      "config": {
-        "pattern": "WELCOME100-[A-F0-9]{6}",
-        "store_as": "coupon_code"
+      "step_type": "add_tag",
+      "step_config": {
+        "tag_id": "c45aca75-f114-4020-ae9a-40f06ec8a028"
       }
     },
     {
-      "type": "lookup_contact",
-      "config": {
-        "by": "phone_number",
-        "create_if_missing": true,
-        "custom_fields_to_set": {
-          "welcome_coupon_code": "{{trigger.coupon_code}}",
-          "welcome_coupon_received_at": "{{trigger.timestamp}}",
-          "welcome_coupon_source": "website_popup"
-        }
+      "step_type": "update_contact_field",
+      "step_config": {
+        "field": "custom:143ba48f-37f1-4c85-86db-85ab73e85b57",
+        "value": "{{message.text}}"
       }
     },
     {
-      "type": "conditional",
-      "config": {
-        "condition": "contact.custom_fields.welcome_credit_used != true",
-        "if_true": [
-          {
-            "type": "update_contact_wallet",
-            "config": {
-              "amount": 100,
-              "currency": "INR",
-              "description": "Welcome coupon: {{trigger.coupon_code}}",
-              "transaction_type": "credit"
-            }
-          },
-          {
-            "type": "set_custom_field",
-            "config": {
-              "field": "welcome_credit_used",
-              "value": true
-            }
-          },
-          {
-            "type": "set_custom_field",
-            "config": {
-              "field": "welcome_credit_applied_at",
-              "value": "{{trigger.timestamp}}"
-            }
-          },
-          {
-            "type": "send_template",
-            "config": {
-              "template_name": "welcome_credit_applied",
-              "language": "en_IN",
-              "variables": {
-                "1": "{{contact.name}}",
-                "2": "100"
-              }
-            }
-          },
-          {
-            "type": "add_tag",
-            "config": {
-              "tag": "welcome_credit_applied"
-            }
-          }
-        ],
-        "if_false": [
-          {
-            "type": "send_message",
-            "config": {
-              "text": "You've already used your welcome credit! 🎉 Your wallet balance is ₹{{contact.custom_fields.wallet_balance}}. Ready for your next order?"
-            }
-          }
-        ]
+      "step_type": "send_template",
+      "step_config": {
+        "language": "en_IN",
+        "variables": {
+          "1": "there",
+          "2": "100"
+        },
+        "template_name": "welcome_credit_applied"
       }
     }
-  ],
-  "settings": {
-    "active": true,
-    "stop_on_error": false,
-    "max_retries": 3,
-    "retry_delay_seconds": 60
-  }
+  ]
 }

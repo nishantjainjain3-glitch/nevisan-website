@@ -1,0 +1,335 @@
+{
+  "_note": "Live snapshot of the Nevisan wacrm automations (created via POST /api/automations). Account-specific tag/custom-field UUIDs are those of the Nevisan account; steps use the BuilderStepInput shape accepted by POST /api/automations.",
+  "account_id": "86d87962-9f26-4b2d-bac3-26fb8dd2dc86",
+  "automations": [
+    {
+      "name": "Nevisan · Welcome Menu",
+      "description": "Greets first-time WhatsApp contacts, tags them as a WhatsApp lead, and shows the 3-button tea menu.",
+      "trigger_type": "first_inbound_message",
+      "trigger_config": {},
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "8553967d-c742-491b-934e-0d3e71d2a8f7"
+          }
+        },
+        {
+          "step_type": "send_buttons",
+          "step_config": {
+            "body": "Namaste! Welcome to Nevisan — handpicked whole-leaf Assam teas, ₹499 per 50g with free shipping across India.\n\nWhat would you like to explore?",
+            "kind": "buttons",
+            "footer": "Reply anytime — we're here to help.",
+            "header": "Welcome to Nevisan",
+            "buttons": [
+              {
+                "id": "tea_blue_flower",
+                "title": "Blue Flower"
+              },
+              {
+                "id": "tea_gaba_oolong",
+                "title": "GABA Oolong"
+              },
+              {
+                "id": "tea_build_3pack",
+                "title": "Build 3-Pack"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Blue Flower Inquiry",
+      "description": "Answers \"Blue Flower\" enquiries (typed or via menu button), tags interest and saves tea preference.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "blue flower",
+          "blueflower"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "e4843aa0-b2e7-499d-a516-8ef7f82bc90e"
+          }
+        },
+        {
+          "step_type": "update_contact_field",
+          "step_config": {
+            "field": "custom:05afb7ed-a693-4629-9f37-fc185461dbfa",
+            "value": "Blue Flower Green Tea"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "Blue Flower Green Tea is our bestselling whole-leaf Assam green tea — delicate floral notes and a vivid blue cup.\n\n50g · ₹499 · Free shipping across India\nOrder here: https://nevisan.in/products/blue-flower-green-tea/\n\nWant to try it in a 3-pack? Reply \"Build 3-Pack\"."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · GABA Oolong Inquiry",
+      "description": "Answers \"GABA Oolong\" enquiries (typed or via menu button), tags interest and saves tea preference.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "gaba oolong",
+          "gaba"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "169181e2-acd3-4d3c-8cee-df7f74df2ba7"
+          }
+        },
+        {
+          "step_type": "update_contact_field",
+          "step_config": {
+            "field": "custom:05afb7ed-a693-4629-9f37-fc185461dbfa",
+            "value": "GABA Oolong Tea"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "GABA Oolong Tea is whole-leaf Assam oolong — toasty amber, stone fruit and smooth honey, crafted to feel calming and rich.\n\n50g · ₹499 · Free shipping across India\nOrder here: https://nevisan.in/products/gaba-oolong-tea/\n\nWant to try it in a 3-pack? Reply \"Build 3-Pack\"."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · 3-Pack Builder",
+      "description": "Explains the any-3 3-pack for ₹1,399 and links to the collection.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "build 3-pack",
+          "build a 3-pack",
+          "3-pack",
+          "3 pack",
+          "three pack",
+          "build 3 pack"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "fd644a5b-08a2-4713-8dbb-f0e17ccdda34"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "Build your own 3-pack — any 3 whole-leaf Nevisan teas for ₹1,399 (save ₹98 vs buying single packs), with free shipping across India.\n\nPick your favourites here: https://nevisan.in/#collection\n\nPopular picks: Blue Flower Green Tea, GABA Oolong Tea, Spearmint Green Tea.\n\nReply with your 3 choices and we'll help you place the order."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Surprise Me",
+      "description": "Curated recommendation reply for \"Surprise me\".",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "surprise me",
+          "surprise"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "16eb3bd6-8f87-44d1-a627-4d90540df638"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "Here is a handpicked pick for you: GABA Oolong Tea — toasty amber, stone fruit and smooth honey. It is a favourite for slow evenings and an easy first oolong.\n\n50g · ₹499 · Free shipping across India\nSee it here: https://nevisan.in/products/gaba-oolong-tea/\n\nPrefer something lighter? Try Spearmint Green Tea: https://nevisan.in/products/spearmint-green-tea/\n\nReply \"Blue Flower\" or \"Build 3-Pack\" anytime."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Welcome Credit Code",
+      "description": "Detects WELCOME100-XXXXXX codes, tags the contact, stores the code and sends the approved welcome_credit_applied template.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "WELCOME100-"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "c45aca75-f114-4020-ae9a-40f06ec8a028"
+          }
+        },
+        {
+          "step_type": "update_contact_field",
+          "step_config": {
+            "field": "custom:143ba48f-37f1-4c85-86db-85ab73e85b57",
+            "value": "{{message.text}}"
+          }
+        },
+        {
+          "step_type": "send_template",
+          "step_config": {
+            "language": "en_IN",
+            "variables": {
+              "1": "there",
+              "2": "100"
+            },
+            "template_name": "welcome_credit_applied"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Shop the Collection",
+      "description": "Handles the \"Shop Now\" template quick reply and collection requests.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "shop now",
+          "shop collection",
+          "shop the collection"
+        ],
+        "match_type": "contains",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "fd644a5b-08a2-4713-8dbb-f0e17ccdda34"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "Explore the full Nevisan collection — 10 whole-leaf Assam teas at ₹499 per 50g, with free shipping across India:\nhttps://nevisan.in/#collection\n\nOr build any 3 for ₹1,399. Reply \"Build 3-Pack\" and we will help you choose."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Reorder Due Outreach",
+      "description": "Triggered when a contact is tagged reorder-due: sends the approved cross_sell template and records outreach.",
+      "trigger_type": "tag_added",
+      "trigger_config": {
+        "tag_id": "e884dc48-ef4f-41c3-b2d5-72923e0243d4"
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "send_template",
+          "step_config": {
+            "language": "en_IN",
+            "variables": {
+              "1": "If you loved your last Nevisan tea, try GABA Oolong Tea or Blue Flower Green Tea — whole-leaf Assam teas at ₹499 each with free shipping across India.",
+              "2": "https://nevisan.in/#collection"
+            },
+            "template_name": "cross_sell"
+          }
+        },
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "f26caac3-678d-4b0f-96f3-b7cd0c8120cb"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Winback Outreach",
+      "description": "Triggered when a contact is tagged winback: sends the approved cross_sell template and records outreach.",
+      "trigger_type": "tag_added",
+      "trigger_config": {
+        "tag_id": "d9d78914-b252-437b-abaf-c6a7c0e2bd7e"
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "send_template",
+          "step_config": {
+            "language": "en_IN",
+            "variables": {
+              "1": "It's been a while since your last brew. Explore our whole-leaf Assam collection — 10 teas at ₹499 per 50g with free shipping across India.",
+              "2": "https://nevisan.in/#collection"
+            },
+            "template_name": "cross_sell"
+          }
+        },
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "17a5d8e6-9b89-40a6-b465-0232b805fa35"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · Talk to a Human",
+      "description": "Flags the conversation for the owner and acknowledges when a customer asks for a human.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "human",
+          "agent",
+          "customer care",
+          "support"
+        ],
+        "match_type": "word",
+        "case_sensitive": false
+      },
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "a2d97701-4016-439a-8ea3-d7a861fbdaae"
+          }
+        },
+        {
+          "step_type": "assign_conversation",
+          "step_config": {
+            "mode": "specific",
+            "agent_id": "7586956b-4ad7-424f-bb37-c9511c043b48"
+          }
+        },
+        {
+          "step_type": "send_message",
+          "step_config": {
+            "text": "Thanks for reaching out — I've flagged this chat for our tea team and we'll get back to you personally as soon as possible."
+          }
+        }
+      ]
+    }
+  ]
+}

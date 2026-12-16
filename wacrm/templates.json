@@ -1,18 +1,30 @@
 {
+  "waba_id": "1679817039780261",
+  "note": "Meta-compliant en_IN templates for Nevisan. These are the exact payloads submitted to Meta Graph API and synced into wacrm. Approved status is tracked in status/meta_template_id.",
   "templates": [
     {
       "name": "welcome_credit_applied",
-      "category": "UTILITY",
+      "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "1875814490231766",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "✅ ₹100 Credit Applied!"
+          "text": "₹100 Credit Applied!"
         },
         {
           "type": "BODY",
-          "text": "Hi {{1}}! Your welcome code has been applied. 🎉\n\nYour wallet now has ₹{{2}} credit — your first 50g packet is just ₹399.\n\nWhat would you like to try? Reply with:\n• Tea name (e.g., \"Blue Flower\")\n• \"Surprise me\"\n• \"Build a 3-pack\" (₹1,399 for any 3)"
+          "text": "Hi {{1}}! Your welcome code has been applied. 🎉\n\nYour wallet now has ₹{{2}} credit — your first 50g packet is just ₹399.\n\nWhat would you like to try? Reply with:\n• Tea name (e.g., \"Blue Flower\")\n• \"Surprise me\"\n• \"Build a 3-pack\" (₹1,399 for any 3)",
+          "example": {
+            "body_text": [
+              [
+                "Aarav",
+                "100"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -23,15 +35,15 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "🫐 Blue Flower"
+              "text": "Blue Flower"
             },
             {
               "type": "QUICK_REPLY",
-              "text": "🧘 GABA Oolong"
+              "text": "GABA Oolong"
             },
             {
               "type": "QUICK_REPLY",
-              "text": "🎁 Build 3-Pack"
+              "text": "Build 3-Pack"
             }
           ]
         }
@@ -41,15 +53,24 @@
       "name": "brew_guide",
       "category": "UTILITY",
       "language": "en_IN",
+      "status": "PENDING",
+      "meta_template_id": "2393023738189287",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "☕ Your Brew Guide"
+          "text": "Your Brew Guide"
         },
         {
           "type": "BODY",
-          "text": "Thanks for ordering {{1}}! Here's your quick-start:\n\n🌡️ Water: 85–90°C\n🍃 Leaves: 2–2.5g per cup\n⏱️ Steep: 1.5–2 minutes\n\n📄 Full guide (cold brew, iced tea, re-steep tips): {{2}}\n\nFirst sip photo? Reply with pic → ₹50 credit on next order! 📸"
+          "text": "Thanks for ordering {{1}}! Here's your quick-start:\n\n🌡️ Water: 85–90°C\n🍃 Leaves: 2–2.5g per cup\n⏱️ Steep: 1.5–2 minutes\n\n📄 Full guide (cold brew, iced tea, re-steep tips): https://nevisan.in/brew-guide.pdf\n\nWe'd love to see your first sip — just reply with a photo! 📸",
+          "example": {
+            "body_text": [
+              [
+                "Blue Flower Green Tea"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -60,8 +81,8 @@
           "buttons": [
             {
               "type": "URL",
-              "text": "📄 Download PDF Guide",
-              "url": "{{2}}"
+              "text": "Download Guide",
+              "url": "https://nevisan.in/brew-guide.pdf"
             }
           ]
         }
@@ -71,15 +92,31 @@
       "name": "reorder_nudge",
       "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "1189420403433292",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "Running low on {{1}}?"
+          "text": "Running low on {{1}}?",
+          "example": {
+            "header_text": [
+              "Blue Flower Green Tea"
+            ]
+          }
         },
         {
           "type": "BODY",
-          "text": "Reorder in 1 tap: {{2}}\n\nWant variety? Build a 3-pack (any 3) for ₹1,399 → {{3}}"
+          "text": "Your {{1}} is probably running low. Reorder in 1 tap: {{2}}\n\nWant variety? Build a 3-pack (any 3) for ₹1,399: {{3}}\n\nStock up before your next cup.",
+          "example": {
+            "body_text": [
+              [
+                "Blue Flower Green Tea",
+                "https://nevisan.in/products/blue-flower-green-tea/",
+                "https://nevisan.in/#collection"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -90,11 +127,11 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "🔁 Reorder Same"
+              "text": "Reorder Same"
             },
             {
               "type": "QUICK_REPLY",
-              "text": "🎁 Build 3-Pack"
+              "text": "Build 3-Pack"
             }
           ]
         }
@@ -104,15 +141,25 @@
       "name": "cross_sell",
       "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "1152119767525237",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "Loved {{1}}? Try {{2}}"
+          "text": "Ready for your next favourite?"
         },
         {
           "type": "BODY",
-          "text": "{{3}}\n\nShop: {{4}}"
+          "text": "A little suggestion for your next brew:\n\n{{1}}\n\nShop the full collection: {{2}}\n\nFree shipping across India on every order.",
+          "example": {
+            "body_text": [
+              [
+                "If you loved Blue Flower, you'll enjoy GABA Oolong — whole-leaf Assam with calming GABA for slow evenings.",
+                "https://nevisan.in/products/gaba-oolong-tea/"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -123,7 +170,7 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "🛒 View {{2}}"
+              "text": "Shop Now"
             }
           ]
         }
@@ -133,15 +180,29 @@
       "name": "winback_30",
       "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "2272402667009606",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "Miss your {{1}}? 😔"
+          "text": "Miss your {{1}}?",
+          "example": {
+            "header_text": [
+              "Blue Flower Green Tea"
+            ]
+          }
         },
         {
           "type": "BODY",
-          "text": "Here's ₹100 off a 3-pack (any flavours): {{2}}\n\nValid 7 days. No code needed — auto-applied on WhatsApp."
+          "text": "Here's ₹100 off a 3-pack (any flavours): {{1}}\n\nValid 7 days. No code needed — auto-applied on WhatsApp.",
+          "example": {
+            "body_text": [
+              [
+                "https://nevisan.in/#collection"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -152,7 +213,7 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "🎁 Claim 3-Pack"
+              "text": "Claim 3-Pack"
             }
           ]
         }
@@ -162,15 +223,25 @@
       "name": "referral_invite",
       "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "4686915138263045",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "Share ₹100, Get ₹100 🔁"
+          "text": "Share ₹100, Get ₹100"
         },
         {
           "type": "BODY",
-          "text": "Your link: {{2}}\n\nFriend gets ₹100 off first order. You get ₹100 credit per friend. No limit.\n\nTotal earned: ₹{{3}}"
+          "text": "Your link: {{1}}\n\nFriend gets ₹100 off first order. You get ₹100 credit per friend. No limit.\n\nTotal earned so far: ₹{{2}}\n\nShare your link and start earning today.",
+          "example": {
+            "body_text": [
+              [
+                "https://nevisan.in/",
+                "500"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -181,7 +252,7 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "📋 Copy My Link"
+              "text": "Copy My Link"
             }
           ]
         }
@@ -191,15 +262,26 @@
       "name": "subscription_renewal",
       "category": "UTILITY",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "1631031171632417",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "📦 Your Monthly Tea Club Box"
+          "text": "Your Monthly Tea Club Box"
         },
         {
           "type": "BODY",
-          "text": "Next box charges {{2}} (₹1,350).\n\nThis month: {{1}}\n\nPause/skip: {{3}} | Cancel anytime, no questions."
+          "text": "Next box charges ₹1,350 on {{1}}.\n\nThis month: {{2}}\n\nPause or skip: {{3}} — cancel anytime, no questions.",
+          "example": {
+            "body_text": [
+              [
+                "18 December 2026",
+                "Blue Flower Green Tea + GABA Oolong Tea + Spearmint Green Tea",
+                "https://nevisan.in/#collection"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -210,11 +292,11 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "⏸️ Pause This Month"
+              "text": "Pause This Month"
             },
             {
               "type": "QUICK_REPLY",
-              "text": "🔄 Swap Flavours"
+              "text": "Swap Flavours"
             }
           ]
         }
@@ -224,15 +306,25 @@
       "name": "festival_offer",
       "category": "MARKETING",
       "language": "en_IN",
+      "status": "APPROVED",
+      "meta_template_id": "1844245603497680",
       "components": [
         {
           "type": "HEADER",
           "format": "TEXT",
-          "text": "🪔 Diwali Gifting Sorted"
+          "text": "Diwali Gifting Sorted"
         },
         {
           "type": "BODY",
-          "text": "{{1}}\n\nOrder by {{2}} for guaranteed Diwali delivery.\n\nCorporate bulk orders: reply \"CORPORATE\" for GST invoice + custom notes."
+          "text": "Diwali gifting, sorted:\n\n{{1}}\n\nOrder by {{2}} for guaranteed Diwali delivery.\n\nCorporate bulk orders: reply \"CORPORATE\" for GST invoice + custom notes.",
+          "example": {
+            "body_text": [
+              [
+                "This Diwali, gift handpicked whole-leaf Assam teas in a hand-stamped gift box.",
+                "28 October 2026"
+              ]
+            ]
+          }
         },
         {
           "type": "FOOTER",
@@ -243,11 +335,11 @@
           "buttons": [
             {
               "type": "QUICK_REPLY",
-              "text": "🎁 View Gift Boxes"
+              "text": "View Gift Boxes"
             },
             {
               "type": "QUICK_REPLY",
-              "text": "🏢 Corporate Orders"
+              "text": "Corporate Orders"
             }
           ]
         }

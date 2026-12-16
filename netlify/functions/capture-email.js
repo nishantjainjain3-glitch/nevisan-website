@@ -9,9 +9,58 @@
 
 const crypto = require('crypto');
 
-// In-memory store (replace with Redis/DB in production)
-const couponStore = new Map(); // coupon_code -> { email, created_at, used, whatsapp_link }
-const emailStore = new Map();  // email -> { coupon_code, source, utm, created_at }
+// Persistent store: Supabase table `website_signups` (service-role access only).
+// Falls back to an in-memory store ONLY when Supabase env vars are missing (local dev).
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const SUPABASE_TABLE = 'website_signups';
+
+const memorySignups = new Map(); // email -> signup record (dev fallback only)
+
+function isSupabaseConfigured() {
+  return Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+}
+
+function supabaseHeaders(extra = {}) {
+  return {
+    'apikey': SUPABASE_SERVICE_ROLE_KEY,
+    'Authorization': `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+    'Content-Type': 'application/json',
+    ...extra
+  };
+}
+
+// Returns the existing signup row for an email, or null.
+async function findSignupByEmail(email) {
+  const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?email=eq.${encodeURIComponent(email)}&select=id,coupon_code,email_sent&limit=1`;
+  const res = await fetch(url, { headers: supabaseHeaders() });
+  if (!res.ok) throw new Error(`Supabase select failed: ${res.status} ${await res.text()}`);
+  const rows = await res.json();
+  return rows[0] || null;
+}
+
+// Inserts a signup row. Returns { row } or { conflict: true } when email/coupon already exists.
+async function insertSignup(record) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+    method: 'POST',
+    headers: supabaseHeaders({ 'Prefer': 'return=representation' }),
+    body: JSON.stringify(record)
+  });
+  if (res.status === 409) return { conflict: true };
+  if (!res.ok) throw new Error(`Supabase insert failed: ${res.status} ${await res.text()}`);
+  const rows = await res.json();
+  return { row: rows[0] };
+}
+
+async function updateSignup(id, patch) {
+  const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(id)}`;
+  const res = await fetch(url, {
+    method: 'PATCH',
+    headers: supabaseHeaders({ 'Prefer': 'return=minimal' }),
+    body: JSON.stringify(patch)
+  });
+  if (!res.ok) throw new Error(`Supabase update failed: ${res.status} ${await res.text()}`);
+}
 
 // Resend configuration
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
@@ -175,73 +224,117 @@ exports.handler = async function(event, context) {
       referrer = ''
     } = body;
 
-    // Validate email
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    // Validate email (trim first so pasted addresses with spaces still work)
+    const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: 'Valid email required' }) };
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = trimmedEmail.toLowerCase();
+
+    const whatsappLinkFor = code =>
+      `https://wa.me/919864245687?text=${encodeURIComponent(
+        `I have code ${code} for my ₹100 welcome credit`
+      )}`;
+
+    const persistent = isSupabaseConfigured();
+    if (!persistent) {
+      console.warn('Supabase env vars not set - falling back to in-memory store (data will not persist)');
+    }
 
     // Check if already captured
-    if (emailStore.has(normalizedEmail)) {
-      const existing = emailStore.get(normalizedEmail);
-      const whatsappLink = `https://wa.me/919864245687?text=${encodeURIComponent(
-        `I have code ${existing.coupon_code} for my ₹100 welcome credit`
-      )}`;
+    const existing = persistent
+      ? await findSignupByEmail(normalizedEmail)
+      : memorySignups.get(normalizedEmail) || null;
+
+    if (existing) {
       return {
         statusCode: 200,
         headers,
         body: JSON.stringify({
           success: true,
           coupon_code: existing.coupon_code,
-          whatsapp_link: whatsappLink,
+          whatsapp_link: whatsappLinkFor(existing.coupon_code),
           brew_guide_url: BREW_GUIDE_URL,
           message: 'Already subscribed - here\'s your code again'
         })
       };
     }
 
-    // Generate unique coupon
-    let couponCode;
-    let attempts = 0;
-    do {
-      couponCode = generateCouponCode();
-      attempts++;
-    } while (couponStore.has(couponCode) && attempts < 10);
+    // Create a new signup with a unique coupon code. Retry on coupon code
+    // collisions or a concurrent duplicate signup for the same email.
+    let signup = null;
+    let created = false;
+    for (let attempt = 0; attempt < 6 && !signup; attempt++) {
+      const couponCode = generateCouponCode();
+      const record = {
+        email: normalizedEmail,
+        coupon_code: couponCode,
+        source,
+        utm_source,
+        utm_medium,
+        utm_campaign,
+        page_url,
+        referrer
+      };
 
-    if (couponStore.has(couponCode)) {
-      throw new Error('Failed to generate unique coupon');
+      if (persistent) {
+        const result = await insertSignup(record);
+        if (result.row) {
+          signup = result.row;
+          created = true;
+        } else if (result.conflict) {
+          signup = await findSignupByEmail(normalizedEmail);
+        }
+      } else {
+        signup = { id: couponCode, ...record, email_sent: false };
+        memorySignups.set(normalizedEmail, signup);
+        created = true;
+      }
     }
 
-    // Store coupon
-    const whatsappLink = `https://wa.me/919864245687?text=${encodeURIComponent(
-      `I have code ${couponCode} for my ₹100 welcome credit`
-    )}`;
-    
-    couponStore.set(couponCode, {
-      email: normalizedEmail,
-      created_at: new Date().toISOString(),
-      used: false,
-      whatsapp_link: whatsappLink,
-      source,
-      utm: { utm_source, utm_medium, utm_campaign }
-    });
-    
-    emailStore.set(normalizedEmail, {
-      coupon_code: couponCode,
-      source,
-      utm: { utm_source, utm_medium, utm_campaign },
-      created_at: new Date().toISOString()
-    });
+    if (!signup) {
+      throw new Error('Failed to create signup / unique coupon');
+    }
 
-    // Send welcome email and wait for it: a fire-and-forget promise gets
-    // frozen when the Lambda returns, so Resend is often never called.
-    try {
-      const sent = await sendWelcomeEmail(normalizedEmail, couponCode);
-      console.log('Welcome email sent:', sent.id);
-    } catch (err) {
-      // Signup still succeeds even if the email fails; log for debugging.
-      console.error('Email send failed:', err);
+    const couponCode = signup.coupon_code;
+    const whatsappLink = whatsappLinkFor(couponCode);
+
+    // Only a newly created signup sends the welcome email; concurrent duplicate
+    // requests just return the existing code.
+    if (created) {
+      // Send welcome email and wait for it: a fire-and-forget promise gets
+      // frozen when the Lambda returns, so Resend is often never called.
+      let emailSent = false;
+      let resendEmailId = null;
+      let emailError = null;
+      try {
+        const sent = await sendWelcomeEmail(normalizedEmail, couponCode);
+        if (sent && sent.id && !String(sent.id).startsWith('mock-')) {
+          emailSent = true;
+          resendEmailId = sent.id;
+        } else {
+          emailError = 'RESEND_API_KEY not set';
+        }
+        console.log('Welcome email sent:', sent && sent.id);
+      } catch (err) {
+        // Signup still succeeds even if the email fails; log for debugging.
+        emailError = err && err.message ? err.message : String(err);
+        console.error('Email send failed:', err);
+      }
+
+      if (persistent && signup.id) {
+        try {
+          await updateSignup(signup.id, {
+            email_sent: emailSent,
+            resend_email_id: resendEmailId,
+            email_error: emailError,
+            updated_at: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error('Failed to record email status:', err);
+        }
+      }
     }
 
     return {

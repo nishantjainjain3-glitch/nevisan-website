@@ -29,7 +29,7 @@
 
 Functions live in the website repo under `netlify/functions/`:
 
-- `capture-email.js` — validates email, creates `WELCOME100-XXXXXX` coupon, sends Resend email, returns the `wa.me` WhatsApp link pre-filled with the code.
+- `capture-email.js` — validates email, creates `WELCOME100-XXXXXX` coupon (persisted in Supabase `website_signups`), sends Resend email, returns the `wa.me` WhatsApp link pre-filled with the code. Repeat signups for the same email return the existing coupon code.
 - `resend-webhook.js` — verifies Resend/Svix signatures (HMAC-SHA256, 5-minute tolerance).
 
 The popup posts to:
@@ -54,8 +54,26 @@ Events: `email.delivered`, `email.opened`, `email.clicked`, `email.bounced`, `em
 | `FROM_EMAIL` | `brewguide@nevisan.in` |
 | `BASE_URL` | `https://nevisan.in` |
 | `RESEND_WEBHOOK_SECRET` | Svix signing secret (`whsec_...`) |
+| `SUPABASE_URL` | `https://kwadnexmmcrojykxgmpu.supabase.co` (Nevisan CRM project) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase secret/service key — server-side only, never exposed to the browser |
 
-> ⚠️ Coupon and email stores are currently in-memory Maps inside the Lambda. They do not persist across cold starts — a durable store (Supabase table or Netlify Blobs) is a planned enhancement.
+**Persistent coupon/email store:** the Supabase table `public.website_signups` (RLS enabled, no public policies; only the service-role key can read/write). Columns: `email` (unique, lowercased), `coupon_code` (unique), `source`, UTM fields, `page_url`, `referrer`, `email_sent`, `resend_email_id`, `email_error`, `created_at`, `updated_at`. The function uses Supabase PostgREST with the service-role key and falls back to an in-memory Map only when those env vars are missing (local dev).
+
+```sql
+create table public.website_signups (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  coupon_code text not null unique,
+  source text not null default 'website_popup',
+  utm_source text, utm_medium text, utm_campaign text,
+  page_url text, referrer text,
+  email_sent boolean not null default false,
+  resend_email_id text, email_error text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.website_signups enable row level security;
+```
 
 ### **2. Resend Setup**
 

@@ -8,13 +8,58 @@
 
 const crypto = require('crypto');
 
-// In production: verify Resend signature
-// const RESEND_WEBHOOK_SECRET = process.env.RESEND_WEBHOOK_SECRET;
+const RESEND_WEBHOOK_SECRET = process.env.RESEND_WEBHOOK_SECRET || '';
+const SIGNATURE_TOLERANCE_SECONDS = 5 * 60;
+
+function headerValue(headers, name) {
+  const wanted = name.toLowerCase();
+  for (const key of Object.keys(headers || {})) {
+    if (key.toLowerCase() === wanted) return headers[key];
+  }
+  return undefined;
+}
+
+// Resend signs webhooks the Svix way: HMAC-SHA256 over "{id}.{timestamp}.{body}"
+// keyed with the base64 part of the whsec_ secret. "svix-signature" carries one
+// or more space-separated "v1,<base64>" values (multiple during key rotation).
+function verifyResendSignature(event) {
+  if (!RESEND_WEBHOOK_SECRET) return { ok: false, reason: 'missing_secret' };
+
+  const id = headerValue(event.headers, 'svix-id');
+  const timestamp = headerValue(event.headers, 'svix-timestamp');
+  const signature = headerValue(event.headers, 'svix-signature');
+  if (!id || !timestamp || !signature) return { ok: false, reason: 'missing_signature_headers' };
+
+  const now = Math.floor(Date.now() / 1000);
+  if (!/^\d+$/.test(timestamp) || Math.abs(now - Number(timestamp)) > SIGNATURE_TOLERANCE_SECONDS) {
+    return { ok: false, reason: 'timestamp_out_of_tolerance' };
+  }
+
+  const key = Buffer.from(RESEND_WEBHOOK_SECRET.replace(/^whsec_/, ''), 'base64');
+  const expected = crypto
+    .createHmac('sha256', key)
+    .update(`${id}.${timestamp}.${event.body || ''}`)
+    .digest('base64');
+
+  const provided = signature
+    .split(' ')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => (part.startsWith('v1,') ? part.slice(3) : part));
+
+  const match = provided.some(sig => {
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    return a.length === b.length && crypto.timingSafeEqual(a, b);
+  });
+
+  return match ? { ok: true } : { ok: false, reason: 'signature_mismatch' };
+}
 
 exports.handler = async function(event, context) {
   const headers = {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type, Resend-Signature',
+    'Access-Control-Allow-Headers': 'Content-Type, svix-id, svix-timestamp, svix-signature',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Content-Type': 'application/json'
   };
@@ -27,17 +72,12 @@ exports.handler = async function(event, context) {
     return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
   }
 
-  // Verify Resend signature (optional but recommended)
-  // const signature = event.headers['resend-signature'] || event.headers['Resend-Signature'];
-  // if (RESEND_WEBHOOK_SECRET && signature) {
-  //   const expected = crypto
-  //     .createHmac('sha256', RESEND_WEBHOOK_SECRET)
-  //     .update(event.body)
-  //     .digest('hex');
-  //   if (signature !== `sha256=${expected}`) {
-  //     return { statusCode: 401, headers, body: JSON.stringify({ error: 'Invalid signature' }) };
-  //   }
-  // }
+  // Verify the Resend (Svix) signature before trusting the payload.
+  const verification = verifyResendSignature(event);
+  if (!verification.ok) {
+    console.warn(`[Resend Webhook] Rejected: ${verification.reason}`);
+    return { statusCode: 401, headers, body: JSON.stringify({ error: 'Invalid signature' }) };
+  }
 
   try {
     const payload = JSON.parse(event.body);

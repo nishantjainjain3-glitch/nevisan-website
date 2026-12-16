@@ -127,7 +127,7 @@ def generate_flavour_benefit_pages():
                 "brew_adjustments": BENEFITS[handle].get("brew_for_benefit", {}).get(benefit, {}),
                 "pairings": BENEFITS[handle].get("pairings", {}).get(benefit, []),
                 "faqs": BENEFITS[handle].get("faqs", {}).get(benefit, []),
-                "canonical": f"https://nevisan.in/tea/{flavour_slug}-for-{benefit}/",
+                "canonical": f"<BASE_URL>/tea/{flavour_slug}-for-{benefit}/",
                 "schema": build_faq_schema(flavour_name, benefit, BENEFITS[handle].get("faqs", {}).get(benefit, [])),
             }
             html = TEMPLATES.get_template("flavour-benefit.html").render(ctx)
@@ -153,7 +153,7 @@ def generate_occasion_pages():
             "occasion_slug": occ_slug,
             "angle": data["angle"],
             "flavours": flavours,
-            "canonical": f"https://nevisan.in/tea/for-{occ_slug}/",
+            "canonical": f"<BASE_URL>/tea/for-{occ_slug}/",
             "schema": build_occasion_schema(occ_slug, flavours),
         }
         html = TEMPLATES.get_template("occasion.html").render(ctx)

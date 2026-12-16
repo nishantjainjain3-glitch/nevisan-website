@@ -1,0 +1,257 @@
+{
+  "templates": [
+    {
+      "name": "welcome_credit_applied",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "✅ ₹100 Credit Applied!"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}! Your welcome code has been applied. 🎉\n\nYour wallet now has ₹{{2}} credit — your first 50g packet is just ₹399.\n\nWhat would you like to try? Reply with:\n• Tea name (e.g., \"Blue Flower\")\n• \"Surprise me\"\n• \"Build a 3-pack\" (₹1,399 for any 3)"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • ₹499 MRP • Free India Shipping"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "🫐 Blue Flower"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "🧘 GABA Oolong"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "🎁 Build 3-Pack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brew_guide",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "☕ Your Brew Guide"
+        },
+        {
+          "type": "BODY",
+          "text": "Thanks for ordering {{1}}! Here's your quick-start:\n\n🌡️ Water: 85–90°C\n🍃 Leaves: 2–2.5g per cup\n⏱️ Steep: 1.5–2 minutes\n\n📄 Full guide (cold brew, iced tea, re-steep tips): {{2}}\n\nFirst sip photo? Reply with pic → ₹50 credit on next order! 📸"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Questions? Reply here"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "📄 Download PDF Guide",
+              "url": "{{2}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reorder_nudge",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Running low on {{1}}?"
+        },
+        {
+          "type": "BODY",
+          "text": "Reorder in 1 tap: {{2}}\n\nWant variety? Build a 3-pack (any 3) for ₹1,399 → {{3}}"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Free shipping on all orders"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "🔁 Reorder Same"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "🎁 Build 3-Pack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cross_sell",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Loved {{1}}? Try {{2}}"
+        },
+        {
+          "type": "BODY",
+          "text": "{{3}}\n\nShop: {{4}}"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • ₹499 each • Free shipping"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "🛒 View {{2}}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "winback_30",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Miss your {{1}}? 😔"
+        },
+        {
+          "type": "BODY",
+          "text": "Here's ₹100 off a 3-pack (any flavours): {{2}}\n\nValid 7 days. No code needed — auto-applied on WhatsApp."
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Free India Shipping"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "🎁 Claim 3-Pack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "referral_invite",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "Share ₹100, Get ₹100 🔁"
+        },
+        {
+          "type": "BODY",
+          "text": "Your link: {{2}}\n\nFriend gets ₹100 off first order. You get ₹100 credit per friend. No limit.\n\nTotal earned: ₹{{3}}"
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Referral Program"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "📋 Copy My Link"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "subscription_renewal",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "📦 Your Monthly Tea Club Box"
+        },
+        {
+          "type": "BODY",
+          "text": "Next box charges {{2}} (₹1,350).\n\nThis month: {{1}}\n\nPause/skip: {{3}} | Cancel anytime, no questions."
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Monthly Tea Club"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "⏸️ Pause This Month"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "🔄 Swap Flavours"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "festival_offer",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "TEXT",
+          "text": "🪔 Diwali Gifting Sorted"
+        },
+        {
+          "type": "BODY",
+          "text": "{{1}}\n\nOrder by {{2}} for guaranteed Diwali delivery.\n\nCorporate bulk orders: reply \"CORPORATE\" for GST invoice + custom notes."
+        },
+        {
+          "type": "FOOTER",
+          "text": "Nevisan Tea • Handwritten notes included"
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "🎁 View Gift Boxes"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "🏢 Corporate Orders"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

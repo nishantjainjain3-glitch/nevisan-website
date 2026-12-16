@@ -1,0 +1,98 @@
+{
+  "name": "Welcome Coupon Detection & Credit",
+  "description": "Detects WELCOME100- coupon codes in inbound WhatsApp messages, applies ₹100 credit to contact wallet, sends confirmation",
+  "version": "1.0",
+  "trigger": {
+    "type": "inbound_message",
+    "conditions": [
+      {
+        "field": "message.body",
+        "operator": "contains",
+        "value": "WELCOME100-"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "type": "extract_coupon_code",
+      "config": {
+        "pattern": "WELCOME100-[A-F0-9]{6}",
+        "store_as": "coupon_code"
+      }
+    },
+    {
+      "type": "lookup_contact",
+      "config": {
+        "by": "phone_number",
+        "create_if_missing": true,
+        "custom_fields_to_set": {
+          "welcome_coupon_code": "{{trigger.coupon_code}}",
+          "welcome_coupon_received_at": "{{trigger.timestamp}}",
+          "welcome_coupon_source": "website_popup"
+        }
+      }
+    },
+    {
+      "type": "conditional",
+      "config": {
+        "condition": "contact.custom_fields.welcome_credit_used != true",
+        "if_true": [
+          {
+            "type": "update_contact_wallet",
+            "config": {
+              "amount": 100,
+              "currency": "INR",
+              "description": "Welcome coupon: {{trigger.coupon_code}}",
+              "transaction_type": "credit"
+            }
+          },
+          {
+            "type": "set_custom_field",
+            "config": {
+              "field": "welcome_credit_used",
+              "value": true
+            }
+          },
+          {
+            "type": "set_custom_field",
+            "config": {
+              "field": "welcome_credit_applied_at",
+              "value": "{{trigger.timestamp}}"
+            }
+          },
+          {
+            "type": "send_template",
+            "config": {
+              "template_name": "welcome_credit_applied",
+              "language": "en_IN",
+              "variables": {
+                "1": "{{contact.name}}",
+                "2": "100"
+              }
+            }
+          },
+          {
+            "type": "add_tag",
+            "config": {
+              "tag": "welcome_credit_applied"
+            }
+          }
+        ],
+        "if_false": [
+          {
+            "type": "send_message",
+            "config": {
+              "text": "You've already used your welcome credit! 🎉 Your wallet balance is ₹{{contact.custom_fields.wallet_balance}}. Ready for your next order?"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "active": true,
+    "stop_on_error": false,
+    "max_retries": 3,
+    "retry_delay_seconds": 60
+  }
+}

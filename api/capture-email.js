@@ -234,12 +234,16 @@ exports.handler = async function(event, context) {
       created_at: new Date().toISOString()
     });
 
-    // Send welcome email (async, don't block)
-    sendWelcomeEmail(normalizedEmail, couponCode)
-      .then(result => console.log('Welcome email sent:', result.id))
-      .catch(err => console.error('Email send failed:', err));
+    // Send welcome email and wait for it: a fire-and-forget promise gets
+    // frozen when the Lambda returns, so Resend is often never called.
+    try {
+      const sent = await sendWelcomeEmail(normalizedEmail, couponCode);
+      console.log('Welcome email sent:', sent.id);
+    } catch (err) {
+      // Signup still succeeds even if the email fails; log for debugging.
+      console.error('Email send failed:', err);
+    }
 
-    // Return immediately
     return {
       statusCode: 200,
       headers,

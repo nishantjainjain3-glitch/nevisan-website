@@ -110,7 +110,10 @@
     timeDelay: 30000,        // 30 seconds
     cookieName: 'nev_capture_dismissed',
     cookieExpiryDays: 30,
-    apiEndpoint: '/api/capture-email'  // Netlify/Vercel function path
+    // nevisan.in is served by GitHub Pages (static only), so the serverless
+    // function lives on the Netlify site. Absolute URL works from any origin
+    // (the function returns Access-Control-Allow-Origin: *).
+    apiEndpoint: 'https://nevisantea.netlify.app/.netlify/functions/capture-email'
   };
   
   // Elements

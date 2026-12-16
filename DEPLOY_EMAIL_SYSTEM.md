@@ -151,20 +151,21 @@ Tags and custom fields were seeded directly in Supabase (wacrm has no API routes
 
 Automations are created with `POST /api/automations` using the wacrm `BuilderStepInput` schema and activation validation; see the live snapshot in `wacrm/automations.json` (and the valid single-automation payload `wacrm/automation-welcome-coupon.json`).
 
-Live automations:
+Live automations (11):
 
-1. **Welcome Menu** — `first_inbound_message` → tags `whatsapp-lead` → sends interactive 3-button menu (Blue Flower / GABA Oolong / Build 3-Pack).
-2. **Blue Flower Inquiry** — keyword `blue flower` → tags `interest-blue-flower`, saves `tea_preference`, replies with product link.
-3. **GABA Oolong Inquiry** — keyword `gaba oolong` / `gaba` → tags `interest-gaba-oolong`, saves preference, replies with product link.
-4. **3-Pack Builder** — keywords `3-pack`, `3 pack`, `build a 3-pack`… → tags `interest-3pack`, explains ₹1,399 3-pack.
-5. **Surprise Me** — keyword `surprise` → tags `interest-surprise`, curated recommendation.
-6. **Welcome Credit Code** — keyword `WELCOME100-` → tags `welcome-credit`, stores the message containing the code in `welcome_code`, sends approved `welcome_credit_applied` template.
-7. **Shop the Collection** — keyword `shop now` / `shop the collection` → sends collection link.
-8. **Reorder Due Outreach** — `tag_added: reorder-due` → sends approved `cross_sell` template, tags `reorder-outreach-sent`.
-9. **Winback Outreach** — `tag_added: winback` → sends approved `cross_sell` template, tags `winback-outreach-sent`.
-10. **Talk to a Human** — keywords `human`, `agent`, `customer care`, `support` (whole-word) → tags `needs-human`, assigns the conversation to the owner, acknowledges.
+1. **Welcome Menu** — `keyword_match` greeting words (`hi`, `hello`, `hey`, `namaste`, `menu`, `start`, `good morning`, `good evening`, whole-word) → tags `whatsapp-lead` → sends interactive 3-button menu (Blue Flower / GABA Oolong / Build 3-Pack).
+2. **New Lead Tagger** — `first_inbound_message` → silently tags `whatsapp-lead` (no reply). Keeps first-time product/coupon messages from getting a second, redundant menu reply.
+3. **Blue Flower Inquiry** — keyword `blue flower` → tags `interest-blue-flower`, saves `tea_preference`, replies with product link.
+4. **GABA Oolong Inquiry** — keyword `gaba oolong` / `gaba` → tags `interest-gaba-oolong`, saves preference, replies with product link.
+5. **3-Pack Builder** — keywords `3-pack`, `3 pack`, `build a 3-pack`… → tags `interest-3pack`, explains ₹1,399 3-pack.
+6. **Surprise Me** — keyword `surprise` → tags `interest-surprise`, curated recommendation.
+7. **Welcome Credit Code** — keyword `WELCOME100-` → tags `welcome-credit`, stores the message containing the code in `welcome_code`, sends approved `welcome_credit_applied` template.
+8. **Shop the Collection** — keyword `shop now` / `shop the collection` → sends collection link.
+9. **Reorder Due Outreach** — `tag_added: reorder-due` → sends approved `cross_sell` template, tags `reorder-outreach-sent`.
+10. **Winback Outreach** — `tag_added: winback` → sends approved `cross_sell` template, tags `winback-outreach-sent`.
+11. **Talk to a Human** — keywords `human`, `agent`, `customer care`, `support` (whole-word) → tags `needs-human`, assigns the conversation to the owner, acknowledges.
 
-> Engine notes: `send_template` fills body variables from `step_config.variables` (`"1"`, `"2"`, …). Templates with variable **headers** (`reorder_nudge`, `winback_30`) should not be used from a `send_template` step until header-text parameters are supported in the automation sender. Button taps on quick replies arrive as `keyword_match` too, so avoid defining both `keyword_match` and `interactive_reply` triggers for the same phrase.
+> Engine notes: `send_template` fills body variables from `step_config.variables` (`"1"`, `"2"`, …). Templates with variable **headers** (`reorder_nudge`, `winback_30`) should not be used from a `send_template` step until header-text parameters are supported in the automation sender. Button taps on quick replies arrive as `keyword_match` too, so avoid defining both `keyword_match` and `interactive_reply` triggers for the same phrase. Trigger design: `first_inbound_message` now only runs the silent lead tagger, while all customer-facing replies use disjoint `keyword_match` triggers (greetings vs product/coupon words), so a first message gets one relevant reply.
 
 ### **6. Automation Cron**
 
@@ -176,6 +177,8 @@ x-cron-secret: $AUTOMATION_CRON_SECRET
 ```
 
 This drains `automation_pending_executions` for `wait` / `wait_for_reply` steps. It does not schedule `time_based` automations — those still need an external dispatcher if ever created.
+
+Verified live 2026-12-16: a test automation with a 1-minute `wait` triggered at 14:46 UTC was drained on the 14:50 UTC scheduled tick and its follow-up `add_tag` step executed.
 
 ### **7. Add Email Capture to Website**
 
@@ -193,7 +196,7 @@ The popup is injected on site pages and posts to the `capture-email` function UR
 | 4. WhatsApp config | `GET /api/whatsapp/config` with owner cookie → `connected: true`, `waba_subscription.subscribed: true` |
 | 5. Webhook verify | `GET /api/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=...&hub.challenge=123` → echoes `123` |
 | 6. Templates | `GET /api/whatsapp/templates/sync` or wacrm → Templates shows 13 rows (8 Nevisan + 5 legacy) |
-| 7. Automations | `GET /api/automations` → 10 active Nevisan automations |
+| 7. Automations | `GET /api/automations` → 11 active Nevisan automations |
 | 8. Cron | `GET /api/automations/cron` with `x-cron-secret` → `{"processed":0,"expired":0,"requeued":0}` |
 | 9. Coupon flow | Send `WELCOME100-A1B2C3` from WhatsApp → contact tagged `welcome-credit`, `welcome_code` stored, `welcome_credit_applied` sent, `automation_logs` row recorded |
 | 10. Frontend popup | Incognito → exit intent / scroll 50% / wait 30s → popup appears → email submitted → welcome email arrives |
@@ -223,7 +226,8 @@ The popup is injected on site pages and posts to the `capture-email` function UR
 | Template send fails | Ensure template is `APPROVED` in wacrm and variables match the approved body; avoid variable-header templates from automations |
 | Automation doesn't fire | Check `is_active`, trigger type/config, contact ownership, and `automation_logs` |
 | Cron returns 401 | Confirm `AUTOMATION_CRON_SECRET` matches between Netlify env and the scheduled function caller |
-| Duplicate replies | A message can match multiple automations (e.g. `first_inbound_message` + `keyword_match`); keep keyword sets disjoint or pause the overlap |
+| Duplicate replies | A message can match multiple automations; keep `keyword_match` sets disjoint. Customer-facing replies use keyword triggers while `first_inbound_message` only runs the silent New Lead Tagger. |
+| Outbound/test sends return `(#131030) Recipient phone number not in allowed list` | Meta app is in Development mode. Add the recipient number under Meta app → WhatsApp → API Setup (allowlist) or switch the app live; production sends to arbitrary customers require a live app/business verification. |
 
 ---
 

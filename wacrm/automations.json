@@ -4,9 +4,22 @@
   "automations": [
     {
       "name": "Nevisan · Welcome Menu",
-      "description": "Greets first-time WhatsApp contacts, tags them as a WhatsApp lead, and shows the 3-button tea menu.",
-      "trigger_type": "first_inbound_message",
-      "trigger_config": {},
+      "description": "Greets first-time WhatsApp contacts who say hi/hello, tags them as a WhatsApp lead, and shows the 3-button tea menu.",
+      "trigger_type": "keyword_match",
+      "trigger_config": {
+        "keywords": [
+          "hi",
+          "hello",
+          "hey",
+          "namaste",
+          "menu",
+          "start",
+          "good morning",
+          "good evening"
+        ],
+        "match_type": "word",
+        "case_sensitive": false
+      },
       "is_active": true,
       "steps": [
         {
@@ -36,6 +49,21 @@
                 "title": "Build 3-Pack"
               }
             ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nevisan · New Lead Tagger",
+      "description": "Silently tags every first-time WhatsApp contact as a lead. Replies are handled by the Welcome Menu and keyword automations so a first message gets one relevant reply.",
+      "trigger_type": "first_inbound_message",
+      "trigger_config": {},
+      "is_active": true,
+      "steps": [
+        {
+          "step_type": "add_tag",
+          "step_config": {
+            "tag_id": "8553967d-c742-491b-934e-0d3e71d2a8f7"
           }
         }
       ]

@@ -16,6 +16,26 @@ from reportlab.platypus import (
     BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer, Table, TableStyle,
     PageBreak, NextPageTemplate,
 )
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+FONT_DIR = Path('C:/Windows/Fonts')
+
+
+def _register(name, filename, fallback):
+    path = FONT_DIR / filename
+    if path.exists():
+        pdfmetrics.registerFont(TTFont(name, str(path)))
+        return name
+    return fallback
+
+
+# Georgia gives the editorial display face; Segoe UI covers body text and the
+# rupee sign (Helvetica's WinAnsi encoding has no U+20B9).
+SERIF_BOLD = _register('Georgia-Bold', 'georgiab.ttf', 'Times-Bold')
+SANS = _register('SegoeUI', 'segoeui.ttf', 'Helvetica')
+SANS_BOLD = _register('SegoeUI-Bold', 'segoeuib.ttf', 'Helvetica-Bold')
+SANS_ITALIC = _register('SegoeUI-Italic', 'segoeuii.ttf', 'Helvetica-Oblique')
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'brew-guide.pdf'
@@ -28,29 +48,29 @@ MUTED = colors.HexColor('#5C7064')
 LINE = colors.HexColor('#E2DDD5')
 
 STYLES = {
-    'cover_title': ParagraphStyle('cover_title', fontName='Times-Bold', fontSize=40,
+    'cover_title': ParagraphStyle('cover_title', fontName=SERIF_BOLD, fontSize=40,
                                   leading=46, textColor=colors.white, spaceAfter=10),
-    'cover_sub': ParagraphStyle('cover_sub', fontName='Helvetica', fontSize=15,
+    'cover_sub': ParagraphStyle('cover_sub', fontName=SANS, fontSize=15,
                                 leading=22, textColor=colors.HexColor('#E0DDD5')),
-    'cover_eyebrow': ParagraphStyle('cover_eyebrow', fontName='Helvetica-Bold', fontSize=10,
+    'cover_eyebrow': ParagraphStyle('cover_eyebrow', fontName=SANS_BOLD, fontSize=10,
                                     leading=14, textColor=GOLD, spaceAfter=14),
-    'h1': ParagraphStyle('h1', fontName='Times-Bold', fontSize=26, leading=32,
+    'h1': ParagraphStyle('h1', fontName=SERIF_BOLD, fontSize=26, leading=32,
                          textColor=TEAL, spaceAfter=4),
-    'lead': ParagraphStyle('lead', fontName='Helvetica', fontSize=11, leading=17,
-                           textColor=MUTED, spaceAfter=16),
-    'tea': ParagraphStyle('tea', fontName='Helvetica-Bold', fontSize=11.5, leading=15, textColor=TEAL),
-    'flavour': ParagraphStyle('flavour', fontName='Helvetica-Oblique', fontSize=9, leading=12, textColor=MUTED),
-    'cell': ParagraphStyle('cell', fontName='Helvetica', fontSize=10, leading=13, textColor=INK),
-    'cell_bold': ParagraphStyle('cell_bold', fontName='Helvetica-Bold', fontSize=10, leading=13, textColor=TEAL),
-    'th': ParagraphStyle('th', fontName='Helvetica-Bold', fontSize=8, leading=11,
+    'lead': ParagraphStyle('lead', fontName=SANS, fontSize=11, leading=17,
+                           textColor=MUTED, spaceAfter=12),
+    'tea': ParagraphStyle('tea', fontName=SANS_BOLD, fontSize=11.5, leading=15, textColor=TEAL),
+    'flavour': ParagraphStyle('flavour', fontName=SANS_ITALIC, fontSize=9, leading=12, textColor=MUTED),
+    'cell': ParagraphStyle('cell', fontName=SANS, fontSize=10, leading=13, textColor=INK),
+    'cell_bold': ParagraphStyle('cell_bold', fontName=SANS_BOLD, fontSize=10, leading=13, textColor=TEAL),
+    'th': ParagraphStyle('th', fontName=SANS_BOLD, fontSize=8, leading=11,
                          textColor=GOLD),
-    'h2': ParagraphStyle('h2', fontName='Times-Bold', fontSize=17, leading=21,
+    'h2': ParagraphStyle('h2', fontName=SERIF_BOLD, fontSize=17, leading=21,
                          textColor=TEAL, spaceBefore=14, spaceAfter=6),
-    'body': ParagraphStyle('body', fontName='Helvetica', fontSize=10.5, leading=16,
+    'body': ParagraphStyle('body', fontName=SANS, fontSize=10.5, leading=16,
                            textColor=INK, spaceAfter=6),
-    'bullet': ParagraphStyle('bullet', fontName='Helvetica', fontSize=10.5, leading=16,
-                             textColor=INK, leftIndent=14, bulletIndent=2, spaceAfter=4),
-    'foot': ParagraphStyle('foot', fontName='Helvetica', fontSize=8.5, leading=12,
+    'bullet': ParagraphStyle('bullet', fontName=SANS, fontSize=10.5, leading=16,
+                             textColor=INK, leftIndent=14, bulletIndent=2, spaceAfter=3),
+    'foot': ParagraphStyle('foot', fontName=SANS, fontSize=8.5, leading=12,
                            textColor=MUTED, alignment=1),
 }
 
@@ -70,7 +90,7 @@ def content_page(canvas, doc):
     canvas.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
     canvas.setFillColor(GOLD)
     canvas.rect(0, A4[1] - 6, A4[0], 6, fill=1, stroke=0)
-    canvas.setFont('Helvetica', 8)
+    canvas.setFont(SANS, 8)
     canvas.setFillColor(MUTED)
     canvas.drawString(18 * mm, 12 * mm, 'NEVISAN · Whole-leaf Assam tea')
     canvas.drawRightString(A4[0] - 18 * mm, 12 * mm, f'Page {doc.page}')
@@ -136,8 +156,8 @@ def build():
         ('BACKGROUND', (0, 1), (-1, -1), colors.white),
         ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, CREAM]),
         ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-        ('TOPPADDING', (0, 0), (-1, -1), 9),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 9),
+        ('TOPPADDING', (0, 0), (-1, -1), 7),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 7),
         ('LEFTPADDING', (0, 0), (-1, -1), 8),
         ('RIGHTPADDING', (0, 0), (-1, -1), 8),
         ('LINEBELOW', (0, 0), (-1, -1), 0.4, LINE),

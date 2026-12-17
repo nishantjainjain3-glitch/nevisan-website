@@ -130,7 +130,7 @@ async function sendWelcomeEmail(email, couponCode) {
             <tr>
               <td style="text-align:center;padding:0 32px 32px;">
                 <a href="${whatsappLink}" 
-                   style="display:inline-block;background:#25D366;color:#FFFFFF;padding:14px 28px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,0.3);">
+                   style="display:inline-block;background:#25D366;color:#15271b;padding:14px 28px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 4px 16px rgba(37,211,102,0.3);">
                   💬 Order on WhatsApp → Auto-applies ₹100
                 </a>
               </td>

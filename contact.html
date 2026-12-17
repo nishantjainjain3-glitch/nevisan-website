@@ -81,7 +81,6 @@
     }
   ]
 }
-</script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -219,7 +218,7 @@
     }
     .btn-gold {
       background: #25D366;
-      color: #fff !important;
+      color: #15271b !important;
       text-align: center;
       padding: 0.85rem 1rem;
       border-radius: 8px;
@@ -266,15 +265,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <!-- Universal Cookie Consent & Google Consent Mode v2 -->
-  <script src="/consent.js?v=2"></script>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W3Q7DNWTKP"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-W3Q7DNWTKP');
-  </script>
+  <script src="/consent.js?v=2" defer></script>
   <link rel="stylesheet" href="/site-polish.css?v=6">
 <link rel="stylesheet" href="/order-policy.css?v=1">
 <link rel="stylesheet" href="/brand-system.css?v=1">
@@ -361,7 +352,6 @@
     <button onclick="window.updateNevisanConsent(true)" style="background:#C9A84C;border:none;color:#15271B;font-weight:700;padding:8px 18px;border-radius:6px;font-size:16px;cursor:pointer;">Accept All</button>
   </div>
 </div>
-<script>
   (function(){
     try {
       if(!localStorage.getItem('nevisan_cookie_consent')){
@@ -372,7 +362,6 @@
       }
     }catch(e){}
   })();
-</script>
 
 <script src="/site-polish.js?v=1" defer></script>
 <script src="/assets/email-capture.js?v=1" defer></script>

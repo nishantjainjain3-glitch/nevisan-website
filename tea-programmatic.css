@@ -1,0 +1,83 @@
+/* Nevisan tea guides: occasion and comparison pages under /tea/. */
+.tea-guide{max-width:1120px;margin:auto;padding:40px 32px 72px;line-height:1.8}
+.tea-guide h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 20px}
+.tea-guide h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 18px}
+.tea-guide h3{font-size:21px;line-height:1.3;margin:0 0 10px}
+.tea-guide a{color:var(--brand-ink,#192d20);text-underline-offset:4px}
+.tea-guide img{height:auto}
+.tea-crumbs{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--brand-muted,#586451);margin-bottom:26px}
+.tea-crumbs a{color:var(--brand-muted,#586451);text-decoration:none}
+.tea-crumbs a:hover{text-decoration:underline}
+.tea-crumbs span[aria-current]{color:var(--brand-ink,#192d20)}
+.tea-eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:#8a6d35;margin:0}
+.tea-lede{font-size:18px;color:#3d4a3c;max-width:70ch;margin:0 0 30px}
+.tea-hero{margin:0 0 42px}
+.tea-hero img{display:block;width:100%;max-height:540px;object-fit:cover;border-radius:4px;border:1px solid var(--brand-line,#d9d2c3)}
+.tea-hero figcaption,.tea-versus figcaption{font-size:12px;color:var(--brand-muted,#586451);margin-top:10px;line-height:1.6}
+.tea-section{margin:0 0 48px;scroll-margin-top:100px}
+.tea-section>p{color:#3d4a3c;max-width:72ch}
+.tea-picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:24px 0 0}
+.tea-card{background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;padding:24px;min-width:0}
+.tea-card h3{margin-bottom:10px}
+.tea-card h3 a{text-decoration:none}
+.tea-card h3 a:hover{text-decoration:underline}
+.tea-card p{margin:0 0 16px;color:#3d4a3c;font-size:15px}
+.tea-card__facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px;font-size:13px;line-height:1.65}
+.tea-card__facts dt{color:#7a6a4a;font-weight:600}
+.tea-card__facts dd{margin:0;color:#2a3a2d;overflow-wrap:anywhere}
+.tea-card .tea-card__note{font-size:12px;color:var(--brand-muted,#586451);margin:0;padding-top:12px;border-top:1px solid var(--brand-line,#d9d2c3)}
+.tea-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;list-style:none;counter-reset:step;padding:0;margin:22px 0 0}
+.tea-steps li{counter-increment:step;background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;padding:24px;min-width:0}
+.tea-steps li:before{content:'0' counter(step);display:block;color:#9b7d3a;font-size:13px;font-weight:600;margin-bottom:10px}
+.tea-steps p{margin:0;color:#3d4a3c;font-size:15px}
+.tea-faq{background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;margin:0 0 10px}
+.tea-faq summary{cursor:pointer;padding:16px 20px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none;gap:12px}
+.tea-faq summary::-webkit-details-marker{display:none}
+.tea-faq summary:before{content:'+';color:#9b7d3a;font-size:18px;line-height:1;flex:none}
+.tea-faq[open] summary:before{content:'–'}
+.tea-faq p{margin:0;padding:0 20px 18px 44px;color:#3d4a3c;font-size:15px}
+.tea-versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 44px}
+.tea-versus figure{margin:0}
+.tea-versus img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;border:1px solid var(--brand-line,#d9d2c3)}
+.tea-choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.tea-choose>div{background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;padding:24px;min-width:0}
+.tea-choose h3{font-size:20px}
+.tea-choose ul{margin:0;padding-left:20px;color:#3d4a3c;font-size:15px}
+.tea-choose li{margin-bottom:8px}
+.tea-table-wrap{overflow-x:auto;border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;margin-top:22px;background:var(--brand-card,#fcfaf5)}
+.tea-table-wrap table{border-collapse:collapse;width:100%;min-width:600px;text-align:left;font-size:14px}
+.tea-guide caption{text-align:left;padding:16px 18px;font-weight:600;color:var(--brand-ink,#192d20)}
+.tea-guide th,.tea-guide td{padding:14px 18px;border-top:1px solid var(--brand-line,#d9d2c3);vertical-align:top}
+.tea-guide thead{background:#ece7da}
+.tea-guide thead th{font-weight:600;font-size:13px}
+.tea-guide tbody th{font-weight:500;min-width:120px}
+.tea-guide td{overflow-wrap:anywhere}
+.tea-cta{display:inline-block;background:var(--brand-forest,#15271b);color:#fff!important;padding:12px 22px;margin:4px 14px 8px 0;text-decoration:none;border-radius:3px;font-weight:600;font-size:14px}
+.tea-cta:hover{background:#213b29}
+.tea-note{border-top:1px solid var(--brand-line,#d9d2c3);padding-top:28px;margin:0 0 44px}
+.tea-note h2{font-size:24px;margin-bottom:12px}
+.tea-note p{color:var(--brand-muted,#586451);font-size:13px;line-height:1.75;max-width:78ch;margin:0 0 10px}
+.tea-more{border-top:1px solid var(--brand-line,#d9d2c3);padding-top:32px;margin-bottom:16px}
+.tea-more h2{font-size:26px}
+.tea-more ul,.tea-index{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tea-more a{display:flex;align-items:center;min-height:44px;padding:10px 14px;background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;text-decoration:none;font-size:13px;line-height:1.45}
+.tea-more a:hover{border-color:#96742e;text-decoration:underline}
+.tea-index a{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:16px 18px;background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;text-decoration:none;line-height:1.5}
+.tea-index a:hover{border-color:#96742e}
+.tea-index strong{font-size:15px;font-weight:600;color:var(--brand-ink,#192d20)}
+.tea-index span{font-size:13px;color:var(--brand-muted,#586451)}
+@media(max-width:900px){
+  .tea-more ul,.tea-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .tea-guide{padding:28px 20px 48px}
+  .tea-picks,.tea-steps,.tea-versus,.tea-choose{grid-template-columns:1fr}
+  .tea-card,.tea-steps li,.tea-choose>div{padding:20px}
+  .tea-more ul,.tea-index{grid-template-columns:1fr}
+  .tea-lede{font-size:16px;margin-bottom:24px}
+  .tea-faq summary{padding:14px 16px}
+  .tea-faq p{padding:0 16px 16px 38px}
+  .tea-guide th,.tea-guide td{padding:12px 14px}
+  .tea-section{margin-bottom:38px}
+}
+@media(prefers-reduced-motion:reduce){.tea-guide *{scroll-behavior:auto!important;transition:none!important}}

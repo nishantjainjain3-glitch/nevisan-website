@@ -1,0 +1,654 @@
+{
+  "reviewed_at": "2026-12-17",
+  "basis": "Copy uses only the checked product catalog (ingredients, brew directions, 50g / MRP 499) and the site's published preparation guidance. No health claims, no caffeine-free claims, no discount claims. Every Nevisan tea is a tea-leaf blend and contains caffeine.",
+  "occasions": [
+    {
+      "slug": "morning",
+      "nav": "Morning",
+      "eyebrow": "THE FIRST CUP",
+      "h1": "Tea for the morning",
+      "title": "Tea for the Morning: Four Nevisan Blends to Start With | Nevisan",
+      "description": "Which Nevisan whole-leaf tea suits a morning cup? Compare four blends by flavour and brew time, with measured leaf, water temperature and steep guidance.",
+      "intro": "A morning cup is usually the one you repeat most often, so it is worth choosing a tea you can brew without thinking. These four blends are the simplest starting points: one plain leaf, one warming, one bright and one floral. All are 50g loose-leaf packets at MRP \u20b9499, and all contain caffeine.",
+      "image": "/teas/editorial/organic-serving.webp",
+      "image_alt": "A cup of brewed Nevisan whole-leaf green tea beside the loose leaves",
+      "teas": [
+        {
+          "handle": "organic-green-tea",
+          "reason": "The plainest option: one ingredient, whole-leaf green tea. If you have never brewed loose leaf before, start here so you can taste the leaf itself without an added flavour in the way."
+        },
+        {
+          "handle": "ginger-green-tea",
+          "reason": "Warming and fragrant, with dried ginger flakes and natural ginger flavour on a mellow green-tea base. A good choice if plain green tea tastes too grassy first thing."
+        },
+        {
+          "handle": "lemongrass-green-tea",
+          "reason": "Bright citrus character from dried lemongrass stalks. It reads as a fresh, lighter cup, and it also works chilled later in the day."
+        },
+        {
+          "handle": "blue-flower-green-tea",
+          "reason": "Delicate florals and a vivid blue cup from dried butterfly pea flowers. The gentlest of the four in flavour, and the most distinctive in the cup."
+        }
+      ],
+      "steps": [
+        ["Measure 2\u20132.5g of leaf", "Use the quantity on your pouch. A small scale makes a repeatable cup, and 2g is roughly a level teaspoon of whole leaf."],
+        ["Heat fresh water to 85\u201390\u00b0C", "Avoid pouring a hard boil straight onto green tea. A thermometer or a temperature-controlled kettle helps."],
+        ["Steep for 1.5\u20132 minutes", "Give the leaves room in a strainer or small pot and set a timer. Whole leaves expand as they brew."],
+        ["Strain, then taste plain", "Pour the tea off the leaves before you add anything. Adjust one setting at a time on the next cup."]
+      ],
+      "faqs": [
+        ["Does morning tea need milk?", "These are green and oolong teas with delicate flavours, so try the first cup plain. Milk tends to mask the leaf character, and it is not part of the brewing directions on the pouch."],
+        ["How much caffeine is in a cup?", "Every Nevisan tea contains caffeine because every blend has a tea-leaf base. We do not publish a milligram figure per cup, because caffeine varies with the leaf, the serving size and how long you steep."],
+        ["Can I brew it the night before?", "Brew it fresh for the flavour you are paying for. If you want a cold cup, brew hot, strain fully and chill promptly rather than leaving leaves sitting in water overnight."],
+        ["Which of the four is mildest?", "Organic Green and Blue Flower are the lightest in flavour. Ginger is the most assertive and Lemongrass the brightest. All four use the same 85\u201390\u00b0C water and a short steep."]
+      ]
+    },
+    {
+      "slug": "afternoon",
+      "nav": "Afternoon",
+      "eyebrow": "THE MIDDLE OF THE DAY",
+      "h1": "Tea for the afternoon",
+      "title": "Tea for the Afternoon: Oolong, Tulsi and Plain Green | Nevisan",
+      "description": "Three Nevisan whole-leaf teas for an afternoon cup: a toasty GABA oolong, a herbaceous tulsi green and the plain organic leaf. Brew times and flavour notes.",
+      "intro": "An afternoon cup is often about the pause as much as the drink. These three blends suit a slower few minutes at a desk or a kitchen table: a toasty oolong, a herbaceous green and the plain leaf. Each is a 50g packet at MRP \u20b9499 and each contains caffeine.",
+      "image": "/teas/editorial/gaba-hot.webp",
+      "image_alt": "An amber cup of Nevisan GABA oolong tea",
+      "teas": [
+        {
+          "handle": "gaba-oolong-tea",
+          "reason": "A partly oxidised Assam oolong with toasty, stone-fruit notes and a honey-like finish. The amber cup reads closer to black tea than green, which makes it an easy step for anyone who finds green tea thin."
+        },
+        {
+          "handle": "tulsi-green-tea",
+          "reason": "Holy basil leaves bring a leafy, aromatic note to the green-tea base. Choose it when you want a fuller herb character rather than a floral one."
+        },
+        {
+          "handle": "organic-green-tea",
+          "reason": "Pure unflavoured whole leaf. If you drink several cups a day, the plain tea is the one that stays interesting longest because there is nothing to tire of."
+        }
+      ],
+      "steps": [
+        ["Choose one tea, not three", "Brew a single blend properly rather than a weak cup of several. The flavour difference between these teas is the point."],
+        ["Use 85\u201390\u00b0C water", "All three take the same water temperature, so one kettle setting covers the whole afternoon."],
+        ["Steep about 2 minutes", "GABA Oolong and Tulsi Green both list 2 minutes on the pouch. Strain fully when the timer ends."],
+        ["Re-steep the same leaves", "Whole leaves often give a useful second cup in the same session. Add fresh hot water and taste as you go."]
+      ],
+      "faqs": [
+        ["Is GABA oolong a nootropic or supplement?", "No. It is a tea. The declared ingredient is whole-leaf Assam oolong tea, and we have not measured a GABA dose in the finished blend, so treat it as a toasty cup rather than a supplement."],
+        ["Does the oolong contain caffeine?", "Yes. All ten Nevisan teas are tea-leaf blends and all contain caffeine. Oolong is not a caffeine-free drink."],
+        ["How many cups does a 50g packet make?", "About 25 cups at 2g per cup, and more if you re-steep the same leaves. Whole leaf generally gives a better second cup than a tea bag."],
+        ["Which is best if I usually drink black tea?", "Start with GABA Oolong. Its toasty, amber character is the closest of the three to a black tea, while still being a lighter cup."]
+      ]
+    },
+    {
+      "slug": "after-a-meal",
+      "nav": "After a meal",
+      "eyebrow": "AFTER THE PLATE",
+      "h1": "Tea after a meal",
+      "title": "Tea After a Meal: Ginger, Spearmint, Tulsi and Chamomile | Nevisan",
+      "description": "Four Nevisan whole-leaf teas to finish a meal: warming ginger, fresh spearmint, herbaceous tulsi and soft chamomile. What each tastes like and how to brew it.",
+      "intro": "A cup after eating is a habit in most Indian homes, and the blend you choose changes the whole finish of the meal. These four are the most useful post-meal options: one warming, one minty, one herbaceous and one floral. All are green-tea blends, all contain caffeine, and each 50g packet is MRP \u20b9499.",
+      "image": "/teas/editorial/spearmint-cup.webp",
+      "image_alt": "A cup of Nevisan spearmint green tea",
+      "teas": [
+        {
+          "handle": "ginger-green-tea",
+          "reason": "Warming and fragrant, and the most traditional-feeling of the four after a heavy meal. Dried ginger flakes and natural ginger flavour sit on a mellow green-tea base."
+        },
+        {
+          "handle": "spearmint-green-tea",
+          "reason": "A clean mint note that leaves the palate feeling fresh. The most direct choice if you want the cup to clear the taste of what you just ate."
+        },
+        {
+          "handle": "tulsi-green-tea",
+          "reason": "Leafy, aromatic holy basil. Suits a household where tulsi is already a familiar after-meal herb, with green tea underneath it."
+        },
+        {
+          "handle": "chamomile-green-tea",
+          "reason": "Soft florals with honeyed apple-like notes. The gentlest of the four, for when you want something quiet rather than bracing."
+        }
+      ],
+      "steps": [
+        ["Brew lighter than you think", "After a meal the cup is a finish, not a course. Use the lower end of the leaf measure and a short steep so it does not turn bitter."],
+        ["Keep the water at 85\u201390\u00b0C", "All four blends list the same water temperature. Boiling water flattens the aromatics."],
+        ["Steep 1.5\u20132 minutes", "Ginger and Spearmint list 1.5\u20132 minutes; Chamomile lists 2 minutes. Strain fully rather than leaving leaves in the cup."],
+        ["Drink it plain first", "Taste before adding anything. If you want sweetness, add a little rather than assuming the cup needs it."]
+      ],
+      "faqs": [
+        ["Does this tea help digestion?", "It is a pleasant drink to finish a meal, and we make no medical claim beyond that. Tea is a food and drink, not a treatment for indigestion or any other condition."],
+        ["Is it too late in the day for caffeine?", "These blends contain caffeine because they contain green tea. If caffeine affects your sleep, keep a caffeinated cup earlier in the day rather than immediately before bed."],
+        ["How soon after eating should I drink it?", "There is no rule we can give you. Most people simply finish the meal and brew a cup. Follow your own comfort."],
+        ["Which one is least bitter?", "Chamomile Green is the softest. If any cup tastes bitter, shorten the steep or use slightly cooler water next time rather than adding sugar."]
+      ]
+    },
+    {
+      "slug": "evening",
+      "nav": "Evening",
+      "eyebrow": "THE END OF THE DAY",
+      "h1": "Tea for the evening",
+      "title": "Tea for the Evening: Chamomile, GABA Oolong and Tulsi | Nevisan",
+      "description": "Three Nevisan whole-leaf teas for an evening cup, with an honest note on caffeine. Compare chamomile, GABA oolong and tulsi by flavour and brew time.",
+      "intro": "Evening tea is usually chosen for the ritual: a warm cup, a slower pace, the day closing. These three blends suit that mood by flavour. One thing to be clear about first: none of them is caffeine-free. Every Nevisan tea has a tea-leaf base, so if caffeine keeps you awake, drink your caffeinated cup earlier and choose something else at bedtime.",
+      "image": "/teas/editorial/chamomile-ritual.webp",
+      "image_alt": "A cup of Nevisan chamomile green tea in a quiet evening setting",
+      "teas": [
+        {
+          "handle": "chamomile-green-tea",
+          "reason": "Soft florals and honeyed apple-like notes. The most restful-tasting of the three, provided you are not sensitive to the caffeine in its green-tea base."
+        },
+        {
+          "handle": "gaba-oolong-tea",
+          "reason": "Toasty, amber and rounded, with a honey-like finish. A good evening choice if you want something that feels substantial rather than light and floral."
+        },
+        {
+          "handle": "tulsi-green-tea",
+          "reason": "Herbaceous and fragrant. Choose it if tulsi is already part of your evening routine and you want it over a green-tea base."
+        }
+      ],
+      "steps": [
+        ["Decide on caffeine first", "If you know caffeine disrupts your sleep, treat these as daytime teas. The flavour is gentle; the caffeine is still there."],
+        ["Use 85\u201390\u00b0C water", "A gentler pour protects the floral and toasty notes in all three blends."],
+        ["Steep 2 minutes", "Chamomile, GABA Oolong and Tulsi Green all list about 2 minutes. Set a timer so the cup does not drift bitter."],
+        ["Sit with the cup", "Strain it, put the phone down and drink it while it is warm. The pause is most of the benefit people describe."]
+      ],
+      "faqs": [
+        ["Is chamomile tea caffeine-free?", "Not this one. Nevisan Chamomile Green Tea is a green-tea blend with chamomile flowers added, so it contains caffeine. A pure chamomile infusion is a different drink."],
+        ["Can I drink these before bed?", "That depends on how caffeine affects you. We cannot promise a sleep benefit, and we do not describe these teas as sleep aids. If you are sensitive, choose an earlier cup."],
+        ["Which is the mildest in flavour?", "Chamomile Green. GABA Oolong is toastier and fuller, and Tulsi Green has the strongest herb note."],
+        ["Can I re-steep an evening cup?", "Yes. Keep the drained leaves and add fresh hot water in the same session. The second cup is usually lighter, which often suits the evening."]
+      ]
+    },
+    {
+      "slug": "iced-and-cold",
+      "nav": "Iced & cold",
+      "eyebrow": "OVER ICE",
+      "h1": "Tea for iced cups and cold brewing",
+      "title": "Iced Tea and Cold Brew: Four Nevisan Blends That Work Chilled | Nevisan",
+      "description": "Which Nevisan whole-leaf teas suit an iced cup, how to brew and chill them properly, and an honest note on fridge cold-brewing times we have not tested.",
+      "intro": "Four of the ten blends carry flavours that hold up when the cup goes cold: citrus, mint, floral and ginger. The method we publish is brew hot, strain fully, then chill. A fridge infusion is a popular alternative, but we have not tested a specific cold-steep time for these blends, so we do not print one.",
+      "image": "/teas/editorial/lemongrass-iced.webp",
+      "image_alt": "A glass of iced Nevisan lemongrass green tea with ice",
+      "teas": [
+        {
+          "handle": "lemongrass-green-tea",
+          "reason": "Bright citrus is the most refreshing flavour cold. Brew it at the normal strength and chill it rather than making it weaker to allow for ice."
+        },
+        {
+          "handle": "spearmint-green-tea",
+          "reason": "Cooling mint reads well over ice and stays distinct even when the drink is diluted. The cleanest of the four as a cold cup."
+        },
+        {
+          "handle": "blue-flower-green-tea",
+          "reason": "Delicate florals and a vivid blue colour. The colour is the reason to chill it: a blue cup over ice is unlike anything else in the collection."
+        },
+        {
+          "handle": "ginger-green-tea",
+          "reason": "Warming ginger is the least obvious iced choice, but it makes a fragrant cold drink. Brew it a little stronger than a hot cup so the spice survives the ice."
+        }
+      ],
+      "steps": [
+        ["Brew hot at full strength", "Use the pouch directions: 2\u20132.5g leaf in 85\u201390\u00b0C water for 1.5\u20132 minutes. Do not under-brew to allow for ice."],
+        ["Strain completely", "Pour the tea off the leaves. Leaves left in the liquid keep extracting and turn the drink bitter as it cools."],
+        ["Chill promptly", "Cool the strained tea and refrigerate it. Treat it like any fresh-brewed drink rather than leaving it out on the counter."],
+        ["Pour over ice and taste", "Ice dilutes the cup. If it tastes thin, add slightly more leaf next time rather than steeping the same leaves much longer."]
+      ],
+      "faqs": [
+        ["Can I cold brew these teas in the fridge?", "It is a common method, but we have not tested a specific fridge-steep time for these blends, so we do not publish one. The method we can stand behind is brew hot, strain, then chill."],
+        ["Which blend is best over ice?", "Lemongrass for citrus and Spearmint for mint are the two most refreshing. Blue Flower is the most striking to look at."],
+        ["How long does iced tea keep?", "Brew it, strain it and refrigerate it promptly. As with any fresh-brewed drink, make what you will finish rather than storing it for days."],
+        ["Should I add sugar or lemon?", "Taste the plain chilled tea first. Lemon suits Lemongrass and Blue Flower; mint suits Spearmint. Add sweetener sparingly so the leaf still comes through."]
+      ]
+    },
+    {
+      "slug": "gifting",
+      "nav": "Gifting",
+      "eyebrow": "A CUP TO GIVE",
+      "h1": "Tea for gifting",
+      "title": "Tea Gifting: Four Distinctive Nevisan Blends at MRP \u20b9499 | Nevisan",
+      "description": "Four Nevisan whole-leaf teas that make distinctive gifts, from a colour-changing blue cup to non-alcoholic rum and whiskey flavours. 50g at MRP \u20b9499 each.",
+      "intro": "A 50g packet of whole-leaf tea is an easy gift because it is useful, it keeps, and it does not need a size. These four are the most distinctive in the collection: one changes colour, two are non-alcoholic spirit flavours and one is a familiar floral. Each packet is MRP \u20b9499. These are single pouches, not a presentation box.",
+      "image": "/teas/editorial/blue-flower-cup.webp",
+      "image_alt": "A vivid blue cup of Nevisan blue flower green tea",
+      "teas": [
+        {
+          "handle": "blue-flower-green-tea",
+          "reason": "Dried butterfly pea flowers give a vivid blue cup that shifts towards purple when you add lemon. It is the most visually surprising tea in the collection and needs no explanation to be interesting."
+        },
+        {
+          "handle": "rum-green-tea",
+          "reason": "Warm molasses and vanilla notes from natural rum flavour, with no alcohol. A good gift for someone who likes the idea of a rum note but does not drink."
+        },
+        {
+          "handle": "whiskey-green-tea",
+          "reason": "Smoky malt and oak notes from natural whiskey flavour, again non-alcoholic. Pairs naturally with the rum tea as a two-packet gift for the same person."
+        },
+        {
+          "handle": "chamomile-green-tea",
+          "reason": "Soft florals with honeyed apple-like notes. The safest choice when you do not know the recipient's taste, because almost nobody dislikes a gentle floral cup."
+        }
+      ],
+      "steps": [
+        ["Pick by the recipient, not by you", "A non-alcoholic whiskey tea is a talking point for some people and a disappointment for others. The floral blends are the safer gift."],
+        ["Give the brew directions with it", "Loose leaf needs a strainer and a short steep. Write the temperature and time on the card so the first cup is a good one."],
+        ["Keep it simple", "One well-chosen 50g packet is a better gift than a set of things the person will not open. The pouch is resealable and keeps well."],
+        ["Order through the channel that suits you", "Direct orders run through Nevisan Pay on the website; the same teas are also listed on Amazon India and Flipkart."]
+      ],
+      "faqs": [
+        ["Is the rum or whiskey tea alcoholic?", "No. Both are non-alcoholic green teas made with natural rum and whiskey flavours. The flavour names describe taste, not alcohol content."],
+        ["Is this a gift box?", "No. These are individual 50g resealable pouches. If you want more than one tea, order the packets you want rather than expecting a presentation box."],
+        ["Which is the most unusual gift?", "Blue Flower Green Tea. The butterfly pea flowers make a blue cup that turns towards purple with lemon, which is memorable in a way a standard green tea is not."],
+        ["Do the teas keep?", "Yes, if the pouch is sealed and stored somewhere dry and away from strong light and smells. Whole leaf keeps its character well in a resealable packet."]
+      ]
+    },
+    {
+      "slug": "desk",
+      "nav": "At the desk",
+      "eyebrow": "THE WORKING CUP",
+      "h1": "Tea for the desk",
+      "title": "Tea for the Desk: Three Nevisan Blends for a Workday Cup | Nevisan",
+      "description": "Three Nevisan whole-leaf teas that work at a desk: plain organic, warming ginger and fresh spearmint. What you need to brew them and how many cups a pouch gives.",
+      "intro": "Desk tea has different requirements from a weekend cup: it has to be quick, it has to survive interruptions and it should not need milk or a whole shelf of equipment. These three blends are the most practical for a workday. Each is a 50g packet at MRP \u20b9499 and each contains caffeine, which is usually the point of a desk cup.",
+      "image": "/teas/editorial/organic-branded-ritual.webp",
+      "image_alt": "A cup of Nevisan organic green tea on a desk",
+      "teas": [
+        {
+          "handle": "organic-green-tea",
+          "reason": "One ingredient, no decisions. The plain leaf is the most forgiving desk tea because there is no added flavour to mask if the steep runs long, though it will still turn bitter if you forget it."
+        },
+        {
+          "handle": "ginger-green-tea",
+          "reason": "Warming and fragrant enough to be noticeable in a busy room. A good mid-morning cup when plain green tea feels too quiet."
+        },
+        {
+          "handle": "spearmint-green-tea",
+          "reason": "A clean mint note that survives being drunk slowly between tasks. Also the most pleasant of the three if the cup goes cold on your desk."
+        }
+      ],
+      "steps": [
+        ["Keep a strainer at your desk", "A small basket strainer and a mug are enough. You do not need a teapot or a machine, and whole leaf needs room to expand."],
+        ["Measure once and remember it", "Find the leaf quantity that suits your mug and stick to it. A 2\u20132.5g measure is the pouch starting point."],
+        ["Use water just off the boil", "85\u201390\u00b0C is right for all three. If you have no thermometer, let a freshly boiled kettle stand for a minute or two."],
+        ["Set a timer", "A 1.5\u20132 minute timer is the difference between a good desk cup and a bitter one. Strain when it goes off."]
+      ],
+      "faqs": [
+        ["Do I need special equipment?", "A mug, a strainer and hot water are enough. A small scale helps you repeat a cup you like, but it is not essential."],
+        ["How many cups will one packet give me?", "About 25 cups at 2g per cup, and more if you re-steep the same leaves during the day. A 50g pouch lasts a desk drinker a few weeks."],
+        ["Can I leave the leaves in my mug?", "Better not. Leaves left in the water keep extracting and the cup turns bitter. Strain them out when the timer ends and keep them for a second steep."],
+        ["Will the tea smell strong in an office?", "Ginger and Spearmint are noticeable, Organic Green is subtle. If the room is shared, the plain leaf is the least conspicuous choice."]
+      ]
+    },
+    {
+      "slug": "travel",
+      "nav": "Travelling",
+      "eyebrow": "A RITUAL ON THE ROAD",
+      "h1": "Tea for travel",
+      "title": "Travel Tea: Packing Nevisan Whole-Leaf Pouches for a Trip | Nevisan",
+      "description": "How to travel with Nevisan whole-leaf tea: what to pack, how to store an opened 50g pouch, and which blends suit a hotel room cup. All ten at MRP \u20b9499.",
+      "intro": "A 50g pouch is a sensible travel size: light, resealable and enough for roughly 25 cups, or more if you re-steep. All ten Nevisan teas travel the same way, so the choice is really about which flavours you want away from home. Check your airline and destination rules on powdered and plant products before you pack.",
+      "image": "/teas/editorial/tulsi-serving.webp",
+      "image_alt": "A cup of Nevisan tulsi green tea being served",
+      "teas": [
+        {
+          "handle": "organic-green-tea",
+          "reason": "The most versatile pouch to pack because it is unflavoured and works with whatever food you find. If you only take one tea, take this one."
+        },
+        {
+          "handle": "ginger-green-tea",
+          "reason": "Warming and useful on a long journey or in a cold hotel room. The ginger note is strong enough to be comforting when the water is not quite right."
+        },
+        {
+          "handle": "spearmint-green-tea",
+          "reason": "Fresh and clean, and pleasant even if you have to drink it lukewarm. A good second pouch alongside the plain leaf."
+        },
+        {
+          "handle": "blue-flower-green-tea",
+          "reason": "If you are travelling to see people, a blue cup is a small event. It also makes an easy gift for a host because the pouch is light and resealable."
+        }
+      ],
+      "steps": [
+        ["Keep the pouch sealed", "Leave the tea in its resealable packet rather than decanting it. Whole leaf picks up surrounding smells quickly in a suitcase."],
+        ["Pack it flat and dry", "Put the pouch inside a sealed bag with your clothes rather than next to toiletries. Moisture and scent are the two things that spoil leaf tea."],
+        ["Bring a small strainer", "Hotel rooms usually have a kettle but rarely a strainer. A lightweight basket strainer is the one piece of equipment worth carrying."],
+        ["Brew to the pouch directions", "85\u201390\u00b0C and 1.5\u20132 minutes. If you have no thermometer, let the kettle stand briefly after boiling."]
+      ],
+      "faqs": [
+        ["Can I take tea in cabin baggage?", "That depends on your airline and the security rules at each airport, and we cannot give you a ruling. A sealed, commercially packed pouch is the simplest thing to declare if you are asked."],
+        ["How should I store an opened pouch?", "Seal it, keep it dry and away from light and strong smells. Whole leaf loses its character faster when it is left open in a warm kitchen or a hot car."],
+        ["Can I brew it in a hotel room?", "Yes, if you have hot water and a strainer. Use the kettle to heat water, let it stand briefly, then steep for 1.5\u20132 minutes and strain into a cup."],
+        ["Which blends travel best?", "All ten are 50g pouches and travel the same way. Organic Green is the most versatile; Ginger is the most comforting; Blue Flower is the most giftable."]
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "organic-green-tea",
+      "b": "gaba-oolong-tea",
+      "title": "Organic Green Tea vs GABA Oolong: Which Nevisan Tea? | Nevisan",
+      "description": "Organic Green and GABA Oolong compared: green versus oolong processing, cup colour, flavour and brew time. Both are 50g Assam whole-leaf teas at MRP \u20b9499.",
+      "intro": "These are the two plainest teas in the collection: one unflavoured green tea, one unflavoured oolong. They share a price, a packet size and a brew temperature, and they taste completely different. The choice comes down to whether you want fresh and grassy or toasty and amber.",
+      "choose_a": [
+        "You want the plain leaf with nothing added and the freshest, grassiest character.",
+        "You like a pale green-gold cup that reads clearly as green tea.",
+        "You want the simplest base for an iced cup or for experimenting with additions.",
+        "You are new to loose leaf and want the most straightforward starting point."
+      ],
+      "choose_b": [
+        "You prefer toasty, stone-fruit notes and a honey-like finish without any sweetener.",
+        "You usually drink black tea and find green tea thin.",
+        "You want an amber cup that feels fuller in the mouth.",
+        "You want a single-ingredient tea that is not another green tea."
+      ],
+      "differences": [
+        ["Processing", "Green tea: leaves are not oxidised", "Oolong: leaves are partly oxidised"],
+        ["Cup colour", "Pale green-gold", "Amber"],
+        ["Flavour", "Fresh and grassy", "Toasty with stone fruit"],
+        ["Added ingredients", "None", "None"],
+        ["Water and time", "85\u201390\u00b0C, 2 minutes", "85\u201390\u00b0C, 2 minutes"]
+      ],
+      "verdict": "Both are single-ingredient Assam whole-leaf teas at the same price, so this is purely a flavour decision. Choose Organic Green for a clean everyday cup and GABA Oolong when you want something toastier and closer to black tea.",
+      "faqs": [
+        ["Are both of these unflavoured?", "Yes. Organic Green is whole-leaf green tea and GABA Oolong is whole-leaf oolong tea. Neither has an added botanical or flavour."],
+        ["Which has more caffeine?", "Both are tea-leaf products and both contain caffeine. We do not publish milligram figures because caffeine varies with leaf, serving size and steep time."],
+        ["Can I brew them the same way?", "Yes. Both list 85\u201390\u00b0C water, 2\u20132.5g of leaf and a 2-minute steep, so one kettle setting covers both."],
+        ["Which is better iced?", "Organic Green, because its fresh character survives chilling. GABA Oolong's toasty notes are usually more enjoyable hot."]
+      ]
+    },
+    {
+      "a": "spearmint-green-tea",
+      "b": "chamomile-green-tea",
+      "title": "Spearmint vs Chamomile Green Tea: Which Nevisan Blend? | Nevisan",
+      "description": "Spearmint Green Tea and Chamomile Green Tea compared by aroma, flavour and best serving temperature. Both are 50g Nevisan whole-leaf blends at MRP \u20b9499.",
+      "intro": "These two are the most popular herbal-style blends in the collection, and they pull in opposite directions. Spearmint is cooling and clean; chamomile is soft and floral. Both sit on the same whole-leaf green-tea base, so both contain caffeine.",
+      "choose_a": [
+        "You want a cooling, minty cup with a clean finish.",
+        "You like a tea that works as well chilled as it does hot.",
+        "You want something to clear the palate after a meal.",
+        "You enjoy a bright, assertive aroma."
+      ],
+      "choose_b": [
+        "You prefer soft florals and honeyed apple-like notes.",
+        "You want a gentler cup with less aroma in the room.",
+        "You drink your tea warm rather than iced.",
+        "You want a floral blend that almost anyone will accept."
+      ],
+      "differences": [
+        ["Added botanical", "Spearmint leaves (Mentha spicata)", "Chamomile flowers (Matricaria chamomilla)"],
+        ["Aroma", "Cool mint", "Soft floral"],
+        ["Flavour weight", "Bright and clean", "Light and rounded"],
+        ["Best served", "Hot or over ice", "Warm"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Spearmint is the fresher, more assertive cup and the better iced tea. Chamomile is the softer, more floral one and the safer gift. Neither is caffeine-free, because both use a green-tea base.",
+      "faqs": [
+        ["Is chamomile green tea caffeine-free?", "No. It is a green-tea blend with chamomile flowers added, so it contains caffeine. A pure chamomile infusion is a different drink."],
+        ["Which is better before bed?", "Neither is a caffeine-free bedtime drink. If caffeine affects your sleep, treat both as daytime teas regardless of how gentle they taste."],
+        ["Can I mix them?", "You can, but taste each one first. Blending two flavoured teas makes it harder to tell what you like about either."],
+        ["Which suits iced tea?", "Spearmint. Its mint note stays distinct when the drink is chilled and diluted by ice."]
+      ]
+    },
+    {
+      "a": "ginger-green-tea",
+      "b": "tulsi-green-tea",
+      "title": "Ginger vs Tulsi Green Tea: Spice or Herb? | Nevisan",
+      "description": "Ginger Green Tea and Tulsi Green Tea compared: warming spice versus leafy herb, aroma, finish and brew time. Both 50g Nevisan whole-leaf blends at MRP \u20b9499.",
+      "intro": "Both of these are green teas with a strong added character, but the characters are different in kind. Ginger is a warming spice; tulsi is a leafy herb. If you know which of those two you reach for in a kitchen, you already know which packet to buy.",
+      "choose_a": [
+        "You want warmth and spice rather than a leafy note.",
+        "You like a fragrant cup that reads as comforting on a cold day.",
+        "You want a blend that also works chilled.",
+        "You enjoy ginger in food and want that flavour in tea."
+      ],
+      "choose_b": [
+        "You want a herbaceous, leafy cup rather than a spicy one.",
+        "Tulsi is already a familiar herb in your home.",
+        "You prefer an aromatic green tea without heat.",
+        "You want a fuller herb character than a floral blend gives."
+      ],
+      "differences": [
+        ["Added ingredient", "Dried ginger flakes and natural ginger flavour", "Holy basil (tulsi) leaves"],
+        ["Character", "Warming spice", "Leafy herb"],
+        ["Finish", "Mellow green tea", "Fragrant and herbaceous"],
+        ["Works iced", "Yes", "Usually drunk hot"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Ginger is the warming, spicier cup and the more versatile of the two because it also works cold. Tulsi is the leafier, more herbal cup for people who already like the herb. Both contain caffeine.",
+      "faqs": [
+        ["Does the ginger tea taste sweet?", "No. The ginger note is warming and fragrant rather than sweet, and there is no added sugar in the blend."],
+        ["Is tulsi the same as holy basil?", "Yes. Tulsi is holy basil, Ocimum sanctum, and it is the declared added ingredient in Tulsi Green Tea."],
+        ["Which is stronger?", "Ginger is the more assertive aroma. Tulsi is fuller in herb character but less sharp."],
+        ["Can I drink either in the evening?", "Both contain caffeine from the green-tea base. Whether that matters depends on your own sensitivity."]
+      ]
+    },
+    {
+      "a": "blue-flower-green-tea",
+      "b": "chamomile-green-tea",
+      "title": "Blue Flower vs Chamomile Green Tea: Two Floral Blends | Nevisan",
+      "description": "Blue Flower Green Tea and Chamomile Green Tea compared: butterfly pea versus chamomile, cup colour, aroma and flavour. Both 50g floral blends at MRP \u20b9499.",
+      "intro": "These are the two floral blends, so the decision is finer than usual. Blue Flower is a delicate floral cup with a vivid blue colour from butterfly pea flowers. Chamomile is a softer floral cup with honeyed apple-like notes. Both are green-tea blends and both contain caffeine.",
+      "choose_a": [
+        "You want a cup that looks as distinctive as it tastes.",
+        "You like the idea of a blue tea that shifts towards purple with lemon.",
+        "You want a delicate floral flavour rather than a sweet one.",
+        "You are choosing a gift that needs no explanation."
+      ],
+      "choose_b": [
+        "You want a softer, more familiar floral cup.",
+        "You prefer honeyed apple-like notes to a cool floral note.",
+        "You want the gentlest flavour in the collection.",
+        "You are buying for someone whose taste you do not know well."
+      ],
+      "differences": [
+        ["Added flower", "Dried butterfly pea flowers (Clitoria ternatea)", "Chamomile flowers (Matricaria chamomilla)"],
+        ["Cup colour", "Vivid blue; shifts towards purple with lemon", "Pale gold"],
+        ["Aroma", "Delicate floral", "Soft floral with apple and honey notes"],
+        ["Flavour weight", "Light and floral", "Light and rounded"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Blue Flower is the more striking cup and the better gift; Chamomile is the softer, safer everyday floral. Both are light, both are green-tea blends and both contain caffeine.",
+      "faqs": [
+        ["Why does the blue tea change colour?", "The butterfly pea flowers contain natural pigments that shift towards purple as the cup becomes more acidic, which is why lemon changes the colour."],
+        ["Does the colour change the flavour?", "The lemon does, because you are adding lemon. The colour shift itself is visual."],
+        ["Which is more floral?", "Blue Flower is a cooler, more delicate floral. Chamomile is warmer, with apple and honey notes."],
+        ["Are either of these caffeine-free?", "No. Both are green-tea blends, so both contain caffeine despite the flowers."]
+      ]
+    },
+    {
+      "a": "lemongrass-green-tea",
+      "b": "spearmint-green-tea",
+      "title": "Lemongrass vs Spearmint Green Tea: Citrus or Mint? | Nevisan",
+      "description": "Lemongrass Green Tea and Spearmint Green Tea compared: citrus versus mint, aroma, iced performance and brew time. Both 50g Nevisan blends at MRP \u20b9499.",
+      "intro": "These are the two brightest blends, and both are excellent cold. The difference is the direction of the freshness: lemongrass is citrus, spearmint is mint. If you have ever chosen lemon over mint in a drink, you already have your answer.",
+      "choose_a": [
+        "You want a citrus note rather than a mint one.",
+        "You like a bright, grassy cup with a lemony aroma.",
+        "You want an iced tea that tastes fresh without added lemon.",
+        "You enjoy citrus flavours in food and drink generally."
+      ],
+      "choose_b": [
+        "You want a cooling mint note rather than citrus.",
+        "You want the cleanest-tasting cup in the collection.",
+        "You want something to clear the palate after eating.",
+        "You like mint in drinks and desserts."
+      ],
+      "differences": [
+        ["Added botanical", "Dried lemongrass stalks", "Spearmint leaves (Mentha spicata)"],
+        ["Aroma direction", "Citrus", "Mint"],
+        ["Character", "Bright with a grassy finish", "Cool and clean"],
+        ["Works iced", "Yes", "Yes"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Lemongrass is the citrus cup and Spearmint the mint one. Both are bright, both are good over ice and both contain caffeine. There is no wrong choice here, only a flavour preference.",
+      "faqs": [
+        ["Does lemongrass tea contain actual lemon?", "No. The citrus character comes from dried lemongrass stalks. Adding lemon is optional and changes the cup."],
+        ["Which is better after a meal?", "Spearmint, because a mint note reads as a palate cleanser. Lemongrass is better as a standalone cup."],
+        ["Can I blend the two?", "You can, but try each alone first. Both are assertive and together they can cancel out."],
+        ["Which has more caffeine?", "Both use a green-tea base and both contain caffeine. We do not publish per-cup milligram figures."]
+      ]
+    },
+    {
+      "a": "rum-green-tea",
+      "b": "whiskey-green-tea",
+      "title": "Rum vs Whiskey Green Tea: Two Non-Alcoholic Blends | Nevisan",
+      "description": "Rum Green Tea and Whiskey Green Tea compared: molasses and vanilla versus smoky malt and oak. Both are non-alcoholic 50g blends at MRP \u20b9499.",
+      "intro": "Both of these are non-alcoholic green teas built around a spirit-style flavour, and both are 50g packets at MRP \u20b9499. The decision is simple: do you want sweet molasses and vanilla, or smoky malt and oak? Neither contains alcohol.",
+      "choose_a": [
+        "You prefer sweet, warm notes of molasses and vanilla.",
+        "You like rum-style desserts and dark caramel flavours.",
+        "You want a non-alcoholic cup with a rounded, sweeter profile.",
+        "You are choosing a gift for someone who likes sweet flavours."
+      ],
+      "choose_b": [
+        "You prefer smoky malt and oak notes.",
+        "You like the aroma of whiskey without wanting alcohol.",
+        "You want a drier, more savoury cup.",
+        "You are buying both as a pair for the same person."
+      ],
+      "differences": [
+        ["Flavour direction", "Molasses and vanilla", "Smoky malt and oak"],
+        ["Alcohol content", "None; non-alcoholic", "None; non-alcoholic"],
+        ["Sweetness", "Rounder and sweeter", "Drier and smokier"],
+        ["Base tea", "Whole-leaf green tea", "Whole-leaf green tea"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Rum Green is the sweeter, rounder cup; Whiskey Green is the drier, smokier one. Both are non-alcoholic green teas at the same price, and buying both is a reasonable way to decide.",
+      "faqs": [
+        ["Do these contain alcohol?", "No. Both are non-alcoholic green teas made with natural rum and whiskey flavours. The names describe the flavour, not the contents."],
+        ["Can children drink them?", "They contain caffeine because they are tea, so treat them as you would any caffeinated tea rather than as a soft drink."],
+        ["Which is sweeter?", "Rum Green, with its molasses and vanilla notes. Whiskey Green is drier and smokier."],
+        ["Are they good iced?", "Both can be chilled, but the spirit-style flavours are usually more enjoyable warm, where the aroma carries."]
+      ]
+    },
+    {
+      "a": "organic-green-tea",
+      "b": "lemongrass-green-tea",
+      "title": "Organic vs Lemongrass Green Tea: Plain or Citrus? | Nevisan",
+      "description": "Organic Green Tea and Lemongrass Green Tea compared: the plain whole leaf versus a citrus blend. Flavour, aroma and brew time for both 50g teas at MRP \u20b9499.",
+      "intro": "This is the simplest comparison in the collection: one tea with nothing added, and one with a clear citrus character. If you are deciding whether you actually want a flavoured tea, this is the pair to taste side by side.",
+      "choose_a": [
+        "You want to taste the leaf itself with nothing added.",
+        "You drink several cups a day and want a tea you will not tire of.",
+        "You want a neutral base you can add to yourself.",
+        "You are buying your first loose-leaf tea."
+      ],
+      "choose_b": [
+        "You find plain green tea too grassy and want a clear flavour.",
+        "You like citrus notes and want them without adding lemon.",
+        "You want a blend that also works well chilled.",
+        "You want a flavoured tea that still tastes like tea."
+      ],
+      "differences": [
+        ["Added botanical", "None", "Dried lemongrass stalks"],
+        ["Aroma", "Fresh and grassy", "Citrus"],
+        ["Character", "Plain whole-leaf green tea", "Bright with a grassy finish"],
+        ["Best for", "Everyday plain cup", "Citrus or iced cup"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Organic Green is the reference cup: if you want to know what Nevisan whole-leaf tea tastes like, start there. Lemongrass is the same base with a clear citrus lift, and the better choice if plain green tea has never appealed to you.",
+      "faqs": [
+        ["Is Organic Green really unflavoured?", "Yes. The only declared ingredient is organic whole-leaf green tea. Nothing is added."],
+        ["Does lemongrass tea taste like lemon?", "It tastes citrus-like but not sharp. The aroma comes from dried lemongrass stalks rather than fruit."],
+        ["Which is more versatile?", "Organic Green, because it is neutral. Lemongrass is more distinctive but narrower."],
+        ["Can I add lemon to the organic tea?", "Yes, and many people do. It is the simplest way to compare the two flavours yourself."]
+      ]
+    },
+    {
+      "a": "gaba-oolong-tea",
+      "b": "chamomile-green-tea",
+      "title": "GABA Oolong vs Chamomile Green Tea: Toasty or Floral? | Nevisan",
+      "description": "GABA Oolong and Chamomile Green Tea compared: an amber oolong against a soft floral green blend. Cup colour, flavour and brew time at MRP \u20b9499 per 50g.",
+      "intro": "These two sit at opposite ends of the collection's flavour range. GABA Oolong is a toasty, amber oolong with stone-fruit notes; Chamomile Green is a pale, soft floral green tea. Both are 50g packets at MRP \u20b9499 and both contain caffeine.",
+      "choose_a": [
+        "You want a fuller, toastier cup with an amber colour.",
+        "You like stone-fruit and honey-like notes.",
+        "You want a tea that feels substantial rather than light.",
+        "You usually drink black or oolong tea."
+      ],
+      "choose_b": [
+        "You want a light, floral cup.",
+        "You prefer honeyed apple notes to toasty ones.",
+        "You want the gentlest flavour in the collection.",
+        "You want a pale cup rather than a dark one."
+      ],
+      "differences": [
+        ["Tea type", "Whole-leaf Assam oolong", "Whole-leaf green tea with chamomile"],
+        ["Cup colour", "Amber", "Pale gold"],
+        ["Flavour", "Toasty with stone fruit", "Soft floral with apple and honey notes"],
+        ["Added botanical", "None", "Chamomile flowers"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "GABA Oolong is the fuller, toastier cup and the better choice if light green tea feels thin. Chamomile Green is the softer, lighter one. Both contain caffeine, so neither is a caffeine-free evening drink.",
+      "faqs": [
+        ["Is GABA oolong a green tea?", "No. It is an oolong, which means the leaves are partly oxidised, giving the amber colour and toasty flavour."],
+        ["Which is lighter?", "Chamomile Green is much lighter in colour and flavour. GABA Oolong is fuller and toastier."],
+        ["Does chamomile make it caffeine-free?", "No. The green-tea base means it still contains caffeine."],
+        ["Which should I try first?", "If you are unsure, Chamomile Green is the gentler introduction. If you already know you like oolong, start with GABA."]
+      ]
+    },
+    {
+      "a": "tulsi-green-tea",
+      "b": "chamomile-green-tea",
+      "title": "Tulsi vs Chamomile Green Tea: Herb or Flower? | Nevisan",
+      "description": "Tulsi Green Tea and Chamomile Green Tea compared: leafy holy basil versus soft chamomile flowers. Aroma, flavour and brew time for both 50g teas at MRP \u20b9499.",
+      "intro": "Both of these add a well-known botanical to a whole-leaf green-tea base, and both are 50g packets at MRP \u20b9499. The difference is the kind of botanical: tulsi is a leafy herb with a strong aroma, chamomile is a soft flower.",
+      "choose_a": [
+        "You want a leafy, herbaceous cup with a clear tulsi note.",
+        "Tulsi is already part of your routine.",
+        "You prefer a fuller herb flavour to a floral one.",
+        "You want an aromatic cup that still tastes like green tea."
+      ],
+      "choose_b": [
+        "You want a soft, floral cup rather than a herbal one.",
+        "You prefer honeyed apple notes to a leafy aroma.",
+        "You want the gentlest flavour in the collection.",
+        "You want a floral blend that most people will accept."
+      ],
+      "differences": [
+        ["Added botanical", "Holy basil (tulsi) leaves", "Chamomile flowers (Matricaria chamomilla)"],
+        ["Aroma", "Herbaceous and leafy", "Soft floral"],
+        ["Flavour weight", "Fuller herb note", "Lighter and rounded"],
+        ["Character", "Aromatic green tea", "Gentle floral green tea"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Tulsi is the herb-forward cup and Chamomile the flower-forward one. Both are green-tea blends and both contain caffeine, so choose on flavour rather than on any expectation of a caffeine-free cup.",
+      "faqs": [
+        ["Which is more aromatic?", "Tulsi. The holy basil note is stronger and more leafy than the chamomile floral."],
+        ["Are these herbal teas?", "They are green-tea blends with an added botanical, not pure herbal infusions. That is why both contain caffeine."],
+        ["Which is better for a gift?", "Chamomile Green, because a soft floral cup is the safer choice for an unknown taste."],
+        ["Can I drink both in one day?", "Yes, though most people keep one blend per part of the day so the flavours stay distinct."]
+      ]
+    },
+    {
+      "a": "blue-flower-green-tea",
+      "b": "organic-green-tea",
+      "title": "Blue Flower vs Organic Green Tea: Colour or Plain Leaf? | Nevisan",
+      "description": "Blue Flower Green Tea and Organic Green Tea compared: a blue butterfly-pea blend against the plain whole leaf. Flavour, colour and brew time at MRP \u20b9499 per 50g.",
+      "intro": "These two share the same green-tea base and the same price, and differ in one obvious way: one has butterfly pea flowers and the other has nothing added. If you want to know what the base tea tastes like, taste Organic Green first.",
+      "choose_a": [
+        "You want a distinctive blue cup and a delicate floral note.",
+        "You like the colour shift that lemon produces.",
+        "You want a tea that is interesting to look at as well as to drink.",
+        "You are choosing a gift that stands out."
+      ],
+      "choose_b": [
+        "You want to taste the plain whole leaf with nothing added.",
+        "You want a tea you can drink daily without the flavour becoming familiar.",
+        "You want a neutral base for your own additions.",
+        "You want the simplest possible cup."
+      ],
+      "differences": [
+        ["Added botanical", "Dried butterfly pea flowers", "None"],
+        ["Cup colour", "Vivid blue; shifts towards purple with lemon", "Pale green-gold"],
+        ["Flavour", "Delicate floral", "Fresh and grassy"],
+        ["With lemon", "Colour shifts towards purple", "No colour change"],
+        ["Caffeine", "Contains caffeine", "Contains caffeine"]
+      ],
+      "verdict": "Blue Flower is the more distinctive cup and the better gift; Organic Green is the reference cup for the base tea. Both are 50g packets at MRP \u20b9499 and both contain caffeine.",
+      "faqs": [
+        ["Is the blue colour artificial?", "No. The colour comes from dried butterfly pea flowers, which are a declared ingredient."],
+        ["Does Blue Flower taste like the organic tea?", "They share a green-tea base, but the butterfly pea flowers add a delicate floral note. Tasting both side by side is the clearest way to compare."],
+        ["Which is better for daily drinking?", "Organic Green, because the plain leaf stays interesting over many cups. Blue Flower is more of an occasion cup."],
+        ["Why does lemon change the colour?", "Natural pigments in the butterfly pea flowers shift towards purple as the cup becomes more acidic."]
+      ]
+    }
+  ]
+}

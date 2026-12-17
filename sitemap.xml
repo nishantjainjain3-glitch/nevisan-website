@@ -375,18 +375,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nevisan.in/tea/chamomile-vs-blue-flower/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nevisan.in/tea/chamomile-vs-gaba/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://nevisan.in/tea/chamomile-vs-ginger/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -394,12 +382,6 @@
   </url>
   <url>
     <loc>https://nevisan.in/tea/chamomile-vs-rum/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nevisan.in/tea/chamomile-vs-tulsi/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -507,6 +489,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://nevisan.in/tea/ginger-vs-organic/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://nevisan.in/tea/ginger-vs-tulsi/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -561,19 +549,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nevisan.in/tea/organic-vs-blue-flower/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://nevisan.in/tea/organic-vs-chamomile/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nevisan.in/tea/organic-vs-gaba/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -633,12 +609,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://nevisan.in/tea/rum-vs-whiskey/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://nevisan.in/tea/spearmint-vs-blue-flower/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
@@ -682,12 +652,6 @@
   </url>
   <url>
     <loc>https://nevisan.in/tea/tulsi-vs-chamomile/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nevisan.in/tea/tulsi-vs-ginger/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

@@ -885,5 +885,6 @@ function toggleNevisanMenu() {
 
 <script src="/site-polish.js?v=1" defer></script>
 <script src="/assets/email-capture.js?v=1" defer></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("SW register failed:",e));}</script>
 </body>
 </html>

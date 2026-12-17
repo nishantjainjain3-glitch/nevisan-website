@@ -1,6 +1,7 @@
 <!-- 
   Nevisan Email Capture Component
-  Usage: Include in <body> before </body> on all pages
+  Usage: Include in <body> before <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("SW register failed:",e));}</script>
+</body> on all pages
   Requires: Resend API key in .env (RESEND_API_KEY)
   Trigger: Exit-intent (desktop) + 50% scroll (mobile) + 30s delay
 -->

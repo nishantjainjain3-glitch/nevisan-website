@@ -23,5 +23,5 @@ test('customer pages share one accessible brand header and footer, stylesheet an
    const target=new URL(match[1],'https://nevisan.in').pathname;assert.ok(fs.existsSync('.'+target+(target.endsWith('/')?'index.html':'')),file+': '+target);
   }
  }
- assert.equal(count,77);
+ assert.equal(count,115);
 });

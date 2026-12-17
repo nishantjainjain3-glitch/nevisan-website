@@ -613,5 +613,6 @@ function toggleNevisanMenu() {
 <script src="/checkout/cart-bridge.js?v=2" defer></script>
 <script src="/product-order.js?v=4" defer></script>
 <script src="/assets/email-capture.js?v=1" defer></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("SW register failed:",e));}</script>
 </body>
 </html>

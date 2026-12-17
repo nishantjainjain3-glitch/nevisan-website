@@ -1,9 +1,11 @@
 """Publish reviewed journal copy and keep article metadata tied to visible content.
 
 No dates, credentials, tests or first-hand experiences are inferred. Existing
-publication dates are retained; only substantively rewritten guides get a new
-modification date. Source copy lives in content/journal-guides.json.
+publication dates are retained; modification dates come from the visible
+byline. Every journal page carries one BlogPosting and one BreadcrumbList.
+Source copy lives in content/journal-guides.json.
 """
+from datetime import date, datetime
 from pathlib import Path
 from html import escape, unescape
 import json
@@ -14,6 +16,8 @@ BASE = 'https://nevisan.in'
 DATA = json.loads((ROOT / 'content/journal-guides.json').read_text(encoding='utf-8'))
 GUIDES = {g['slug']: g for g in DATA['guides']}
 PRODUCTS = {p['handle']: p for p in json.loads((ROOT / 'content/product-catalog.json').read_text(encoding='utf-8'))['products']}
+MONTHS = {name: index for index, name in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], 1)}
+BYLINE_DATE = re.compile(r'\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\b')
 
 def plain(text):
     return unescape(re.sub('<[^>]+>', '', text)).strip()
@@ -22,6 +26,122 @@ def metadata(text, key, value, attribute='property'):
     tag = f'<meta {attribute}="{key}" content="{escape(value, quote=True)}">'
     pattern = r'<meta\b(?=[^>]*\b' + attribute + r'="' + re.escape(key) + r'")[^>]*>'
     return re.sub(pattern, lambda _: tag, text) if re.search(pattern, text) else text.replace('</head>', tag + '\n</head>')
+
+def with_byline_time(text):
+    """Wrap the visible update date so the byline and schema share one source."""
+    def wrap(match):
+        body = match[1]
+        if '<time' in body:
+            return match[0]
+        date = BYLINE_DATE.search(body)
+        if not date:
+            raise ValueError('Journal byline has no visible date: ' + body)
+        iso = f'{date[3]}-{MONTHS[date[2]]:02d}-{int(date[1]):02d}'
+        linked = body[:date.start()] + f'<time datetime="{iso}">{date[0]}</time>' + body[date.end():]
+        return '<p class="journal-meta">' + linked + '</p>'
+    text, count = re.subn(r'<p class="journal-meta">(.*?)</p>', wrap, text, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('Journal page is missing its visible byline')
+    return text
+
+def byline_modified(text):
+    match = re.search(r'<p class="journal-meta">.*?<time datetime="(\d{4}-\d{2}-\d{2})">(.*?)</time>', text, re.S)
+    if not match:
+        raise ValueError('Journal byline is missing a machine-readable date')
+    visible = datetime.strptime(match[2], '%d %B %Y').date().isoformat()
+    if date.fromisoformat(match[1]).isoformat() != match[1] or visible != match[1]:
+        raise ValueError('Journal byline date does not match its visible text')
+    return match[1]
+
+def json_ld(obj):
+    return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>'
+
+def article_schema(title, description, image, canonical, modified, published=None):
+    schema = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        'headline': title,
+        'description': description,
+        'image': BASE + image,
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': canonical},
+        'author': {'@type': 'Organization', 'name': 'Nevisan Tea', 'url': BASE + '/'},
+        'publisher': {'@type': 'Organization', 'name': 'Nevisan Tea', 'logo': {'@type': 'ImageObject', 'url': BASE + '/nevisan-logo.jpeg'}},
+    }
+    if published:
+        schema['datePublished'] = published
+    schema['dateModified'] = modified
+    return schema
+
+def breadcrumb_schema(title, canonical):
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Journal', 'item': BASE + '/journal/'},
+            {'@type': 'ListItem', 'position': 3, 'name': title, 'item': canonical},
+        ],
+    }
+
+SCHEMA_COMMENT = re.compile(r'[ \t]*<!--(?:(?!-->).)*?(?:schema|json-ld)(?:(?!-->).)*?-->[ \t]*\n', re.I)
+
+def prune_schema_comments(text):
+    """Drop comments that labelled a removed JSON-LD block without touching live ones."""
+    head_end = text.find('</head>')
+    head, tail = text[:head_end], text[head_end:]
+    def keep_or_drop(match):
+        if re.match(r'[ \t]*(?:\n[ \t]*)*<script\b[^>]*type="application/ld\+json"', head[match.end():]):
+            return match[0]
+        return ''
+    head = SCHEMA_COMMENT.sub(keep_or_drop, head)
+    return re.sub(r'\n{4,}', '\n\n\n', head) + tail
+
+def normalize_schema(text, title, description, image, canonical):
+    modified = byline_modified(text)
+    head_end = text.find('</head>')
+    blocks = list(re.finditer(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S))
+    if any(block.start() > head_end for block in blocks):
+        raise ValueError('Unexpected body JSON-LD on ' + canonical)
+    published = None
+    for block in blocks:
+        entity = json.loads(block[1])
+        if entity.get('@type') in ('Article', 'BlogPosting') and entity.get('datePublished'):
+            value = entity['datePublished']
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value) or date.fromisoformat(value).isoformat() != value:
+                raise ValueError('Invalid datePublished on ' + canonical)
+            published = value
+            break
+    article = json_ld(article_schema(title, description, image, canonical, modified, published))
+    breadcrumb = json_ld(breadcrumb_schema(title, canonical))
+    if not blocks:
+        return prune_schema_comments(text.replace('</head>', article + '\n' + breadcrumb + '\n</head>', 1))
+    out, cursor = [], 0
+    for index, block in enumerate(blocks):
+        line_start = text.rfind('\n', 0, block.start()) + 1
+        prefix = text[line_start:block.start()]
+        indent = prefix if not prefix.strip() else ''
+        if index == 0:
+            out.append(text[cursor:block.start()])
+            out.append(article + '\n\n' + indent + breadcrumb)
+            cursor = block.end()
+            continue
+        start, end = line_start if indent else block.start(), block.end()
+        if indent:
+            tail = re.match(r'[ \t]*\n', text[end:])
+            if tail:
+                end += tail.end()
+            if start > 0:
+                prev_start = text.rfind('\n', 0, start - 1) + 1
+                if re.fullmatch(r'[ \t]*<!--[^\n]*-->[ \t]*\n', text[prev_start:start]):
+                    start = prev_start
+            if text[:start].endswith('\n\n'):
+                blank_after = re.match(r'[ \t]*\n', text[end:])
+                if blank_after:
+                    end += blank_after.end()
+        out.append(text[cursor:start])
+        cursor = end
+    out.append(text[cursor:])
+    return prune_schema_comments(''.join(out))
 
 def build_main(guide, image, alt):
     product = PRODUCTS[guide['product']]
@@ -86,31 +206,7 @@ def main():
             text = metadata(text, key, value)
         for key, value in [('twitter:title', title), ('twitter:description', description), ('twitter:image', BASE + image), ('twitter:card', 'summary_large_image')]:
             text = metadata(text, key, value, 'name')
-        found_article = False
-        def schema(match):
-            nonlocal found_article
-            obj = json.loads(match[1])
-            if obj.get('@type') in ['Article', 'BlogPosting']:
-                found_article = True
-                obj.update(headline=title, description=description, image=BASE + image,
-                           mainEntityOfPage={'@type': 'WebPage', '@id': canonical})
-                if guide:
-                    obj['dateModified'] = DATA['updated']
-            if obj.get('@type') == 'BreadcrumbList':
-                for item in obj['itemListElement']:
-                    if str(item.get('item', '')).rstrip('/') == canonical.rstrip('/'):
-                        item.update(name=title, item=canonical)
-            return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>'
-        text = re.sub(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', schema, text, flags=re.S)
-        if not found_article:
-            obj = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title,
-                   'description': description, 'image': BASE + image,
-                   'mainEntityOfPage': {'@type': 'WebPage', '@id': canonical},
-                   'author': {'@type': 'Organization', 'name': 'Nevisan Tea', 'url': BASE + '/'},
-                   'publisher': {'@type': 'Organization', 'name': 'Nevisan Tea', 'logo': {'@type': 'ImageObject', 'url': BASE + '/nevisan-logo.jpeg'}}}
-            if guide:
-                obj['dateModified'] = DATA['updated']
-            text = text.replace('</head>', '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + '\n</script>\n</head>')
+        text = normalize_schema(with_byline_time(text), title, description, image, canonical)
         path.write_text(text, encoding='utf-8')
     hub = ROOT / 'journal/index.html'
     text = hub.read_text(encoding='utf-8')

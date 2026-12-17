@@ -1,4 +1,5 @@
 """Keep journal snippets, linked facts and structured data aligned with the page."""
+from datetime import date, datetime
 from pathlib import Path
 from html import unescape
 from html.parser import HTMLParser
@@ -41,6 +42,51 @@ class JournalSeoTests(unittest.TestCase):
                 for entity in entities:
                     if entity.get('@type')=='BreadcrumbList':
                         self.assertEqual(entity['itemListElement'][-1]['item'],canonical)
+
+    def test_every_article_has_normalized_blogposting_and_breadcrumb_schema(self):
+        self.assertTrue((ROOT/'nevisan-logo.jpeg').is_file())
+        for page in sorted((ROOT/'journal').glob('*/index.html')):
+            with self.subTest(page=page.parent.name):
+                text=page.read_text(encoding='utf-8'); slug=page.parent.name; head=Head(); head.feed(text)
+                canonical='https://nevisan.in/journal/'+slug+'/'
+                blocks=re.findall(r'<script\b[^>]*type="application/ld\+json"[^>]*>(.*?)</script>',text,re.S)
+                self.assertEqual(text.count('application/ld+json'),2)
+                self.assertEqual(len(blocks),2)
+                self.assertEqual(text.count('application/ld+json',0,text.find('</head>')),2)
+                article,breadcrumb=[json.loads(raw) for raw in blocks]
+                self.assertEqual(article['@type'],'BlogPosting')
+                self.assertEqual(breadcrumb['@type'],'BreadcrumbList')
+                title=unescape(re.sub('<[^>]+>','',re.search(r'<h1\b[^>]*>(.*?)</h1>',text,re.S)[1]))
+                description=head.meta['description']
+                cover=re.search(r'<figure class="journal-cover">.*?\bsrc="([^"]+)"',text,re.S)[1]
+                image='https://nevisan.in'+cover
+                self.assertTrue((ROOT/cover.lstrip('/')).is_file())
+                self.assertEqual(article['headline'],title)
+                self.assertEqual(article['description'],description)
+                self.assertEqual(head.meta['og:description'],description)
+                self.assertEqual(head.meta['twitter:description'],description)
+                self.assertEqual(article['image'],image)
+                self.assertEqual(article['mainEntityOfPage'],{'@type':'WebPage','@id':canonical})
+                self.assertEqual(head.meta['og:url'],canonical)
+                self.assertEqual(re.search(r'<link rel="canonical" href="([^"]+)">',text)[1],canonical)
+                self.assertEqual(article['author'],{'@type':'Organization','name':'Nevisan Tea','url':'https://nevisan.in/'})
+                self.assertEqual(article['publisher'],{'@type':'Organization','name':'Nevisan Tea','logo':{'@type':'ImageObject','url':'https://nevisan.in/nevisan-logo.jpeg'}})
+                self.assertNotIn('url',article)
+                self.assertNotIn('articleSection',article)
+                byline=re.search(r'<p class="journal-meta">(.*?)</p>',text,re.S)[1]
+                stamp=re.search(r'<time datetime="(\d{4}-\d{2}-\d{2})">(.*?)</time>',byline)
+                self.assertIsNotNone(stamp)
+                self.assertEqual(datetime.strptime(stamp[2],'%d %B %Y').date().isoformat(),stamp[1])
+                self.assertEqual(article['dateModified'],stamp[1])
+                if 'datePublished' in article:
+                    published=article['datePublished']
+                    self.assertEqual(date.fromisoformat(published).isoformat(),published)
+                    self.assertLessEqual(published,article['dateModified'])
+                self.assertEqual(breadcrumb['itemListElement'],[
+                    {'@type':'ListItem','position':1,'name':'Home','item':'https://nevisan.in/'},
+                    {'@type':'ListItem','position':2,'name':'Journal','item':'https://nevisan.in/journal/'},
+                    {'@type':'ListItem','position':3,'name':title,'item':canonical},
+                ])
 
     def test_rewritten_guides_show_catalog_facts_attribution_and_useful_next_links(self):
         hub=(ROOT/'journal/index.html').read_text(encoding='utf-8')

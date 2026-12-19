@@ -1,0 +1,61 @@
+/* Nevisan motion layer: shared, opt-in animation. Pairs with motion.js.
+   Everything here is additive and disabled under reduced motion, so a page
+   without the script looks exactly as it did before. */
+
+.nev-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s cubic-bezier(.22, .61, .36, 1), transform .6s cubic-bezier(.22, .61, .36, 1);
+  will-change: opacity, transform;
+}
+.nev-reveal-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+/* Slight stagger inside grids and article bodies. */
+.brand-unified .post-item:nth-child(2n).nev-reveal,
+.brand-unified .polish-card:nth-child(2n).nev-reveal,
+.brand-unified .lux-tea-card:nth-child(2n).nev-reveal { transition-delay: .08s; }
+.brand-unified .post-item:nth-child(3n).nev-reveal,
+.brand-unified .polish-card:nth-child(3n).nev-reveal,
+.brand-unified .lux-tea-card:nth-child(3n).nev-reveal { transition-delay: .16s; }
+
+/* Reading progress rail. */
+.nev-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 1001;
+  background: linear-gradient(90deg, #b99b59, #e0ca98);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Parallax drift on hero imagery (motion.js feeds --nev-hero-shift). */
+.cinematic-hero__backdrop img { transform: translateY(var(--nev-hero-shift, 0)); will-change: transform; }
+
+/* Product photography: a calm zoom on hover for cards that open a lightbox. */
+@media (hover: hover) and (pointer: fine) {
+  .lux-tea-card__image img,
+  .polish-card img,
+  .signature-gallery__thumbs img { transition: transform .5s cubic-bezier(.22, .61, .36, 1); }
+  .lux-tea-card__image:hover img,
+  .polish-card:hover img { transform: scale(1.035); }
+}
+
+/* Buttons and links get a subtle lift instead of a jump. */
+.brand-unified :is(.brand-order, .lux-button, .buy-btn, .option-btn) {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.brand-unified :is(.brand-order, .lux-button, .buy-btn):hover { transform: translateY(-1px); }
+.brand-unified :is(.brand-order, .lux-button, .buy-btn):active { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nev-reveal { opacity: 1; transform: none; transition: none; }
+  .nev-progress { display: none; }
+  .cinematic-hero__backdrop img { transform: none; }
+  .brand-unified :is(.brand-order, .lux-button, .buy-btn, .option-btn) { transition: none; }
+  .lux-tea-card__image img, .polish-card img { transition: none; }
+}

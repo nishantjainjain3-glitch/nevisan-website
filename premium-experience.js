@@ -276,14 +276,25 @@
     const tea=ritualTeas[selected];
     useEffect(() => {
       const target=host.current;
-      let cancelled=false, observer;
+      let cancelled=false, observer, script;
       const init=()=>{if(cancelled||controller.current)return;controller.current=createRitualScene(target,ritualTeas[0].colour,()=>!cancelled&&setReady(true),()=>!cancelled&&setReady(false));};
-      if (typeof IntersectionObserver==='function') { observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){observer.disconnect();init();}},{rootMargin:'180px'});observer.observe(target); }
-      else init();
+      // Three.js is ~600 KB: fetch it only when the ritual is actually near the viewport.
+      const ensureThree=()=>{
+        if(window.THREE){init();return;}
+        if(script)return;
+        script=document.createElement('script');
+        script.src='/vendor/three-r128.min.js';
+        script.async=true;
+        script.onload=()=>{if(!cancelled)init();};
+        script.onerror=()=>{if(!cancelled)setReady(false);};
+        document.head.appendChild(script);
+      };
+      if (typeof IntersectionObserver==='function') { observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){observer.disconnect();ensureThree();}},{rootMargin:'180px'});observer.observe(target); }
+      else ensureThree();
       return ()=>{cancelled=true;if(observer)observer.disconnect();if(controller.current){controller.current.dispose();controller.current=null;}};
     },[]);
     useEffect(()=>{if(controller.current)controller.current.setColour(tea.colour);},[selected,ready]);
-    return h('section',{className:'lux-ritual',id:'brew-ritual','aria-labelledby':'lux-ritual-title'},
+    return h('section',{className:'lux-ritual',id:'whole-leaf-ritual','aria-labelledby':'lux-ritual-title'},
       h('div',{className:'lux-ritual__inner'},
         h('div',{className:'lux-ritual__visual'},
           h('p',{className:'lux-eyebrow lux-ritual__visual-label'},'THE WHOLE-LEAF EXPERIENCE'),

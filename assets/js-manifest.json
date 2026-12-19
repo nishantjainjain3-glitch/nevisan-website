@@ -1,13 +1,13 @@
 {
   "app.js": {
     "output": "assets/app.min.js",
-    "source_sha256": "04d3688d48797c896ee0e2db89fceaea5e2def7d7e259f8c88fe478b046b5e68",
-    "output_sha256": "cbf95af4eb858d266ca77b1c8973dc6ce2ed405a2f9ae62df12a4d975202118b"
+    "source_sha256": "b48ca3eb6cddc6efb3dd98e23165050e9b2f12e129d7583e75ecf87c9b262727",
+    "output_sha256": "6f382325ac97c4541ccc0492a905d7d746ffe7e0c8745ca7d11c19819546704a"
   },
   "premium-experience.js": {
     "output": "assets/premium-experience.min.js",
-    "source_sha256": "5067b1d453ce5e448b7238598327724aff816a97106f9dbd0071fe6865568d68",
-    "output_sha256": "247ac7443b8806e87e9b1c70c88e2e93011954d0c737fc19bbbc14b41a4ed788"
+    "source_sha256": "68cb89272d5862947a742bd35ffefe72c2c523c53ae7fa149c197aa834ecc44b",
+    "output_sha256": "2c65350dffb3bc381383c5f0ee12e62627e7c0b8e93913debf59358ce227858b"
   },
   "product-atelier.js": {
     "output": "assets/product-atelier.min.js",

@@ -5976,6 +5976,7 @@ function HomePage({ setPage: e }) {
     React.createElement(Hero, { setPage: e }),
     React.createElement(NevisanPremium.OriginStrip, null),
     React.createElement(CollectionSection, { setPage: e }),
+    React.createElement(NevisanPremium.Ritual, null),
     React.createElement(PhilosophySection, null),
     React.createElement(HowToBrewSection, null),
     React.createElement(WhereToBuy, null),

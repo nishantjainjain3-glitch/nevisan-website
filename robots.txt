@@ -27,6 +27,35 @@ User-agent: Google-Extended
 Disallow: /oauth/
 Allow: /
 
+# Newer AI answer engines (2025-2026)
+User-agent: Perplexity-User
+Disallow: /oauth/
+Allow: /
+
+User-agent: Applebot-Extended
+Disallow: /oauth/
+Allow: /
+
+User-agent: Bingbot
+Disallow: /oauth/
+Allow: /
+
+User-agent: DuckAssistBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: CCBot
+Disallow: /oauth/
+Allow: /
+
+User-agent: meta-externalagent
+Disallow: /oauth/
+Allow: /
+
+User-agent: MistralAI-User
+Disallow: /oauth/
+Allow: /
+
 # Public-site rules and AI knowledge index
 # llms.txt: https://nevisan.in/llms.txt
 Sitemap: https://nevisan.in/sitemap.xml

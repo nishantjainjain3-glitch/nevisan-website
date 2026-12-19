@@ -42,6 +42,8 @@
     "addressCountry": "IN"
   }
 }
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,6 +64,8 @@
     "url": "https://nevisan.in/"
   }
 }
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -81,6 +85,8 @@
     }
   ]
 }
+</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -384,6 +390,7 @@
   </div>
 </div>
 
+<script>
 function toggleNevisanMenu() {
   var toggle = document.getElementById('nevisanMobileToggle');
   var drawer = document.getElementById('nevisanMobileDrawer');
@@ -400,6 +407,7 @@ function toggleNevisanMenu() {
     }
   }
 }
+</script>
 
 
 
@@ -463,6 +471,7 @@ function toggleNevisanMenu() {
                 <button type="submit" class="form-submit">Send Requirement via WhatsApp</button>
             </form>
             <p id="bulkDraftStatus" role="status"></p>
+<script>
             function handleBulkSubmit(e) {
                 e.preventDefault();
                 if (!document.getElementById('bulkInquiryForm').reportValidity()) return;
@@ -490,6 +499,7 @@ function toggleNevisanMenu() {
                 status.append('Your draft is ready. Review it and press Send in WhatsApp. ');
                 var link = document.createElement('a'); link.href = waUrl; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Open your draft →'; status.append(link);
             }
+</script>
         </div>
 
         <div class="bulk-section">
@@ -553,6 +563,7 @@ function toggleNevisanMenu() {
     <button onclick="window.updateNevisanConsent(true)" style="background:#C9A84C;border:none;color:#15271B;font-weight:700;padding:8px 18px;border-radius:6px;font-size:16px;cursor:pointer;">Accept All</button>
   </div>
 </div>
+<script>
   (function(){
     try {
       if(!localStorage.getItem('nevisan_cookie_consent')){
@@ -563,6 +574,7 @@ function toggleNevisanMenu() {
       }
     }catch(e){}
   })();
+</script>
 
 <script src="/site-polish.js?v=1" defer></script>
 <script src="/assets/email-capture.js?v=1" defer></script>

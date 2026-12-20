@@ -120,11 +120,19 @@ test('choosing another tea swaps the photograph and keeps the same stage', () =>
 test('the ritual tea list matches the canonical catalog exactly', () => {
   const source = fs.readFileSync(path.join(__dirname, '../premium-experience.js'), 'utf8');
   const block = source.match(/const ritualTeas = \[([\s\S]*?)\];/)[1];
-  const rows = [...block.matchAll(/slug: '([^']+)'[\s\S]*?time:\s*'([^']+)'/g)].map(m => [m[1], m[2]]);
+  const rows = [...block.matchAll(/slug: '([^']+)'[\s\S]*?price:\s*(\d+)[\s\S]*?time:\s*'([^']+)'/g)].map(m => [m[1], Number(m[2]), m[3]]);
   const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '../content/product-catalog.json'), 'utf8')).products;
-  // Same order-independent facts: every tea, with the catalog's brew time.
+  // Same order-independent facts: every tea, with the catalog's price and brew time.
   assert.equal(rows.length, catalog.length);
-  for (const product of catalog) assert.deepEqual(rows.find(r => r[0] === product.handle), [product.handle, product.brew.time]);
+  for (const product of catalog) assert.deepEqual(rows.find(r => r[0] === product.handle), [product.handle, product.mrp, product.brew.time]);
+});
+test('the ritual profile shows water, first steep and the 50g pack price', () => {
+  const e = environment();
+  const section = elements(e.premium.Ritual()).find(n => n.type === 'section');
+  assert.equal(section.props.id, 'brew-ritual');
+  const profile = elements(section).find(n => n.props.className === 'lux-ritual__profile');
+  assert.deepEqual(elements(profile).filter(n => n.type === 'dd').map(n => n.children[0]), ['85–90°C', '2 minutes', '50g · MRP ₹499']);
+  e.controller.dispose();
 });
 test('Navigating away removes the stage, observers and listeners', () => {
   const e = environment(); e.observers[0].callback([{ isIntersecting: true }]); e.controller.dispose();

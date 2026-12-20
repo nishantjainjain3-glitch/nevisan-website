@@ -6,7 +6,7 @@ import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ['app.js', 'premium-experience.js', 'product-atelier.js']
+SOURCES = ['app.js', 'premium-experience.js']
 
 def main():
     npx = shutil.which('npx.cmd') or shutil.which('npx')

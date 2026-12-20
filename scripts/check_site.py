@@ -89,7 +89,7 @@ def check():
                         os.unlink(temporary.name)
                     except OSError:
                         pass
-    for name in ['app.js', 'consent.js', 'premium-experience.js', 'product-atelier.js', 'site-polish.js', 'product-gallery.js']:
+    for name in ['app.js', 'consent.js', 'premium-experience.js', 'site-polish.js', 'product-gallery.js']:
         result = subprocess.run(['node', '--check', str(ROOT / name)], capture_output=True, text=True)
         if result.returncode:
             errors.append(f'{name}: {result.stderr}')

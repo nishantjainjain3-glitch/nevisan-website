@@ -48,7 +48,7 @@ The content review does not certify product certifications, packaging claims or 
 
 ## Premium presentation
 
-`site-polish.css` supplies the shared editorial design. `product-atelier.js` presents the complete supplied lifestyle images for all ten teas, with a second ritual view for every tea. It preserves artwork proportions, supports keyboard-accessible selectors and a missing-image fallback. The previous illustrative CSS pouch extrusion has been replaced following visual feedback.
+`site-polish.css` supplies the shared editorial design. `premium-experience.js` presents the whole-leaf ritual: the real tea photograph for each of the ten teas, animated with CSS transforms and a pointer-driven parallax, with keyboard-accessible tea selectors and a reduced-motion fallback.
 
 Product sales copy and the FAQ focus on ingredients, taste, brewing and ordering. Aggregate ratings, unattributed verified testimonials and unsupported product-specific lab figures were removed. Existing packaging artwork and statutory declarations are retained as supplied; certificates, packaging claims, seller inventory and marketplace terms require their own source records.
 

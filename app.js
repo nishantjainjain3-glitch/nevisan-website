@@ -5520,9 +5520,6 @@ const ritualTeas = {
   }
 };
 
-function HowToBrewSection() {
-  return React.createElement(NevisanAtelier.ProductAtelier);
-}
 function FAQSection() {
   const { isMobile: e } = useViewport(),
     [t, a] = useState(null);
@@ -5978,7 +5975,6 @@ function HomePage({ setPage: e }) {
     React.createElement(CollectionSection, { setPage: e }),
     React.createElement(NevisanPremium.Ritual, null),
     React.createElement(PhilosophySection, null),
-    React.createElement(HowToBrewSection, null),
     React.createElement(WhereToBuy, null),
     React.createElement(Testimonials, null),
     React.createElement(InstagramReels, null),

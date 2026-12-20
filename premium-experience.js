@@ -4,16 +4,16 @@
   const h = React.createElement;
   const { useEffect, useRef, useState } = React;
   const ritualTeas = [
-    { name: 'GABA Oolong Tea', slug: 'gaba-oolong-tea', image: 'gaba', colour: '#ba671b', notes: 'Toasty amber · smooth honey', temp:'85–90°C', time:'2 minutes' },
-    { name: 'Spearmint Green Tea', slug: 'spearmint-green-tea', image: 'spearmint', colour: '#b6a43c', notes: 'Fresh mint · clean finish', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Blue Flower Green Tea', slug: 'blue-flower-green-tea', image: 'blue-flower', colour: '#3658be', notes: 'Soft floral · a vivid blue cup', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Ginger Green Tea', slug: 'ginger-green-tea', image: 'ginger', colour: '#ad8226', notes: 'Ginger warmth · mellow green tea', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Organic Green Tea', slug: 'organic-green-tea', image: 'organic', colour: '#6f8f4e', notes: 'Fresh grass · whole-leaf character', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Tulsi Green Tea', slug: 'tulsi-green-tea', image: 'tulsi', colour: '#7c8f3f', notes: 'Herbaceous warmth · fragrant tulsi', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Lemongrass Green Tea', slug: 'lemongrass-green-tea', image: 'lemongrass', colour: '#b8a43a', notes: 'Bright citrus · gentle grassy finish', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Chamomile Green Tea', slug: 'chamomile-green-tea', image: 'chamomile', colour: '#c4a53f', notes: 'Soft florals · honeyed apple', temp:'85–90°C', time:'2 minutes' },
-    { name: 'Rum Green Tea', slug: 'rum-green-tea', image: 'rum', colour: '#9a5a2a', notes: 'Warm molasses · vanilla', temp:'85–90°C', time:'1.5–2 minutes' },
-    { name: 'Whiskey Green Tea', slug: 'whiskey-green-tea', image: 'whiskey', colour: '#8a5326', notes: 'Smoky malt · oak notes', temp:'85–90°C', time:'1.5–2 minutes' }
+    { name: 'GABA Oolong Tea', slug: 'gaba-oolong-tea', image: 'gaba', colour: '#ba671b', notes: 'Toasty amber · smooth honey', price: 499, temp:'85–90°C', time:'2 minutes' },
+    { name: 'Spearmint Green Tea', slug: 'spearmint-green-tea', image: 'spearmint', colour: '#b6a43c', notes: 'Fresh mint · clean finish', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Blue Flower Green Tea', slug: 'blue-flower-green-tea', image: 'blue-flower', colour: '#3658be', notes: 'Soft floral · a vivid blue cup', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Ginger Green Tea', slug: 'ginger-green-tea', image: 'ginger', colour: '#ad8226', notes: 'Ginger warmth · mellow green tea', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Organic Green Tea', slug: 'organic-green-tea', image: 'organic', colour: '#6f8f4e', notes: 'Fresh grass · whole-leaf character', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Tulsi Green Tea', slug: 'tulsi-green-tea', image: 'tulsi', colour: '#7c8f3f', notes: 'Herbaceous warmth · fragrant tulsi', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Lemongrass Green Tea', slug: 'lemongrass-green-tea', image: 'lemongrass', colour: '#b8a43a', notes: 'Bright citrus · gentle grassy finish', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Chamomile Green Tea', slug: 'chamomile-green-tea', image: 'chamomile', colour: '#c4a53f', notes: 'Soft florals · honeyed apple', price: 499, temp:'85–90°C', time:'2 minutes' },
+    { name: 'Rum Green Tea', slug: 'rum-green-tea', image: 'rum', colour: '#9a5a2a', notes: 'Warm molasses · vanilla', price: 499, temp:'85–90°C', time:'1.5–2 minutes' },
+    { name: 'Whiskey Green Tea', slug: 'whiskey-green-tea', image: 'whiskey', colour: '#8a5326', notes: 'Smoky malt · oak notes', price: 499, temp:'85–90°C', time:'1.5–2 minutes' }
   ];
   function useReducedMotion() {
     const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -252,7 +252,7 @@
       return ()=>{cancelled=true;if(controller.current){controller.current.dispose();controller.current=null;}};
     },[]);
     useEffect(()=>{if(controller.current){controller.current.setColour(tea.colour);controller.current.setPhoto(ritualPhoto(tea));controller.current.rotate(angle);}},[selected,angle]);
-    return h('section',{className:'lux-ritual',id:'whole-leaf-ritual','aria-labelledby':'lux-ritual-title'},
+    return h('section',{className:'lux-ritual',id:'brew-ritual','aria-labelledby':'lux-ritual-title'},
       h('div',{className:'lux-ritual__inner'},
         h('div',{className:'lux-ritual__visual'},
           h('p',{className:'lux-eyebrow lux-ritual__visual-label'},'THE WHOLE-LEAF EXPERIENCE'),
@@ -269,7 +269,7 @@
           h('div',{className:'lux-ritual__choices',role:'group','aria-label':'Choose a tea for your ritual'},ritualTeas.map((item,index)=>h('button',{type:'button',key:item.slug,'aria-pressed':selected===index,onClick:()=>setSelected(index)},item.name.replace(' Green Tea','').replace(' Oolong Tea',' Oolong')))),
           h('div',{className:'lux-ritual__profile','aria-live':'polite'},
             h('h3',null,tea.name),h('p',null,tea.notes),
-            h('dl',null,h('div',null,h('dt',null,'Water'),h('dd',null,tea.temp)),h('div',null,h('dt',null,'First steep'),h('dd',null,tea.time)))
+            h('dl',null,h('div',null,h('dt',null,'Water'),h('dd',null,tea.temp)),h('div',null,h('dt',null,'First steep'),h('dd',null,tea.time)),h('div',null,h('dt',null,'Pack'),h('dd',null,'50g · MRP ₹'+tea.price)))
           ),
           h('a',{className:'lux-button lux-button--ivory',href:`/products/${tea.slug}/`},'Discover this tea ↗'),
           h('p',{className:'lux-ritual__footnote'},'Start with the brewing guide on your pack, then adjust to taste.')

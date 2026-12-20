@@ -95,8 +95,8 @@ def main():
         tea.pop('bestseller', None)
     app = app[:match.start(1)] + json.dumps(teas, ensure_ascii=False, indent=2) + app[match.end(1):]
     write(app_path, app)
-    # Keep both homepage tea selectors aligned with the verified catalogue.
-    for filename in ['product-atelier.js', 'premium-experience.js']:
+    # Keep the homepage tea selector aligned with the verified catalogue.
+    for filename in ['premium-experience.js']:
         path = ROOT / filename
         text = path.read_text(encoding='utf-8')
         def homepage_tea(match):

@@ -1,6 +1,6 @@
 # Production assets
 
-The readable JavaScript remains in app.js, premium-experience.js and product-atelier.js.
+The readable JavaScript remains in app.js and premium-experience.js.
 The homepage serves the minified copies in assets/. After editing these source files
 or running catalogue/policy synchronization, run:
 

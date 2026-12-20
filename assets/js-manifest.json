@@ -6,8 +6,8 @@
   },
   "premium-experience.js": {
     "output": "assets/premium-experience.min.js",
-    "source_sha256": "68cb89272d5862947a742bd35ffefe72c2c523c53ae7fa149c197aa834ecc44b",
-    "output_sha256": "2c65350dffb3bc381383c5f0ee12e62627e7c0b8e93913debf59358ce227858b"
+    "source_sha256": "e1f3334e09bbb4188f3c3d28838014d8243423163aa861c36fd42f406ef7b1de",
+    "output_sha256": "aa46fbd6f3d9a2da4a97d9a6f8945080347d724343c80f1ff101b3d794721708"
   },
   "product-atelier.js": {
     "output": "assets/product-atelier.min.js",

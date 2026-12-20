@@ -147,6 +147,88 @@
       )
     );
   }
+  // Motion for the photograph itself: a slow push-in, a drifting light sweep,
+  // steam, plus pointer parallax that shifts the photo over its enlarged copy
+  // so the frame has real depth. Plain DOM + CSS transforms, no WebGL.
+  function createRitualStage(host, colour, photo, onReady, onFailure) {
+    if (!photo) { onFailure(); return null; }
+    let frame = 0, disposed = false, visible = false, animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let targetX = 0, targetY = 0, x = 0, y = 0, start = 0;
+    const layer = document.createElement('div'); layer.className = 'lux-ritual__photo'; layer.setAttribute('aria-hidden', 'true');
+    const image = document.createElement('img'); image.className = 'lux-ritual__image'; image.alt = '';
+    image.decoding = 'async'; image.src = photo.src;
+    if (photo.srcSet) { image.srcSet = photo.srcSet; image.sizes = photo.sizes; }
+    const bloom = document.createElement('span'); bloom.className = 'lux-ritual__bloom';
+    const steam = document.createElement('span'); steam.className = 'lux-ritual__steam';
+    layer.append(image, bloom, steam);
+    host.appendChild(layer);
+    const setColour = value => host.style.setProperty('--ritual-colour', value);
+    setColour(colour);
+    function paint(time) {
+      if (!start) start = time;
+      const t = (time - start) / 1000;
+      x += (targetX - x) * .06; y += (targetY - y) * .06;
+      // 12s breathing push-in: 1.00 -> 1.06 -> 1.00
+      const push = animate ? 1 + .03 - .03 * Math.cos(t * Math.PI / 6) : 1;
+      image.style.transform = `translate3d(${(-x * 10).toFixed(2)}px, ${(-y * 8).toFixed(2)}px, 0) scale(${push.toFixed(4)})`;
+      bloom.style.transform = `translate3d(${(x * 26).toFixed(2)}px, ${(y * 18).toFixed(2)}px, 0)`;
+      steam.style.transform = `translate3d(${(x * 14).toFixed(2)}px, ${(y * 10).toFixed(2)}px, 0)`;
+      host.style.setProperty('--ritual-shift-x', `${(x * 12).toFixed(2)}px`);
+      host.style.setProperty('--ritual-shift-y', `${(y * 9).toFixed(2)}px`);
+    }
+    // ~30fps: a decorative drift does not need 60.
+    function tick(time) {
+      frame = 0;
+      if (disposed || !visible || document.hidden || !animate) return;
+      paint(time);
+      frame = requestAnimationFrame(tick);
+    }
+    const sync = () => {
+      cancelAnimationFrame(frame); frame = 0;
+      if (visible && !document.hidden && animate) frame = requestAnimationFrame(tick);
+      else if (!animate) paint(performance.now ? performance.now() : 0);
+    };
+    const pointer = event => {
+      if (!animate || !fine.matches) return;
+      const rect = host.getBoundingClientRect();
+      targetX = (event.clientX - rect.left) / rect.width * 2 - 1;
+      targetY = (event.clientY - rect.top) / rect.height * 2 - 1;
+    };
+    const leave = () => { targetX = 0; targetY = 0; };
+    const motionChange = () => { animate = !motion.matches; host.classList.toggle('is-still', !animate); sync(); };    const loaded = () => { onReady(); };
+    const failed = () => { onFailure(); };
+    if (image.complete && image.naturalWidth) loaded(); else { image.addEventListener('load', loaded); image.addEventListener('error', failed); }
+    let observer;
+    if (typeof IntersectionObserver === 'function') { observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }); observer.observe(host); }
+    else { visible = true; }
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', motionChange);
+    host.addEventListener('pointermove', pointer);
+    host.addEventListener('pointerleave', leave);
+    if (!animate) host.classList.add('is-still');
+    sync();
+    return {
+      setPhoto(next) {
+        if (!next) return;
+        image.src = next.src;
+        if (next.srcSet) { image.srcSet = next.srcSet; image.sizes = next.sizes; }
+      },
+      setColour,
+      rotate(value) { targetX = Number(value) / 70; },
+      dispose() {
+        disposed = true; cancelAnimationFrame(frame);
+        if (observer) observer.disconnect();
+        document.removeEventListener('visibilitychange', sync);
+        motion.removeEventListener('change', motionChange);
+        host.removeEventListener('pointermove', pointer);
+        host.removeEventListener('pointerleave', leave);
+        image.removeEventListener('load', loaded); image.removeEventListener('error', failed);
+        layer.remove();
+      }
+    };
+  }
   function createRitualScene(host, colour, onReady, onFailure) {
     const T = window.THREE;
     if (!T) { onFailure(); return null; }
@@ -271,37 +353,31 @@
     }
   }
   function Ritual() {
-    const [selected, setSelected] = useState(0), [ready,setReady] = useState(false), [angle,setAngle]=useState(12);
+    const ritualPhoto = item => ({
+      src: `/teas/${item.image}-lifestyle.webp`,
+      srcSet: `/teas/${item.image}-lifestyle-640.webp 640w, /teas/${item.image}-lifestyle.webp 1254w`,
+      sizes: '(max-width: 768px) calc(100vw - 48px), 560px'
+    });
+    const [selected, setSelected] = useState(0), [ready,setReady] = useState(false), [angle,setAngle]=useState(0);
     const host=useRef(null), controller=useRef(null);
     const tea=ritualTeas[selected];
     useEffect(() => {
       const target=host.current;
-      let cancelled=false, observer, script;
-      const init=()=>{if(cancelled||controller.current)return;controller.current=createRitualScene(target,ritualTeas[0].colour,()=>!cancelled&&setReady(true),()=>!cancelled&&setReady(false));};
-      // Three.js is ~600 KB: fetch it only when the ritual is actually near the viewport.
-      const ensureThree=()=>{
-        if(window.THREE){init();return;}
-        if(script)return;
-        script=document.createElement('script');
-        script.src='/vendor/three-r128.min.js';
-        script.async=true;
-        script.onload=()=>{if(!cancelled)init();};
-        script.onerror=()=>{if(!cancelled)setReady(false);};
-        document.head.appendChild(script);
-      };
-      if (typeof IntersectionObserver==='function') { observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){observer.disconnect();ensureThree();}},{rootMargin:'180px'});observer.observe(target); }
-      else ensureThree();
-      return ()=>{cancelled=true;if(observer)observer.disconnect();if(controller.current){controller.current.dispose();controller.current=null;}};
+      let cancelled=false;
+      const controllerNow=createRitualStage(target,ritualTeas[0].colour,ritualPhoto(ritualTeas[0]),()=>!cancelled&&setReady(true),()=>!cancelled&&setReady(false));
+      if(controllerNow&&!cancelled)controller.current=controllerNow;
+      return ()=>{cancelled=true;if(controller.current){controller.current.dispose();controller.current=null;}};
     },[]);
-    useEffect(()=>{if(controller.current)controller.current.setColour(tea.colour);},[selected,ready]);
+    useEffect(()=>{if(controller.current){controller.current.setColour(tea.colour);controller.current.setPhoto(ritualPhoto(tea));controller.current.rotate(angle);}},[selected,angle]);
     return h('section',{className:'lux-ritual',id:'whole-leaf-ritual','aria-labelledby':'lux-ritual-title'},
       h('div',{className:'lux-ritual__inner'},
         h('div',{className:'lux-ritual__visual'},
           h('p',{className:'lux-eyebrow lux-ritual__visual-label'},'THE WHOLE-LEAF EXPERIENCE'),
-          h('div',{ref:host,className:`lux-ritual__stage${ready?' is-ready':''}`,'aria-label':'An artistic glass cup with tea and whole leaves'},
-            h('img',{className:'lux-ritual__fallback',src:`/teas/${tea.image}-lifestyle.webp`,alt:tea.name,width:1254,height:1254,loading:'lazy'})
+          h('figure',{ref:host,className:`lux-ritual__stage${ready?' is-ready':''}`},
+            h('img',{className:'lux-ritual__fallback',src:`/teas/${tea.image}-lifestyle.webp`,alt:`${tea.name} photographed as a brewed cup with its whole leaves`,width:1254,height:1254,loading:'lazy'}),
+            h('figcaption',null,tea.name)
           ),
-          ready && h('label',{className:'lux-ritual__rotation'},'Explore the cup',h('input',{type:'range',min:-70,max:70,value:angle,'aria-label':'Rotate tea cup',onChange:event=>{setAngle(Number(event.target.value));controller.current&&controller.current.rotate(event.target.value);}}))
+          h('label',{className:'lux-ritual__rotation'},'Move through the photograph',h('input',{type:'range',min:-70,max:70,value:angle,'aria-label':'Move the photograph',onChange:event=>setAngle(Number(event.target.value))}))
         ),
         h('div',{className:'lux-ritual__copy'},
           h('p',{className:'lux-eyebrow'},'A MOMENT, MADE YOURS'),
@@ -318,5 +394,5 @@
       )
     );
   }
-  window.NevisanPremium={Hero,TeaCard,OriginStrip,Ritual,createRitualScene};
+  window.NevisanPremium={Hero,TeaCard,OriginStrip,Ritual,createRitualScene,createRitualStage};
 })();

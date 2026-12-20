@@ -5,7 +5,9 @@ const vm = require('node:vm');
 
 function harness(hash = '') {
   const html = fs.readFileSync('reviews/index.html', 'utf8');
-  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('function filterReviews'));
+  // The page splits its logic across several inline scripts that share
+  // globals; run them all in order, as the browser does.
+  const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim());
   const cards = [...html.matchAll(/class="review-card" data-category="([^"]+)"(?: data-platform="([^"]+)")?/g)].map(m => ({
     dataset: {category: m[1], platform: m[2]}, style: {},
     querySelector() { return {focus() {}}; }, scrollIntoView() {}
@@ -16,12 +18,15 @@ function harness(hash = '') {
   const document = {
     querySelectorAll(selector) { return selector === '.review-card' ? cards : [button]; },
     querySelector() { return button; },
-    getElementById(id) { return id === 'reviewsStatus' ? status : more; }
+    getElementById(id) { return id === 'reviewsStatus' ? status : id === 'showMoreReviews' ? more : button; },
+    // The page initialises inside DOMContentLoaded; fire it like a browser.
+    fired: [], addEventListener(event, fn) { if (event === 'DOMContentLoaded') this.fired.push(fn); }
   };
-  let ready;
-  const context = {document, window: {location: {hash}, addEventListener(event, fn) { ready = fn; }}};
-  vm.runInNewContext(script, context);
-  ready();
+  const context = {document, window: {location: {hash}, addEventListener(event, fn) { if (event === 'DOMContentLoaded') document.fired.push(fn); }}, console};
+  context.navigator = {};
+  vm.createContext(context);
+  for (const block of blocks) vm.runInContext(block, context);
+  document.fired.forEach(fn => fn());
   return {cards, status, more, filter(category) { context.filterReviews(category, button); }, visible() { return cards.filter(c => c.style.display === 'flex'); }};
 }
 

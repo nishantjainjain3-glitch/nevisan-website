@@ -3,15 +3,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('quiz/index.html', 'utf8');
-const source = html.slice(html.indexOf('const teas ='), html.indexOf('</script>', html.indexOf('const teas =')));
+// The quiz logic spans several inline <script> blocks, and the page relies on
+// the browser sharing globals between them (a top-level `function` becomes a
+// global). Run each block separately in one context to keep exactly that.
+const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.trim());
 function setup() {
   const elements = new Map();
   const get = id => {
     if (!elements.has(id)) elements.set(id, {innerHTML:'', textContent:'', style:{}, classList:{add(){},remove(){}}, querySelector(){return {focus(){}};}});
     return elements.get(id);
   };
-  const context = vm.createContext({window:{}, document:{getElementById:get,querySelector(){return {focus(){}};}},encodeURIComponent});
-  vm.runInContext(source, context);
+  // In a browser `window` is the global object, so assignments to
+  // window.selectOption land on the context itself.
+  // Analytics is stubbed so every block runs, exactly as on the page.
+  const context = vm.createContext({document:{getElementById:get,querySelector(){return {focus(){}};}},encodeURIComponent,fbq(){},gtag(){},dataLayer:[]});
+  context.navigator = {};
+  context.window = context;
+  context.hasNevisanConsent = () => false;
+  context.updateNevisanConsent = () => {};
+  for (const block of blocks) vm.runInContext(block, context);
   return {context, elements};
 }
 test('all 216 quiz paths reach a product page, all ten teas are reachable, and restart resets progress', () => {

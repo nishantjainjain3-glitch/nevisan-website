@@ -117,6 +117,15 @@ test('choosing another tea swaps the photograph and keeps the same stage', () =>
   assert.equal(e.host.style['--ritual-colour'], '#3658be');
   e.controller.dispose();
 });
+test('the ritual tea list matches the canonical catalog exactly', () => {
+  const source = fs.readFileSync(path.join(__dirname, '../premium-experience.js'), 'utf8');
+  const block = source.match(/const ritualTeas = \[([\s\S]*?)\];/)[1];
+  const rows = [...block.matchAll(/slug: '([^']+)'[\s\S]*?time:\s*'([^']+)'/g)].map(m => [m[1], m[2]]);
+  const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, '../content/product-catalog.json'), 'utf8')).products;
+  // Same order-independent facts: every tea, with the catalog's brew time.
+  assert.equal(rows.length, catalog.length);
+  for (const product of catalog) assert.deepEqual(rows.find(r => r[0] === product.handle), [product.handle, product.brew.time]);
+});
 test('Navigating away removes the stage, observers and listeners', () => {
   const e = environment(); e.observers[0].callback([{ isIntersecting: true }]); e.controller.dispose();
   assert.equal(e.frames.size, 0);

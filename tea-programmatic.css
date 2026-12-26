@@ -12,7 +12,7 @@
 .tea-eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;color:#8a6d35;margin:0}
 .tea-lede{font-size:18px;color:#3d4a3c;max-width:70ch;margin:0 0 30px}
 .tea-hero{margin:0 0 42px}
-.tea-hero img{display:block;width:100%;max-height:540px;object-fit:cover;border-radius:4px;border:1px solid var(--brand-line,#d9d2c3)}
+.tea-hero img{display:block;width:auto;max-width:100%;height:auto;max-height:540px;object-fit:contain;margin-inline:auto;border-radius:4px;border:1px solid var(--brand-line,#d9d2c3)}
 .tea-hero figcaption,.tea-versus figcaption{font-size:12px;color:var(--brand-muted,#586451);margin-top:10px;line-height:1.6}
 .tea-section{margin:0 0 48px;scroll-margin-top:100px}
 .tea-section>p{color:#3d4a3c;max-width:72ch}
@@ -60,6 +60,9 @@
 .tea-more{border-top:1px solid var(--brand-line,#d9d2c3);padding-top:32px;margin-bottom:16px}
 .tea-more h2{font-size:26px}
 .tea-more ul,.tea-index{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tea-index>li:last-child:nth-child(3n+2){grid-column:span 2}
+.tea-index>li:last-child:nth-child(3n+1){grid-column:span 3}
+@media(max-width:760px){.tea-index>li:last-child:nth-child(n){grid-column:auto}}
 .tea-more a{display:flex;align-items:center;min-height:44px;padding:10px 14px;background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;text-decoration:none;font-size:13px;line-height:1.45}
 .tea-more a:hover{border-color:#96742e;text-decoration:underline}
 .tea-index a{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:16px 18px;background:var(--brand-card,#fcfaf5);border:1px solid var(--brand-line,#d9d2c3);border-radius:4px;text-decoration:none;line-height:1.5}

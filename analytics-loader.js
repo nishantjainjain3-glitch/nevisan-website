@@ -1,4 +1,4 @@
-/* Queue measurement immediately; download analytics after the initial render. */
+/* Queue measurement immediately; download analytics only after consent. */
 (function () {
   'use strict';
   window.dataLayer = window.dataLayer || [];
@@ -6,7 +6,8 @@
   window.gtag('js', new Date());
   window.gtag('config', 'G-W3Q7DNWTKP');
   var started = false;
-  function start() {
+  var consentListening = false;
+  function loadAnalytics() {
     if (started) return;
     started = true;
     window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
@@ -18,10 +19,27 @@
       document.head.appendChild(script);
     });
   }
+  function hasConsent() {
+    return typeof window.hasNevisanConsent === 'function' && window.hasNevisanConsent();
+  }
+  function listenForConsent() {
+    if (consentListening) return;
+    consentListening = true;
+    window.addEventListener('nevisan-consent-change', function () {
+      if (hasConsent()) {
+        if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, {timeout: 2000});
+        else loadAnalytics();
+      }
+    });
+  }
   function schedule() {
     setTimeout(function () {
-      if (window.requestIdleCallback) window.requestIdleCallback(start, {timeout: 2000});
-      else start();
+      if (hasConsent()) {
+        if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, {timeout: 2000});
+        else loadAnalytics();
+      } else {
+        listenForConsent();
+      }
     }, 1500);
   }
   if (document.readyState === 'complete') schedule();

@@ -1,0 +1,405 @@
+{
+  "reviewed_at": "2026-12-26",
+  "reviewed_label": "26 December 2026",
+  "index": {
+    "title": "Ingredient Research: Studies and Limits | Nevisan Tea",
+    "description": "Plain-English summaries of ingredient studies, their limits, and how each ingredient is used in Nevisan teas. Every cited paper is linked.",
+    "h1": "What the research says, and what it does not",
+    "lede": "Each ingredient in the Nevisan collection has been studied somewhere, and every study has limits. This library sets out what researchers tested, what they reported, and what the findings do not establish about our teas. It is reference material, not a promise of a health benefit.",
+    "principles": [
+      {
+        "title": "Studies, not promises",
+        "text": "We describe what researchers tested and reported. We do not claim that any Nevisan tea diagnoses, treats, cures or prevents a disease."
+      },
+      {
+        "title": "Preparations differ",
+        "text": "Extracts, capsules and measured doses are not the same as a brewed cup. Each entry states the gap between the study and this blend."
+      },
+      {
+        "title": "Limits stay visible",
+        "text": "Every study card includes what it did not test, including whether it tested a Nevisan blend at all."
+      }
+    ],
+    "flavour_heading": "Rum and whiskey flavours",
+    "flavour_note": "Rum Green Tea and Whiskey Green Tea are built on the same whole-leaf green-tea base with natural flavour added. There is no separate rum or whiskey research; the green-tea dossier covers the base ingredient."
+  },
+  "disclaimer": "This library is educational. Findings summarised here concern the studied ingredients or preparations, not clinically established benefits of Nevisan blends. Tea is a food and drink, not a medicine. Do not start, stop or change any medication on the basis of this information, and speak with a qualified clinician about your own health.",
+  "ingredients": [
+    {
+      "slug": "spearmint",
+      "name": "Spearmint",
+      "latin": "Mentha spicata",
+      "image": "/teas/spearmint-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Spearmint Green Tea beside the loose-leaf blend",
+      "product_handles": ["spearmint-green-tea"],
+      "evidence_label": "Two small human herbal-tea trials",
+      "focus": "Hormone levels and hair growth in women with PCOS or hirsutism",
+      "title": "Spearmint Research: Studies and Limits | Nevisan Tea",
+      "description": "Two small trials of spearmint herbal tea in women with PCOS or hirsutism, what they measured, and what they do not establish about Nevisan Spearmint Green Tea.",
+      "h1": "Spearmint research",
+      "lede": "Spearmint (Mentha spicata) has been studied in women with PCOS and hirsutism, mostly as a brewed herbal tea rather than a green-tea blend. Here is what two small trials measured, and what they cannot tell you about a cup of Nevisan Spearmint Green Tea.",
+      "takeaway": "Two small trials of spearmint herbal tea reported hormone changes in women with PCOS or hirsutism. Neither tested this caffeinated spearmint green tea, and neither establishes a PCOS or PCOD treatment.",
+      "studies": [
+        {
+          "tag": "Randomised controlled trial",
+          "title": "Spearmint herbal tea and androgen levels in PCOS",
+          "design": "Two-centre, 30-day randomised controlled trial in 42 women with PCOS. Participants drank spearmint herbal tea or a placebo herbal tea twice daily. Hormone levels, an objective hirsutism rating (Ferriman–Gallwey score) and a self-reported questionnaire were checked at days 0, 15 and 30; 41 of 42 completed the study.",
+          "finding": "Free and total testosterone fell significantly in the spearmint tea group over 30 days. Luteinising hormone and follicle-stimulating hormone rose, and self-reported hirsutism scores improved. The objective Ferriman–Gallwey rating did not improve significantly (p = 0.12).",
+          "limits": "The trial lasted 30 days, used spearmint herbal tea rather than a spearmint-and-green-tea blend, and studied women with PCOS. It does not establish fertility benefits, overall PCOS or PCOD management, or the effect of the spearmint dose in a Nevisan cup.",
+          "citation": "Grant P. Spearmint herbal tea has significant anti-androgen effects in polycystic ovarian syndrome. A randomized controlled trial. Phytother Res. 2010;24(2):186–188.",
+          "doi": "10.1002/ptr.2900",
+          "pmid": "19585478",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19585478/",
+          "url_label": "Read the trial record on PubMed"
+        },
+        {
+          "tag": "Small short-term study",
+          "title": "Spearmint tea and hormone levels in hirsutism",
+          "design": "Small study in 21 women with hirsutism (12 with PCOS and 9 with idiopathic hirsutism). Participants drank one cup of spearmint herbal tea twice daily for 5 days during the follicular phase of their menstrual cycle.",
+          "finding": "Free testosterone fell significantly. Luteinising hormone, follicle-stimulating hormone and estradiol rose. Total testosterone and DHEA-S did not fall significantly.",
+          "limits": "The study was very short (5 days), small, and did not test this blend. A 5-day hormone change does not show a clinical improvement in hirsutism or a treatment effect for Nevisan Spearmint Green Tea.",
+          "citation": "Akdoğan M, Tamer MN, Cüre E, Cüre MC, Köroğlu BK, Delibaş N. Effect of spearmint (Mentha spicata Labiatae) teas on androgen levels in women with hirsutism. Phytother Res. 2007;21(5):444–447.",
+          "doi": "10.1002/ptr.2074",
+          "pmid": "17310494",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17310494/",
+          "url_label": "Read the study record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Spearmint Green Tea combines organic whole-leaf Assam green tea with dried spearmint leaves. The mint leaf is there for aroma and flavour: a cool, refreshing mint note over a clean green-tea finish. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes.",
+        "The studies above used spearmint herbal tea on its own, not a blend with green tea. Nevisan has not measured the spearmint dose or hormone effects of this product. This tea contains caffeine and is a food, not a PCOS or PCOD treatment."
+      ]
+    },
+    {
+      "slug": "chamomile",
+      "name": "Chamomile",
+      "latin": "Matricaria chamomilla",
+      "image": "/teas/chamomile-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Chamomile Green Tea beside the loose-leaf blend",
+      "product_handles": ["chamomile-green-tea"],
+      "evidence_label": "Two human trials of chamomile extract",
+      "focus": "Sleep in chronic insomnia and symptoms of generalised anxiety",
+      "title": "Chamomile Research: Sleep Studies and Limits | Nevisan Tea",
+      "description": "What two chamomile extract trials found for sleep and anxiety, and why neither establishes a sleep benefit for caffeinated Nevisan Chamomile Green Tea.",
+      "h1": "Chamomile research",
+      "lede": "Chamomile (Matricaria chamomilla; also called Matricaria recutita) is widely associated with winding down. Two clinical trials examined chamomile extract for sleep and anxiety, and their results are more modest than the herb's reputation. Neither tested this caffeinated chamomile green tea.",
+      "takeaway": "A pilot trial found no sleep differences with chamomile extract, and a small anxiety trial reported a modest symptom reduction. Neither tested this caffeinated chamomile green tea or establishes a sleep benefit.",
+      "studies": [
+        {
+          "tag": "Randomised controlled pilot trial",
+          "title": "Chamomile extract for chronic primary insomnia",
+          "design": "Randomised, double-blind, placebo-controlled pilot trial in 34 adults aged 18–65 with chronic primary insomnia for at least 6 months. Participants took 270 mg of standardised chamomile extract or placebo twice daily for 28 days. Sleep was recorded in diaries.",
+          "finding": "There were no significant differences between groups in sleep diary measures, including total sleep time, sleep efficiency, sleep latency, time awake after sleep onset, sleep quality and number of awakenings. Daytime functioning showed a small advantage that did not reach statistical significance.",
+          "limits": "This was a pilot trial of a standardised extract capsule, not brewed chamomile tea or a green-tea blend. It does not show that Nevisan Chamomile Green Tea improves sleep, and the blend contains caffeine.",
+          "citation": "Zick SM, Wright BD, Sen A, Arnedt JT. Preliminary examination of the efficacy and safety of a standardized chamomile extract for chronic primary insomnia: a randomized placebo-controlled pilot study. BMC Complement Altern Med. 2011;11:78.",
+          "doi": "10.1186/1472-6882-11-78",
+          "pmid": "21939549",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21939549/",
+          "url_label": "Read the trial record on PubMed"
+        },
+        {
+          "tag": "Randomised controlled trial",
+          "title": "Chamomile extract for generalised anxiety disorder",
+          "design": "Randomised, double-blind, placebo-controlled trial in 57 outpatients with mild to moderate generalised anxiety disorder. Participants took chamomile extract or placebo for 8 weeks. The main outcome was change in Hamilton Anxiety Rating Scale (HAM-A) score.",
+          "finding": "Mean total HAM-A score fell more in the chamomile group than in the placebo group (p = 0.047). Secondary outcomes pointed in the same direction, but the study was not designed to detect small or moderate differences in them.",
+          "limits": "The participants had generalised anxiety disorder, not insomnia, and took a measured extract for 8 weeks. This does not establish an anxiety or sleep benefit for drinking Nevisan Chamomile Green Tea, nor a reason to change any prescribed treatment.",
+          "citation": "Amsterdam JD, Li Y, Soeller I, Rockwell K, Mao JJ, Shults J. A randomized, double-blind, placebo-controlled trial of oral Matricaria recutita (chamomile) extract therapy for generalized anxiety disorder. J Clin Psychopharmacol. 2009;29(4):378–382.",
+          "doi": "10.1097/JCP.0b013e3181ac935c",
+          "pmid": "19593179",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19593179/",
+          "url_label": "Read the trial record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Chamomile Green Tea combines organic whole-leaf Assam green tea with dried chamomile flowers. The flowers add soft floral, honeyed apple-like notes to the tea. Brew 2–2.5 g at 85–90°C for 2 minutes.",
+        "The studies used standardised chamomile extract capsules, not brewed flowers or a green-tea blend. This cup contains caffeine. If you are avoiding caffeine as part of an evening routine, choose an appropriate caffeine-free drink instead of treating this blend as a sleep aid."
+      ],
+      "further_reading": [
+        {
+          "label": "NCCIH: chamomile evidence and safety",
+          "url": "https://www.nccih.nih.gov/health/chamomile/"
+        }
+      ]
+    },
+    {
+      "slug": "tulsi",
+      "name": "Tulsi",
+      "latin": "Ocimum sanctum (holy basil)",
+      "image": "/teas/tulsi-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Tulsi Green Tea beside the loose-leaf blend",
+      "product_handles": ["tulsi-green-tea"],
+      "evidence_label": "Two small human trials of tulsi leaf extract",
+      "focus": "Immune markers in healthy adults and generalised anxiety symptoms",
+      "title": "Tulsi Research: Extract Studies and Limits | Nevisan Tea",
+      "description": "What two small trials of tulsi leaf extract measured for immune markers and anxiety, and why they do not establish benefits for Nevisan Tulsi Green Tea.",
+      "h1": "Tulsi research",
+      "lede": "Tulsi (Ocimum sanctum, also called holy basil) has been studied as a leaf extract for immune markers and for generalised anxiety symptoms. Both trials were small and used measured capsules rather than brewed tea. Neither tested Nevisan Tulsi Green Tea.",
+      "takeaway": "Two small trials studied tulsi leaf extract capsules: one looked at immune markers and one at generalised anxiety symptoms. Neither tested this brewed tulsi green tea or proves an immunity or anxiety benefit.",
+      "studies": [
+        {
+          "tag": "Randomised crossover trial",
+          "title": "Tulsi leaf extract and immune markers in healthy volunteers",
+          "design": "Double-blind, randomised, placebo-controlled crossover trial in healthy volunteers. Participants took 300 mg capsules of ethanolic tulsi leaf extract or placebo on an empty stomach; 24 enrolled and 22 completed the 4-week analysis. Blood samples measured immune signalling compounds and immune-cell percentages.",
+          "finding": "After 4 weeks, the tulsi extract group showed significant increases in interferon-γ, interleukin-4, T-helper cells and natural killer cells compared with placebo. Other immune parameters were also measured.",
+          "limits": "The study analysed 22 healthy volunteers using extract capsules, not brewed tulsi or green tea. Changes in immune markers do not show fewer infections or stronger everyday immunity from drinking this blend.",
+          "citation": "Mondal S, Varma S, Bamola VD, Naik SN, Mirdha BR, Padhi MM, et al. Double-blinded randomized controlled trial for immunomodulatory effects of Tulsi (Ocimum sanctum Linn.) leaf extract on healthy volunteers. J Ethnopharmacol. 2011;136(3):452–456.",
+          "doi": "10.1016/j.jep.2011.05.012",
+          "pmid": "21619917",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21619917/",
+          "url_label": "Read the trial record on PubMed"
+        },
+        {
+          "tag": "Controlled clinical trial",
+          "title": "Tulsi leaf extract and generalised anxiety disorder",
+          "design": "Controlled clinical trial in 35 patients with generalised anxiety disorder (21 men and 14 women, average age 38.4 years). Participants took Ocimum sanctum leaf extract capsules, 500 mg twice daily, for 60 days, with clinical and questionnaire assessments at days 0, 30 and 60.",
+          "finding": "The authors reported significant reductions in generalised anxiety disorder scores along with associated stress and depression scores, and improvements in adjustment and attention.",
+          "limits": "The trial was small, involved patients with a diagnosed anxiety disorder, and used fixed-dose leaf extract capsules. It does not establish that drinking Nevisan Tulsi Green Tea treats anxiety or stress, or that it works like a prescribed medicine.",
+          "citation": "Bhattacharyya D, Sur TK, Jana U, Debnath PK. Controlled programmed trial of Ocimum sanctum leaf on generalized anxiety disorders. Nepal Med Coll J. 2008;10(3):176–179.",
+          "pmid": "19253862",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19253862/",
+          "url_label": "Read the study record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Tulsi Green Tea combines organic whole-leaf Assam green tea with dried holy basil (tulsi) leaves. Tulsi brings a fragrant, herbaceous warmth to the cup. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes; contains caffeine.",
+        "The research used concentrated ethanolic extract capsules, not brewed leaves. Nevisan has not measured the tulsi extract dose or immune effects of this blend, and makes no immunity claim."
+      ]
+    },
+    {
+      "slug": "ginger",
+      "name": "Ginger",
+      "latin": "Zingiber officinale",
+      "image": "/teas/ginger-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Ginger Green Tea beside the loose-leaf blend",
+      "product_handles": ["ginger-green-tea"],
+      "evidence_label": "Two human trials of measured ginger",
+      "focus": "Persistent thyroid symptoms and pregnancy-related nausea",
+      "title": "Ginger Research: Study Findings and Limits | Nevisan Tea",
+      "description": "What a pilot thyroid trial and a pregnancy nausea trial found with measured ginger, and why neither establishes benefits for Nevisan Ginger Green Tea.",
+      "h1": "Ginger research",
+      "lede": "Ginger (Zingiber officinale) has been studied for nausea and, more recently, for persistent symptoms in people treated for an underactive thyroid. The trials used measured ginger capsules or powder, not a ginger green tea. Here is what they reported and what they cannot establish for this blend.",
+      "takeaway": "One pilot trial used ginger capsules alongside thyroid treatment; another used 1 g of ginger daily for 4 days in pregnancy. Neither tested this ginger green tea, and neither supports changing thyroid medication.",
+      "studies": [
+        {
+          "tag": "Pilot randomised controlled trial",
+          "title": "Ginger capsules and persistent hypothyroid symptoms",
+          "design": "Pilot randomised, double-blind, placebo-controlled trial in 60 patients aged 20–60 with controlled primary hypothyroidism (normal TSH) and persistent symptoms. Participants took ginger 500 mg capsules or placebo twice daily for 30 days. Symptoms were scored with the Thyroid Symptom Rating Questionnaire (ThySRQ), with blood tests as secondary outcomes.",
+          "finding": "Mean total ThySRQ score was lower in the ginger group than placebo (8.63 vs 15.76, p < 0.001), with improvements in several symptom domains. Some symptoms, including hair loss, nail fragility and low mood, did not improve significantly. The ginger group also had lower body weight, BMI, waist circumference, TSH, fasting blood sugar, triglycerides and total cholesterol.",
+          "limits": "This was a 30-day pilot in 60 patients who were already being treated for hypothyroidism. It used 500 mg ginger capsules twice daily, not brewed tea, and the blend's ginger dose is not measured. Do not change or stop thyroid medication on the basis of a tea choice.",
+          "citation": "Ashraf H, Heydari M, Shams M, Zarshenas MM, Tavakoli A, Sayadi M. Efficacy of ginger supplementation in relieving persistent hypothyroid symptoms in patients with controlled primary hypothyroidism: a pilot randomized, double-blind, placebo-controlled clinical trial. Evid Based Complement Alternat Med. 2022;2022:5456855.",
+          "doi": "10.1155/2022/5456855",
+          "pmid": "35096113",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8794674/",
+          "url_label": "Read the full trial on PubMed Central"
+        },
+        {
+          "tag": "Randomised controlled trial",
+          "title": "Ginger for nausea and vomiting in pregnancy",
+          "design": "Randomised, double-masked, placebo-controlled trial in 70 pregnant women up to 17 weeks' gestation with nausea and vomiting. Participants took oral ginger 1 g per day or placebo for 4 days and recorded nausea severity and vomiting episodes.",
+          "finding": "Compared with placebo, the ginger group had a greater reduction in nausea scores and in vomiting episodes over the 4 days, and more participants reported symptom improvement.",
+          "limits": "The study used a 1 g daily ginger dose for 4 days in pregnancy, not a cup of ginger green tea. It does not establish relief from this blend, and pregnant people should speak with their clinician before using herbal supplements or changing treatment.",
+          "citation": "Vutyavanich T, Kraisarin T, Ruangsri R. Ginger for nausea and vomiting in pregnancy: randomized, double-masked, placebo-controlled trial. Obstet Gynecol. 2001;97(4):577–582.",
+          "doi": "10.1016/S0029-7844(00)01228-X",
+          "pmid": "11275030",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11275030/",
+          "url_label": "Read the trial record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Ginger Green Tea combines whole-leaf Assam green tea with dried ginger flakes and natural ginger flavour. The ginger adds a warming, fragrant note over the green tea. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes; contains caffeine.",
+        "The trials used measured ginger capsules or a 1 g daily dose, not a brewed blend. Nevisan has not measured the ginger dose or clinical effects of this tea. It is a food, not a treatment for thyroid conditions or nausea."
+      ],
+      "further_reading": [
+        {
+          "label": "NCCIH: ginger evidence and safety",
+          "url": "https://www.nccih.nih.gov/health/ginger"
+        }
+      ]
+    },
+    {
+      "slug": "lemongrass",
+      "name": "Lemongrass",
+      "latin": "Cymbopogon",
+      "image": "/teas/lemongrass-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Lemongrass Green Tea beside the loose-leaf blend",
+      "product_handles": ["lemongrass-green-tea"],
+      "evidence_label": "One small meal study and one laboratory study",
+      "focus": "Uric acid in a meal study and antioxidant activity in the laboratory",
+      "title": "Lemongrass Research: Studies and Limits | Nevisan Tea",
+      "description": "A small meal study on uric acid and a laboratory study of lemongrass-ginger tea, with the limits that apply to Nevisan Lemongrass Green Tea.",
+      "h1": "Lemongrass research",
+      "lede": "Lemongrass (Cymbopogon) has been examined in a small meal study with older women and in laboratory work on lemongrass-ginger tea. Neither is a trial of drinking Nevisan Lemongrass Green Tea, and the findings do not establish uric-acid or gout benefits.",
+      "takeaway": "A small meal study reported uric-acid changes when lemongrass was eaten in fish dishes; a laboratory study measured antioxidant activity of lemongrass-ginger tea. Neither tested this blend in people.",
+      "studies": [
+        {
+          "tag": "Controlled meal study",
+          "title": "Lemongrass stems in fish dishes and uric acid levels",
+          "design": "Quasi-randomised pre-test/post-test controlled study in 45 older women with hyperuricaemia (high uric acid). Two groups ate anchovy dishes prepared with lemongrass stems (pallumara and pepes); a control group ate their usual family food. Uric acid was measured before and after.",
+          "finding": "Both lemongrass-meal groups showed a significant change in uric acid levels, while the control group did not. The authors reported a significant difference between the intervention groups and the control group.",
+          "limits": "This was a food study using lemongrass stems in anchovy dishes, not lemongrass tea or a green-tea blend. It does not show that Nevisan Lemongrass Green Tea lowers uric acid or helps manage gout.",
+          "citation": "Maulid D, Bahar B, Sirajuddin S, Hadju V, Citrakesumasari, Masni. Effect of the stems lemongrass (Cymbopogon citratus) in pallumara and pepes anchovy (Stolephorus sp.) to uric acid levels of hyperuricemia elderly women. Open Access Maced J Med Sci. 2020;8(T2):109–114.",
+          "doi": "10.3889/oamjms.2020.5203",
+          "url": "https://oamjms.eu/index.php/mjms/article/view/5203",
+          "url_label": "Read the study at Open Access Maced J Med Sci"
+        },
+        {
+          "tag": "Laboratory study",
+          "title": "Antioxidant activity of lemongrass-ginger tea",
+          "design": "Laboratory study testing lemongrass-ginger tea made with different lemongrass proportions (25%, 50% and 75%) and boiling times (5, 10 and 15 minutes). The researchers measured total phenolic content, antioxidant activity in chemical assays (DPPH and ABTS), and antimicrobial activity against selected micro-organisms.",
+          "finding": "Ingredient proportions and boiling time significantly changed total phenolic content, antioxidant activity and antimicrobial activity. The highest phenolic content and DPPH antioxidant reading came from the 75% lemongrass blend boiled for 15 minutes.",
+          "limits": "Chemical antioxidant tests and laboratory antimicrobial tests are not evidence of a health effect in people. The study used its own lemongrass-ginger tea, not Nevisan's blend, and did not test uric acid, gout or any human outcome.",
+          "citation": "Dzigbor A, Neglo D, Tettey CO, Nsaful F, Addo EO, Ofosu-Pomaa J. The effects of varying ingredients combination and boiling time on total phenolic content, antioxidant activity, and antimicrobial properties of lemongrass-ginger tea. Heliyon. 2024;10(22):e40172.",
+          "doi": "10.1016/j.heliyon.2024.e40172",
+          "pmid": "39584112",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39584112/",
+          "url_label": "Read the study record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Lemongrass Green Tea combines organic whole-leaf Assam green tea with dried lemongrass stalks. Lemongrass adds bright citrus notes with a gentle grassy finish, and the blend works hot or iced. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes; contains caffeine.",
+        "The research above used lemongrass in fish dishes and a laboratory lemongrass-ginger tea. Nevisan has not tested this blend for uric acid or gout, and makes no such claim."
+      ]
+    },
+    {
+      "slug": "butterfly-pea",
+      "name": "Butterfly pea",
+      "latin": "Clitoria ternatea",
+      "image": "/teas/blue-flower-lifestyle-640.webp",
+      "image_alt": "A blue cup of Nevisan Blue Flower Green Tea beside the loose-leaf blend",
+      "product_handles": ["blue-flower-green-tea"],
+      "evidence_label": "One short human crossover trial and one laboratory study",
+      "focus": "Short-term glucose and antioxidant response, and laboratory skin-cell tests",
+      "title": "Butterfly Pea Research: Studies and Limits | Nevisan Tea",
+      "description": "A 15-person crossover trial and a laboratory skin-cell study of butterfly pea flower extract, and what they do not show about Nevisan Blue Flower Green Tea.",
+      "h1": "Butterfly pea research",
+      "lede": "Butterfly pea (Clitoria ternatea) gives a blue colour to water and is often called blue tea. Research has looked at a measured flower extract in a short crossover trial and at extract on cultured human skin cells. Neither tested drinking Nevisan Blue Flower Green Tea.",
+      "takeaway": "A 15-person crossover trial tested butterfly pea flower extract in sugary drinks; a laboratory study tested extract on cultured skin cells. Neither tested this blue-flower green tea in people.",
+      "studies": [
+        {
+          "tag": "Randomised crossover trial",
+          "title": "Butterfly pea flower extract, blood sugar and antioxidant capacity",
+          "design": "Randomised crossover trial in 15 healthy men (average age 22.5 years, BMI about 21.6). Each participant consumed five test drinks on separate occasions: sucrose in water, 1 g or 2 g Clitoria ternatea flower extract in water, or sucrose with 1 g or 2 g extract. Blood glucose, insulin, uric acid and antioxidant markers were measured over 3 hours.",
+          "finding": "At 30 minutes, the rise in post-meal glucose and insulin after sucrose was lower when 1 g or 2 g of flower extract was included. The extract alone did not change fasting glucose or insulin. Antioxidant capacity readings increased after the extract drinks.",
+          "limits": "This was a 3-hour study in 15 healthy young men using measured extract doses, not brewed flowers or a green-tea blend. It does not establish long-term health effects, diabetes treatment, or improvements in skin, hair or appearance.",
+          "citation": "Chusak C, Thilavech T, Henry CJ, Adisakwattana S. Acute effect of Clitoria ternatea flower beverage on glycemic response and antioxidant capacity in healthy subjects: a randomized crossover trial. BMC Complement Altern Med. 2018;18(1):6.",
+          "doi": "10.1186/s12906-017-2075-7",
+          "pmid": "29310631",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29310631/",
+          "url_label": "Read the trial record on PubMed"
+        },
+        {
+          "tag": "Laboratory study",
+          "title": "Butterfly pea flower extract on cultured skin cells",
+          "design": "Laboratory in vitro study. Aqueous butterfly pea flower extract was applied to cultured human keratinocytes (HaCaT skin cells) before exposure to hydrogen peroxide or ultraviolet light. Cell viability and mitochondrial DNA damage were measured.",
+          "finding": "Pre-treatment with the extract at 100, 250 and 500 µg/ml reduced hydrogen peroxide cytotoxicity, and the extract significantly reduced UV-induced mitochondrial DNA damage. The researchers identified anthocyanin and flavonol compounds in the extract.",
+          "limits": "Cultured cells in a laboratory are not a person drinking tea. The study does not show that this blend or its butterfly pea flowers protect skin, slow ageing or improve appearance.",
+          "citation": "Zakaria NNA, Okello EJ, Howes MJ, Birch-Machin MA, Bowman A. In vitro protective effects of an aqueous extract of Clitoria ternatea L. flower against hydrogen peroxide-induced cytotoxicity and UV-induced mtDNA damage in human keratinocytes. Phytother Res. 2018;32(6):1064–1072.",
+          "doi": "10.1002/ptr.6045",
+          "pmid": "29464849",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29464849/",
+          "url_label": "Read the study record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Blue Flower Green Tea combines organic whole-leaf Assam green tea with dried butterfly pea flowers. The flowers give the cup a vivid blue colour and delicate floral notes. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes; contains caffeine.",
+        "The research above tested a measured flower extract, not brewed butterfly pea flowers or a green-tea blend. Nevisan makes no beauty, skin or long-term health claim for this tea."
+      ]
+    },
+    {
+      "slug": "gaba-oolong",
+      "name": "GABA oolong",
+      "latin": "Camellia sinensis, GABA-enriched oolong",
+      "image": "/teas/gaba-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan GABA Oolong Tea beside the loose-leaf blend",
+      "product_handles": ["gaba-oolong-tea"],
+      "evidence_label": "One small cohort study and one review",
+      "focus": "Acute stress ratings, heart-rate variability and how GABA in tea may act",
+      "title": "GABA Oolong Research: Studies and Limits | Nevisan Tea",
+      "description": "A small oolong tea cohort study and a review of GABA-enriched tea, with the limits on stress, migraine and Nevisan GABA Oolong Tea.",
+      "h1": "GABA oolong research",
+      "lede": "GABA (gamma-aminobutyric acid) is a signalling chemical in the nervous system, and GABA-enriched tea is produced using a special processing method. Research has looked at immediate stress measures after oolong tea and reviewed how GABA in tea may act. Neither establishes a migraine or stress benefit for Nevisan GABA Oolong Tea.",
+      "takeaway": "A small cohort study reported changes in acute stress ratings and heart-rate variability after oolong tea; a review notes that GABA's action from tea is still unresolved. Neither establishes a migraine or stress benefit for this tea.",
+      "studies": [
+        {
+          "tag": "Small cohort study",
+          "title": "GABA-fortified oolong tea, stress ratings and heart-rate variability",
+          "design": "Pre-post cohort study in 30 university students. Participants drank GABA-fortified oolong tea, and a control group drank non-fortified oolong tea. Ten-minute ECG recordings were used to measure heart-rate variability, alongside immediate stress ratings.",
+          "finding": "The study reported a significant decrease in immediate stress score and significant improvement in heart-rate variability after oolong tea consumption. The authors described an association with reduced autonomic imbalance after a cup.",
+          "limits": "The study was small, used a pre-post cohort design, and involved healthy university students. It did not test Nevisan's tea, did not establish a difference in long-term stress outcomes, and did not test migraine relief. Nevisan has not measured the GABA content of its tea.",
+          "citation": "Hinton T, Jelinek HF, Viengkhou V, Johnston GA, Matthews S. Effect of GABA-fortified oolong tea on reducing stress in a university student cohort. Front Nutr. 2019;6:27.",
+          "doi": "10.3389/fnut.2019.00027",
+          "pmid": "30972340",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30972340/",
+          "url_label": "Read the study record on PubMed"
+        },
+        {
+          "tag": "Review",
+          "title": "GABA-enriched teas as neuro-nutraceuticals",
+          "design": "Narrative review of GABA-enriched teas, how anaerobic processing raises GABA levels, and how GABA may interact with other tea compounds such as EGCG, caffeine and theanine.",
+          "finding": "Tea processing can raise GABA levels by about 10–20 times. The review reports considerable evidence that tea-derived GABA may act on GABA receptors in the periphery, but less evidence that it acts directly in the brain, and calls for more data on where and how it acts.",
+          "limits": "This is a review, not a clinical trial. It does not show that drinking GABA-enriched tea relieves stress, anxiety or migraine, or that Nevisan GABA Oolong has a measured GABA dose or effect.",
+          "citation": "Hinton T, Johnston GAR. GABA-enriched teas as neuro-nutraceuticals. Neurochem Int. 2020;141:104895.",
+          "doi": "10.1016/j.neuint.2020.104895",
+          "pmid": "33144101",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33144101/",
+          "url_label": "Read the review record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan GABA Oolong Tea is a whole-leaf Assam oolong made using GABA-enriched processing, with toasty, stone-fruit and honey-like notes. Brew 2–2.5 g at 85–90°C for 2 minutes; contains caffeine.",
+        "Nevisan has not measured the GABA content of this tea, and the research above did not test this product. This tea is not a migraine treatment, and it is not a reason to change any medication."
+      ]
+    },
+    {
+      "slug": "green-tea",
+      "name": "Green tea",
+      "latin": "Camellia sinensis",
+      "image": "/teas/organic-lifestyle-640.webp",
+      "image_alt": "A cup of Nevisan Organic Green Tea beside the loose-leaf blend",
+      "product_handles": ["organic-green-tea", "rum-green-tea", "whiskey-green-tea"],
+      "evidence_label": "Two meta-analyses of green-tea catechins",
+      "focus": "Body weight and body measurements in trials of green-tea catechins",
+      "title": "Green Tea Research: Weight Studies and Limits | Nevisan Tea",
+      "description": "Two meta-analyses of green-tea catechins and body weight, their modest average findings, and why they do not establish weight loss from Nevisan green tea.",
+      "h1": "Green tea research",
+      "lede": "Green tea (Camellia sinensis) is the base of all ten Nevisan blends. Two meta-analyses examined green-tea catechins and body weight, mostly using extracts and often with caffeine. Their average effects were modest and do not establish weight-loss or cholesterol benefits for brewed whole-leaf tea.",
+      "takeaway": "Two meta-analyses reported modest average weight differences with green-tea catechins, mostly in extracts. Neither tested this whole-leaf Assam green tea or establishes a weight-loss benefit.",
+      "studies": [
+        {
+          "tag": "Systematic review and meta-analysis",
+          "title": "Green-tea catechins with or without caffeine and body measurements",
+          "design": "Systematic review and meta-analysis of randomised controlled trials of green-tea catechins, with or without caffeine, measuring BMI, body weight, waist circumference and waist-to-hip ratio. Fifteen trials with 1,243 participants met the inclusion criteria.",
+          "finding": "Compared with caffeine alone, green-tea catechins plus caffeine reduced BMI (by 0.55), body weight (by 1.38 kg) and waist circumference (by 1.93 cm) on average, though not waist-to-hip ratio. Against a caffeine-free control, the combined reduction in body weight was 0.44 kg. Trials of catechins without caffeine showed no benefit on the outcomes assessed.",
+          "limits": "The authors described the overall effect as modest. The analysis pooled varied preparations and participants, largely extracts, not brewed whole-leaf tea. It does not establish weight loss from this product.",
+          "citation": "Phung OJ, Baker WL, Matthews LJ, Lanosa M, Thorne A, Coleman CI. Effect of green tea catechins with or without caffeine on anthropometric measures: a systematic review and meta-analysis. Am J Clin Nutr. 2010;91(1):73–81.",
+          "doi": "10.3945/ajcn.2009.28157",
+          "pmid": "19906797",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19906797/",
+          "url_label": "Read the review record on PubMed"
+        },
+        {
+          "tag": "Meta-analysis",
+          "title": "Green tea, weight loss and weight maintenance",
+          "design": "Meta-analysis of studies on green tea, weight loss and weight maintenance. Eleven articles met the inclusion criteria and were pooled with a random-effects model, with analyses of habitual caffeine intake and ethnicity.",
+          "finding": "Green-tea catechins significantly decreased body weight and helped maintain body weight after weight loss, with an average difference of about 1.3 kg. The effect appeared smaller in people with high habitual caffeine intake (over 300 mg a day) and in Caucasian compared with Asian participants, though these subgroup differences were not statistically significant.",
+          "limits": "The pooled average masks wide variation between studies, and the authors noted that outcomes differ by ethnicity and caffeine intake. It does not show that drinking Nevisan Organic Green Tea, or its flavoured green-tea blends, will cause weight loss.",
+          "citation": "Hursel R, Viechtbauer W, Westerterp-Plantenga MS. The effects of green tea on weight loss and weight maintenance: a meta-analysis. Int J Obes (Lond). 2009;33(9):956–961.",
+          "doi": "10.1038/ijo.2009.135",
+          "pmid": "19597519",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19597519/",
+          "url_label": "Read the meta-analysis record on PubMed"
+        }
+      ],
+      "cup_paragraphs": [
+        "Nevisan Organic Green Tea is unflavoured organic whole-leaf Assam green tea. Brew 2–2.5 g at 85–90°C for 1.5–2 minutes; contains caffeine. Rum Green Tea and Whiskey Green Tea use the same whole-leaf green-tea base with natural flavour added. The research above is about green tea, not those flavours.",
+        "Most research on green tea and weight used catechins or extracts, not brewed whole-leaf tea. Nevisan makes no weight-loss or cholesterol-reduction claim for this tea or its flavoured blends."
+      ],
+      "further_reading": [
+        {
+          "label": "NCCIH: green-tea research and safety",
+          "url": "https://www.nccih.nih.gov/health/green-tea"
+        }
+      ]
+    }
+  ]
+}

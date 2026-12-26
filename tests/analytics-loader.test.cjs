@@ -6,7 +6,8 @@ const vm = require('node:vm');
 function setup(readyState, idle) {
   const scripts = [], timers = [], events = {}, callbacks = [];
   const window = {dataLayer: [['consent', 'default', {analytics_storage: 'denied'}]],
-    addEventListener(name, fn) {events[name] = fn;}};
+    addEventListener(name, fn) {events[name] = fn;},
+    hasNevisanConsent: () => true};
   if (idle) window.requestIdleCallback = (fn, options) => {callbacks.push(fn); assert.equal(options.timeout, 2000);};
   const document = {readyState, head: {appendChild: script => scripts.push(script)}, createElement: () => ({})};
   vm.runInNewContext(fs.readFileSync('analytics-loader.js', 'utf8'),

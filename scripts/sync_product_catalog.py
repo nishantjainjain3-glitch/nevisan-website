@@ -68,7 +68,8 @@ def main():
         if CAFFEINE not in text:
             text = text.replace(old_caffeine, CAFFEINE)
         text = re.sub(r'(<strong>Maximum Retail Price \(MRP\):</strong> )₹\d+', lambda m: m[1] + f"₹{p['mrp']}", text)
-        text = re.sub(r'(<strong>Manufactured by:</strong> )[^,<]+', lambda m: m[1] + escape(p['manufacturer']), text)
+        text = re.sub(r'(<strong>Manufactured by:</strong> )[^,<]+(?:, [^<]*)?', lambda m: m[1] + escape(p['manufacturer']) + ', ' + escape(p['manufacturer_address']), text)
+        text = re.sub(r'(<strong>Manufacturer FSSAI License:</strong> )[\d]+', lambda m: m[1] + p['manufacturer_fssai'], text)
         questions = faqs(p)
         def update(data):
             if data.get('@type') == 'Product':

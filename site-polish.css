@@ -110,12 +110,12 @@ html { scroll-padding-top:88px; }
 .product-price span { color:#687260; font-size:11px; }
 .premium-product .signature-gallery { background:transparent; border:0; overflow:visible; }
 .signature-gallery__zoom { position:relative; display:block; width:100%; border:0; padding:0; background:#ece6d9; cursor:zoom-in; border-radius:5px; overflow:hidden; aspect-ratio:1; }
-.premium-product .signature-gallery__main { width:100%; height:100%; object-fit:contain; }
+.premium-product .signature-gallery__main { width:100%; height:100%; object-fit:contain; background:#ece6d9; }
 .signature-gallery__zoom>span { position:absolute; bottom:16px; right:16px; background:#fbf8f0ec; color:#192d20; border:1px solid #ddd5c6; border-radius:2px; padding:10px 12px; font-size:10px; letter-spacing:.04em; }
 .signature-gallery__thumbs { display:flex; overflow-x:auto; gap:10px; margin-top:14px; padding:4px 4px 10px; scrollbar-width:thin; }
-.signature-gallery__thumbs button { flex:0 0 88px; padding:4px; background:#fbf8f1; border:1px solid #ded8ca; border-radius:3px; cursor:pointer; color:#33402d; }
+.signature-gallery__thumbs button { flex:0 0 88px; padding:4px 4px 2px; background:#fbf8f1; border:1px solid #ded8ca; border-radius:3px; cursor:pointer; color:#33402d; }
 .signature-gallery__thumbs button[aria-pressed=true] { border-color:#8e733e; box-shadow:0 0 0 1px #8e733e; }
-.premium-product .signature-gallery__thumbs img { width:78px; height:78px; object-fit:contain; }
+.premium-product .signature-gallery__thumbs img { display:block; width:78px; height:78px; object-fit:contain; background:#ece6d9; }
 .signature-gallery__thumbs span { display:block; font:500 9px/1.4 'Plus Jakarta Sans',Arial,sans-serif; padding:8px 0 4px; }
 .signature-gallery__caption { margin:0; color:#747b6b; font-size:10px; }
 .buy-label { font-size:10px; letter-spacing:.13em; color:#827149; margin:0 0 4px; }
@@ -136,7 +136,7 @@ html { scroll-padding-top:88px; }
 .premium-product .product-section .polish-card { background:#fdfbf7; border:0; padding:0 0 20px; }
 .premium-product .product-section .polish-card h3,.premium-product .product-section .polish-card p { padding-inline:18px; }
 .premium-product .product-section .polish-card img { margin-bottom:18px; }
-.signature-lightbox { padding:20px; width:min(94vw,1040px); max-height:92dvh; border:1px solid #d8ccaf; border-radius:5px; background:#f9f6ee; color:#192d20; box-shadow:0 30px 100px #0008; }
+.signature-lightbox { margin:auto; inset:0; padding:20px; width:min(94vw,1040px); max-height:92dvh; border:1px solid #d8ccaf; border-radius:5px; background:#f9f6ee; color:#192d20; box-shadow:0 30px 100px #0008; }
 .signature-lightbox::backdrop { background:#08150ee8; backdrop-filter:blur(6px); }
 .signature-lightbox__toolbar { display:flex; gap:20px; justify-content:space-between; align-items:center; margin-bottom:14px; }
 .signature-lightbox__toolbar p { font-size:12px; margin:0; }

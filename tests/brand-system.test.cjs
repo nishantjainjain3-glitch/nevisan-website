@@ -8,7 +8,7 @@ function pages(root='.'){
 test('customer pages share one accessible brand header and footer, stylesheet and working internal destinations',()=>{
  let count=0;
  for(const file of pages()){
-  const html=fs.readFileSync(file,'utf8');if(!html.includes('<main')&&file!=='index.html'&&file!==path.join('quiz','index.html'))continue;count++;
+  const html=fs.readFileSync(file,'utf8');if(!html.includes('<main')&&file!=='index.html')continue;count++;
   assert.equal((html.match(/class="brand-header"/g)||[]).length,1,file);
   assert.equal((html.match(/class="brand-footer"/g)||[]).length,1,file);
   assert.match(html,/<body[^>]*class="[^"]*brand-unified/,file);
@@ -23,5 +23,5 @@ test('customer pages share one accessible brand header and footer, stylesheet an
    const target=new URL(match[1],'https://nevisan.in').pathname;assert.ok(fs.existsSync('.'+target+(target.endsWith('/')?'index.html':'')),file+': '+target);
   }
  }
- assert.equal(count,115);
+ assert.equal(count,124);
 });

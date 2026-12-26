@@ -26,7 +26,7 @@ class ProductBenefitsTests(unittest.TestCase):
                     self.assertIn(escape(benefit['title']),block)
                     self.assertIn(escape(benefit['text']),block)
                 self.assertLess(text.index('id="why-choose"'),text.index('<h2>Make it your ritual</h2>'))
-                self.assertIn('/product-benefits.css?v=2',text)
+                self.assertIn('/product-benefits.css?v=3',text)
                 self.assertIn('Contains caffeine.',block)
 
     def test_ingredient_research_is_linked_and_kept_out_of_benefit_promises(self):

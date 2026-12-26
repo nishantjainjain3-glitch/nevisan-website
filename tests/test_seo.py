@@ -13,7 +13,7 @@ class SeoTests(unittest.TestCase):
     def test_canonicals_sitemap_schema_images_and_raw_product_links(self):
         report=audit.audit()
         self.assertEqual(report['errors'],[])
-        self.assertEqual(report['indexable_pages'],113)
+        self.assertEqual(report['indexable_pages'],122)
         self.assertGreaterEqual(report['article_entities'],20)
 
     def test_business_and_collection_markup_match_verified_facts(self):

@@ -1,7 +1,7 @@
 {
   "verified_at": "2026-10-28",
   "price_basis": "Owner instruction on 2026-10-28: display and charge the confirmed ₹499 MRP for every 50g packet. No public discounts. Personalised discounts are discussed directly on WhatsApp before payment.",
-  "information_basis": "Ingredients and directions checked against each linked Amazon listing. Manufacturer names and MRP confirmed by the owner on 2026-10-28; physical pouch declarations take precedence.",
+  "information_basis": "Ingredients and directions checked against each linked Amazon listing. Manufacturer names, FSSAI licence numbers and MRP confirmed by the owner; all ten teas are now manufactured by GABA Tea Pvt. Ltd. (FSSAI 20325120000477) and packed and marketed by Mahabir Enterprise (FSSAI 10325001000313). Physical pouch declarations take precedence.",
   "products": [
     {
       "handle": "blue-flower-green-tea",
@@ -11,14 +11,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis), Dried Butterfly Pea Flowers (Clitoria ternatea).",
       "description": "Whole-leaf Assam green tea with dried butterfly pea flowers. A floral, blue-coloured cup. 50g loose-leaf packet; contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FTZ7KQ5B",
-      "flavour": "Delicate florals; a vivid blue cup."
+      "flavour": "Delicate florals; a vivid blue cup.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "chamomile-green-tea",
@@ -28,14 +30,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis), Chamomile Flowers (Matricaria chamomilla).",
       "description": "Whole-leaf Assam green tea with chamomile flowers and soft floral notes. 50g loose-leaf packet. This green-tea blend contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FV2QGRBM",
-      "flavour": "Soft florals with honeyed apple notes."
+      "flavour": "Soft florals with honeyed apple notes.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "gaba-oolong-tea",
@@ -45,14 +49,16 @@
       "net_weight_g": 50,
       "ingredients": "Whole-Leaf Assam Oolong Tea (Camellia sinensis).",
       "description": "Whole-leaf Assam GABA oolong with toasty, stone-fruit and honey-like notes. 50g loose-leaf packet, manufactured by GABA Tea Pvt. Ltd. Contains caffeine.",
-      "manufacturer": "GABA TEA PVT. LTD.",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0GTRBXKP8",
-      "flavour": "Toasty amber, stone fruit and a honey-like finish."
+      "flavour": "Toasty amber, stone fruit and a honey-like finish.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "ginger-green-tea",
@@ -62,14 +68,16 @@
       "net_weight_g": 50,
       "ingredients": "Whole-Leaf Green Tea (Camellia sinensis), Dried Ginger Flakes (Zingiber officinale), Natural Ginger Flavour.",
       "description": "Whole-leaf Assam green tea with dried ginger flakes and natural ginger flavour. A warming, fragrant cup. 50g loose-leaf packet; contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0H6PZYPMP",
-      "flavour": "Ginger warmth with a mellow green-tea finish."
+      "flavour": "Ginger warmth with a mellow green-tea finish.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "lemongrass-green-tea",
@@ -79,14 +87,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis), Dried Lemongrass Stalks (Cymbopogon).",
       "description": "Whole-leaf Assam green tea with dried lemongrass stalks and bright citrus notes. 50g loose-leaf packet for hot or iced tea. Contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FSZSZ1ZM",
-      "flavour": "Bright citrus with a gentle grassy finish."
+      "flavour": "Bright citrus with a gentle grassy finish.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "organic-green-tea",
@@ -96,14 +106,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis).",
       "description": "Organic whole-leaf Assam green tea with fresh, grassy notes. An unflavoured 50g loose-leaf packet. Contains caffeine; follow the pouch brewing guide.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FV2N83XD",
-      "flavour": "Fresh, grassy notes and whole-leaf character."
+      "flavour": "Fresh, grassy notes and whole-leaf character.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "rum-green-tea",
@@ -113,14 +125,16 @@
       "net_weight_g": 50,
       "ingredients": "Whole-Leaf Green Tea (Camellia sinensis), Natural Rum Flavour.",
       "description": "Whole-leaf Assam green tea with natural rum flavour and warm molasses and vanilla notes. Non-alcoholic 50g loose-leaf packet; contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FV2QVGVL",
-      "flavour": "Warm molasses and vanilla notes."
+      "flavour": "Warm molasses and vanilla notes.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "spearmint-green-tea",
@@ -130,14 +144,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis), Spearmint Leaves (Mentha spicata).",
       "description": "Whole-leaf Assam green tea with spearmint leaves and a cool mint finish. 50g loose-leaf packet for hot or iced tea. Contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0GTR2GXW2",
-      "flavour": "Refreshing mint with a clean, bright finish."
+      "flavour": "Refreshing mint with a clean, bright finish.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "tulsi-green-tea",
@@ -147,14 +163,16 @@
       "net_weight_g": 50,
       "ingredients": "Organic Whole-Leaf Green Tea (Camellia sinensis), Holy Basil Leaves (Ocimum sanctum).",
       "description": "Whole-leaf Assam green tea with holy basil (tulsi) leaves and a fragrant herbal character. 50g loose-leaf packet. Contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FSZVRPSG",
-      "flavour": "Herbaceous warmth with a fragrant tulsi note."
+      "flavour": "Herbaceous warmth with a fragrant tulsi note.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     },
     {
       "handle": "whiskey-green-tea",
@@ -162,16 +180,29 @@
       "price": 499,
       "mrp": 499,
       "net_weight_g": 50,
-      "ingredients": "Whole-Leaf Green Tea, Natural Whiskey Flavour.",
+      "ingredients": "Whole-Leaf Green Tea (Camellia sinensis), Natural Whiskey Flavour.",
       "description": "Whole-leaf Assam green tea with natural whiskey flavour and smoky malt and oak notes. Non-alcoholic 50g loose-leaf packet; contains caffeine.",
-      "manufacturer": "Tailor Made Tea",
+      "manufacturer": "GABA Tea Pvt. Ltd.",
       "brew": {
         "water": "85–90°C",
         "leaves": "2–2.5g per cup",
         "time": "1.5–2 minutes"
       },
       "amazon_url": "https://www.amazon.in/dp/B0FSZXVWXD",
-      "flavour": "Smoky malt and oak notes."
+      "flavour": "Smoky malt and oak notes.",
+      "manufacturer_fssai": "20325120000477",
+      "manufacturer_address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621"
     }
-  ]
+  ],
+  "manufacturer_note": "All ten teas are manufactured by GABA Tea Pvt. Ltd., Golaghat, Assam (FSSAI 20325120000477).",
+  "manufacturer": {
+    "name": "GABA Tea Pvt. Ltd.",
+    "address": "2 No. Puraianghal Gaon, Dholaguri, Golaghat, Assam - 785621",
+    "fssai": "20325120000477"
+  },
+  "marketer": {
+    "name": "Mahabir Enterprise",
+    "address": "Citi Point, G.S. Road, Guwahati, Assam - 781008",
+    "fssai": "10325001000313"
+  }
 }

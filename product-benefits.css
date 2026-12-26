@@ -12,6 +12,8 @@
 .tea-research a,.tea-compare-link{color:#23412d;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .tea-why-choose :is(.tea-research-date,.tea-choice-note){font-size:.875rem;line-height:1.8;color:#536052}
 .tea-compare-link{display:inline-block;min-height:44px;padding:.6rem 0}
+.tea-research-link{margin:1rem 0 0;font-size:.9rem;line-height:1.8;color:#536052}
+.tea-research-link a{color:#23412d;font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:700px){.tea-reasons{grid-template-columns:1fr;gap:.75rem}.tea-research summary{padding:.9rem 1rem}.tea-research>div{padding:0 1rem 1rem}}
 .tea-health{margin:1.5rem 0;padding:1.4rem;border:1px solid #d8cfbc;border-radius:12px;background:#f8f6f0}
 .tea-why-choose .tea-health h3{font-family:'Playfair Display',Georgia,serif;color:#23412d;font-size:1.35rem;line-height:1.45;margin:.5rem 0}

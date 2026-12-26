@@ -97,7 +97,7 @@ def counter_card(c, x, y):
     wordmark(c, x + pad, y + CARD_H - 14 * mm)
     c.setFillColor(SOFT_GOLD)
     c.setFont(SANS_BOLD, 7.5)
-    c.drawString(x + pad, y + CARD_H - 21 * mm, 'WHOLE-LEAF ASSAM · 50G POUCH · MRP ₹499')
+    c.drawString(x + pad, y + CARD_H - 21 * mm, 'WHOLE-LEAF ASSAM · 50 g POUCH · MRP ₹499')
     c.setFillColor(CREAM)
     c.setFont(SERIF, 23)
     c.drawString(x + pad, y + CARD_H - 34 * mm, 'Ten teas.')

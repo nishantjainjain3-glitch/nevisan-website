@@ -2844,7 +2844,7 @@ function PhilosophySection() {
           }),
         ),
         title: "Packed with care",
-        desc: "GABA Oolong is manufactured by GABA Tea Pvt. Ltd.; our other nine teas by Tailor Made Tea. Packed and marketed by Mahabir Enterprise, Guwahati.",
+        desc: "All ten Nevisan teas are manufactured by GABA Tea Pvt. Ltd., Golaghat, Assam. Packed and marketed by Mahabir Enterprise, Guwahati.",
       },
     ],
     { isMobile: o } = useViewport();
@@ -4087,7 +4087,7 @@ function Footer({ setPage: e }) {
                   letterSpacing: "0.06em",
                 },
               },
-              "FSSAI 10325001000313 (Marketer) · FSSAI 20321120000114 (Manufacturer)",
+              "FSSAI 10325001000313 (Marketer) · FSSAI 20325120000477 (Manufacturer)",
             ),
             React.createElement(
               "div",
@@ -5492,7 +5492,7 @@ const ritualTeas = {
     steps: [
       { p: 0.15, text: "Pouring cool 80°C water to protect delicate green leaf layers." },
       { p: 0.40, text: "L-theanine dissolving... releasing sweet grassy elements." },
-      { p: 0.70, text: "Chlorophyll and minerals balancing, zero bitterness extraction." },
+      { p: 0.70, text: "Chlorophyll and minerals balancing, low bitterness extraction." },
       { p: 0.95, text: "Infusion complete. Bright, crisp vegetal green cup ready." }
     ]
   },
@@ -5542,11 +5542,11 @@ function FAQSection() {
   },
   {
     "q": "Can I steep Nevisan whole-leaf tea more than once?",
-    "a": "Yes, you can re-steep whole leaves with fresh hot water. The flavor changes between infusions; follow the pack instructions and adjust each steep to your preference."
+    "a": "Yes, you can re-steep whole leaves with fresh hot water. The flavour changes between infusions; follow the pack instructions and adjust each steep to your preference."
   },
   {
     "q": "Which Nevisan tea variety suits my daily routine?",
-    "a": "Choose Lemongrass for citrus notes, Spearmint for cool mint, Tulsi for herbal aroma, Chamomile for a floral cup, GABA Oolong for a mellow flavor, and Ginger for spice. Rum and Whiskey blends offer distinctive non-alcoholic flavors. Consider the caffeine content when choosing your serving time."
+    "a": "Choose Lemongrass for citrus notes, Spearmint for cool mint, Tulsi for herbal aroma, Chamomile for a floral cup, GABA Oolong for a mellow flavour, and Ginger for spice. Rum and Whiskey blends offer distinctive non-alcoholic flavours. Consider the caffeine content when choosing your serving time."
   },
   {
     "q": "How do I order directly through Nevisan Pay?",
@@ -6000,7 +6000,7 @@ function PageHero({ photo: e, label: t, title: a, subtitle: n }) {
         position: "relative",
         height: o ? 300 : 420,
         overflow: "hidden",
-        marginTop: 68,
+        marginTop: 0,
         backgroundColor: T.tealDark,
         backgroundImage: `url(${e})`,
         backgroundSize: "cover",
@@ -6013,7 +6013,7 @@ function PageHero({ photo: e, label: t, title: a, subtitle: n }) {
         position: "absolute",
         inset: 0,
         background:
-          "linear-gradient(to bottom, rgba(5,18,10,0.12) 0%, rgba(5,18,10,0.48) 100%)",
+          "linear-gradient(to bottom, rgba(5,18,10,0.52) 0%, rgba(5,18,10,0.68) 100%)",
       },
     }),
     React.createElement(
@@ -6039,7 +6039,7 @@ function PageHero({ photo: e, label: t, title: a, subtitle: n }) {
             fontSize: 16,
             fontWeight: 600,
             letterSpacing: "0.2em",
-            color: T.gold,
+            color: "#e6cf95",
             textTransform: "uppercase",
             marginBottom: 16,
             display: "flex",
@@ -6088,11 +6088,11 @@ function PageHero({ photo: e, label: t, title: a, subtitle: n }) {
   );
 }
 function OurStoryPage({ setPage: e }) {
-  const { isMobile: o } = useViewport();
-  return React.createElement(
-    "div",
-    { style: { animation: "page-enter 0.45s ease both" } },
-    React.createElement(PageHero, {
+const { isMobile: o } = useViewport();
+return React.createElement(
+"div",
+{ id: "about", style: { animation: "page-enter 0.45s ease both" } },
+React.createElement(PageHero, {
       photo: PAGE_PHOTOS.ourStory,
       label: "Single Origin · Golaghat, Assam",
       title: "Where every leaf begins",
@@ -6162,7 +6162,7 @@ function OurStoryPage({ setPage: e }) {
             {
               num: "03",
               title: "Choose the flavour you enjoy",
-              desc: "We believe tea should be full of character. Our whole-leaf blends offer cool Spearmint, mellow GABA Oolong, soft Chamomile flowers, and bold, non-alcoholic Whiskey and Rum notes. Choose the flavor that fits your tea ritual.",
+              desc: "We believe tea should be full of character. Our whole-leaf blends offer cool Spearmint, mellow GABA Oolong, soft Chamomile flowers, and bold, non-alcoholic Whiskey and Rum notes. Choose the flavour that fits your tea ritual.",
             },
           ].map((item, idx) =>
             React.createElement(
@@ -6236,7 +6236,7 @@ const POSTS = [
   {
     "slug": "spearmint-tea-hormonal-balance",
     "title": "Spearmint Green Tea in India: Whole Leaf, Taste & Brewing Guide",
-    "excerpt": "Whole-leaf Assam green tea with real spearmint leaves (Mentha spicata). Zero bitterness, steeps twice (₹499 / 50g · Free India shipping), and honest ingredient facts."
+    "excerpt": "Whole-leaf Assam green tea with real spearmint leaves (Mentha spicata). Low bitterness, steeps twice (₹499 / 50g · Free India shipping), and honest ingredient facts."
   },
   {
     "slug": "best-spearmint-tea-for-pcos-in-india",
@@ -6276,7 +6276,7 @@ const POSTS = [
   {
     "slug": "best-green-tea-for-weight-loss-in-india",
     "title": "Whole-Leaf Green Tea in India: Taste, Brewing & 2x Steep Guide",
-    "excerpt": "Compare whole-leaf Assam green tea vs tea bags in India: zero bitterness, 85°C brewing, 2x re-steep value (₹499 / 50g), and honest weight-loss expectations."
+    "excerpt": "Compare whole-leaf Assam green tea vs tea bags in India: low bitterness, 85°C brewing, 2x re-steep value (₹499 / 50g), and honest weight-loss expectations."
   },
   {
     "slug": "best-green-tea-for-weight-loss-energy-sleep",
@@ -6887,7 +6887,7 @@ function CertificationsPage({ setPage: e }) {
         [
           {
             name: "FSSAI licence details",
-            number: "FSSAI 10325001000313 (Marketer) · FSSAI 20321120000114 (Manufacturer)",
+            number: "FSSAI 10325001000313 (Marketer) · FSSAI 20325120000477 (Manufacturer)",
             icon: "\ud83c\udfdb",
             color: "#1b4f8a",
             desc: "Marketer and manufacturer licence numbers are listed here and on the packaging. A licence number is not a product-specific laboratory report.",
@@ -8029,12 +8029,14 @@ function getNevisanPageFromUrl(href) {
 }
 function App() {
   const [e, t] = useState(() => getNevisanPageFromUrl(window.location.href)),
-    [a, n] = useState("undefined" != typeof window ? window.innerWidth : 1200);
+    [a, n] = useState("undefined" != typeof window ? window.innerWidth : 1200),
+    [hashTick, setHashTick] = useState(0);
   useEffect(() => {
     const syncPage = () => {
       const page = getNevisanPageFromUrl(window.location.href);
       if (page === "Journal") { window.location.replace("/journal/"); return; }
       t(page);
+      setHashTick((value) => value + 1);
     };
     syncPage();
     window.addEventListener("popstate", syncPage);
@@ -8044,6 +8046,13 @@ function App() {
       window.removeEventListener("hashchange", syncPage);
     };
   }, []);
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (!["about", "collection", "brew-ritual", "premium-collection", "faq-section"].includes(hash)) return;
+    const target = document.getElementById(hash);
+    if (!target) return;
+    target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }, [e, hashTick]);
   useEffect(() => {
     const e = () => n(window.innerWidth);
     return (

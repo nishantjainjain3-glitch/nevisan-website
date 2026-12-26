@@ -80,7 +80,8 @@ def head(title, description, canonical, image, page_type, crumbs):
 
 def brew_sentence(product):
     brew = product['brew']
-    return f"{brew['leaves']} per cup at {brew['water']} for {brew['time']}"
+    leaves = brew['leaves'] if 'per cup' in brew['leaves'] else brew['leaves'] + ' per cup'
+    return f"{leaves} at {brew['water']} for {brew['time']}"
 
 def product_links(handles):
     parts = []

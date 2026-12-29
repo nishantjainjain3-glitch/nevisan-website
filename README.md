@@ -1,5 +1,7 @@
 # Nevisan website
 
+Live site: https://nevisan.in
+
 Static HTML pages with a React 18 homepage in `app.js`. Serve the repository root at `/`; the site uses root-relative asset and page links.
 
 For a local preview:
